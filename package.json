@@ -1,0 +1,19 @@
+{
+  "name": "tiktok-live-link",
+  "version": "1.0.0",
+  "description": "",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "tiktok-live-connector": "^2.5.0",
+    "ws": "^8.23.1"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  }
+}
