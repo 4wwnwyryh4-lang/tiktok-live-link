@@ -2,6 +2,7 @@
 // اللعبة تتصل بـ  wss://عنوان-السيرفر/?user=اسم_الحساب
 // والسيرفر يقرأ تعليقات البث ويرسلها للعبة.
 import http from 'node:http';
+import fs from 'node:fs';
 import { WebSocketServer } from 'ws';
 import { TikTokLiveConnection, WebcastEvent, ControlEvent } from 'tiktok-live-connector';
 
@@ -74,7 +75,15 @@ function closeRoom(room) {
   rooms.delete(room.user);
 }
 
+// صفحة اللعبة: ملف index.html في نفس المجلد
+const GAME = new URL('./index.html', import.meta.url);
 const server = http.createServer((req, res) => {
+  const path = (req.url || '/').split('?')[0];
+  if ((path === '/' || path === '/index.html') && fs.existsSync(GAME)) {
+    res.writeHead(200, { 'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-cache' });
+    fs.createReadStream(GAME).pipe(res);
+    return;
+  }
   res.writeHead(200, { 'content-type': 'text/plain; charset=utf-8', 'access-control-allow-origin': '*' });
   res.end('سيرفر ربط البث شغّال ✔  البثوث المتصلة: ' + rooms.size);
 });
