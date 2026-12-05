@@ -29,6 +29,9 @@ button{cursor:pointer;border:0;background:none}
 .gimg svg{display:block;width:100%;height:100%}
 .gc b{font-size:26px;font-weight:900;color:var(--cy)}
 .gc span{color:var(--mut);font-size:14px}
+.sect{grid-column:1/-1;display:flex;align-items:center;gap:14px;margin:10px 0 -6px;font-size:22px;font-weight:900;color:#fff;text-shadow:0 0 12px #2f8cff}
+.sect::before,.sect::after{content:"";flex:1;height:2px;background:linear-gradient(90deg,transparent,var(--neon),transparent)}
+.cards .sect:not(:first-child){margin-top:26px}
 @media(max-width:600px){.cards{grid-template-columns:1fr}}
 .tb{display:flex;gap:8px;flex-wrap:wrap}
 .btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:6px 14px;border-radius:10px;border:1px solid var(--ln);background:#0b1d4f;font-weight:700;font-size:14px;white-space:nowrap}

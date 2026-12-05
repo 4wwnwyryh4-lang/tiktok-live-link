@@ -1171,11 +1171,71 @@ const QF=[
 const CF=[['all','الكل'],['noimg','بانتظار صورة'],['com','شائعة'],['cit','حمضيات'],['trop','استوائية'],['ber','توتيات'],['stone','ذات نواة']];
 QF.forEach(q=>q.ph=1);
 const IMG_f=KHAMMIN_DATA.IMG_f;QF.forEach((q,i)=>{if(IMG_f[i])q.img=IMG_f[i]});
+/* ============ الممثلون العرب ============ */
+// أضف الممثلين الجدد في آخر القائمة دائمًا: الصور في data/actors.js مربوطة بالترتيب
+const QA=[
+['عادل إمام','عادل امام، الزعيم','eg','m'],
+['أحمد زكي','احمد زكي','eg','m'],
+['عمر الشريف','عمر شريف','eg','m'],
+['فاتن حمامة','فاتن','eg','f'],
+['سعاد حسني','سعاد حسنى، السندريلا','eg','f'],
+['محمد هنيدي','هنيدي','eg','m'],
+['أحمد حلمي','احمد حلمي، حلمي','eg','m'],
+['كريم عبد العزيز','كريم عبدالعزيز','eg','m'],
+['أحمد السقا','احمد السقا، السقا','eg','m'],
+['محمد رمضان','','eg','m'],
+['يسرا','يسرى','eg','f'],
+['منى زكي','منى زكى','eg','f'],
+['محمود عبد العزيز','محمود عبدالعزيز','eg','m'],
+['يحيى الفخراني','يحيى الفخرانى، الفخراني','eg','m'],
+['ليلى علوي','ليلى علوى','eg','f'],
+['إلهام شاهين','الهام شاهين','eg','f'],
+['أحمد عز','احمد عز','eg','m'],
+['عمرو واكد','عمرو واكد','eg','m'],
+['خالد النبوي','خالد النبوى','eg','m'],
+['دنيا سمير غانم','دنيا سمير، دنيا','eg','f'],
+['نيللي كريم','نيلي كريم','eg','f'],
+['رشدي أباظة','رشدي اباظة','eg','m'],
+['إسماعيل ياسين','اسماعيل ياسين','eg','m'],
+['هند رستم','','eg','f'],
+['أحمد مكي','احمد مكي','eg','m'],
+['ناصر القصبي','القصبي','gl','m'],
+['حياة الفهد','','gl','f'],
+['سعاد عبدالله','سعاد عبد الله','gl','f'],
+['عبدالحسين عبدالرضا','عبد الحسين عبد الرضا','gl','m'],
+['أسيل عمران','اسيل عمران','gl','f'],
+['جمال سليمان','','lv','m'],
+['تيم حسن','تيم','lv','m'],
+['باسل خياط','','lv','m'],
+['قصي خولي','قصي الخولي','lv','m'],
+['نادين لبكي','','lv','f'],
+['ظافر العابدين','ظافر عابدين','mg','m'],
+['سعيد التغماوي','سعيد تغماوي','mg','m'],
+['رشدي زم','','mg','m'],
+['علي بن سالم','','mg','m'],
+['إياد نصار','اياد نصار','lv','m'],
+['صبا مبارك','','lv','f'],
+['ميرفت أمين','ميرفت امين','eg','f'],
+['نادية الجندي','','eg','f'],
+['نبيلة عبيد','','eg','f'],
+['أنور وجدي','انور وجدي','eg','m'],
+['زبيدة ثروت','','eg','f'],
+['غانم الصالح','','gl','m'],
+['غسان مسعود','','lv','m'],
+['عابد فهد','','lv','m'],
+['أمل عرفة','امل عرفة','lv','f']
+].map(([a,alt,c,g])=>({a,alt,c,qt:g=='f'?'من هذه الممثلة؟':'من هذا الممثل؟'}));
+const CA=[['all','الكل'],['noimg','بانتظار صورة'],['eg','مصر'],['gl','الخليج'],['lv','سوريا ولبنان والأردن'],['mg','المغرب العربي']];
+QA.forEach(q=>q.ph=1);
+const IMG_a=KHAMMIN_DATA.IMG_a;QA.forEach((q,i)=>{if(IMG_a[i])q.img=IMG_a[i]});
+// عناوين الأقسام في صفحة اختيار اللعبة (sec في GM)
+const SECS=[[1,'القسم الأول'],[2,'القسم الثاني']];
 const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِهَن',Q:QJ,C:CJ,u:'صورة',th:5,d:q=>q.img?photo(q):svg(SC[q.d]())},
  cur:{n:'خمّن العملة',tag:'عملات',logo:'تحدّي العملات',Q:QC,C:CC,u:'عملة',th:0,d:q=>q.img?photo(q):svg(note(q))},
  bread:{n:'خمّن الخبز',tag:'خبز',logo:'تحدّي الخبز',Q:QB,C:CB,u:'نوع خبز',th:6,d:q=>q.img?photo(q):svg(BR[q.d]())},
  myth:{n:'خمّن الأسطورة',tag:'أساطير',logo:'تحدّي الأساطير',Q:QM,C:CM,u:'أسطورة',th:4,d:q=>q.img?photo(q):svg(MY[q.d]())},
- fruit:{n:'خمّن الفاكهة',tag:'فواكه',logo:'تحدّي الفواكه',Q:QF,C:CF,u:'فاكهة',th:0,d:q=>q.img?photo(q):ph(q)}};
+ fruit:{n:'خمّن الفاكهة',tag:'فواكه',logo:'تحدّي الفواكه',Q:QF,C:CF,u:'فاكهة',th:0,d:q=>q.img?photo(q):ph(q)},
+ actors:{n:'الممثلون العرب',tag:'ممثلون',logo:'تحدّي الممثلين',Q:QA,C:CA,u:'ممثل',th:0,sec:2,d:q=>q.img?photo(q):ph(q)}};
 const draw=q=>q.ph&&!q.img?ph(q):GM[mode].d(q);
 
 /* ============ الحالة ============ */
@@ -1238,7 +1298,8 @@ function setMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const 
  $('gname').textContent=g.n;$('tagn').textContent=g.tag;$('ltxt').textContent=g.logo;document.title=g.n;
  $('home').hidden=true;renderChips();build()}
 function home(){stopTimer();$('home').hidden=false;const m0=mode;
- $('cards').innerHTML=Object.entries(GM).map(([k,g])=>{mode=k;const qi=g.th;seed=qi*97+13;return `<button class="gc" data-m="${k}"><div class="gimg">${g.d(g.Q[qi])}</div><b>${g.n}</b><span>${g.Q.length} ${g.u}</span></button>`}).join('');mode=m0;
+ const card=([k,g])=>{mode=k;const qi=g.th;seed=qi*97+13;return `<button class="gc" data-m="${k}"><div class="gimg">${g.d(g.Q[qi])}</div><b>${g.n}</b><span>${g.Q.length} ${g.u}</span></button>`};
+ $('cards').innerHTML=SECS.map(([s,t])=>{const gs=Object.entries(GM).filter(([,g])=>(g.sec||1)==s);return gs.length?`<h2 class="sect">${t}</h2>`+gs.map(card).join(''):''}).join('');mode=m0;
  document.querySelectorAll('.gc').forEach(b=>b.onclick=()=>setMode(b.dataset.m))}
 $('homeb').onclick=home;$('backb').onclick=home;
 function gallery(){const cn=Object.fromEntries(CATS);$('gcount').textContent=`(${Q.length})`;$('ggrid').innerHTML=Q.map((q,k)=>{seed=k*97+13;return `<button class="gi" data-k="${k}">${draw(q)}<span>${esc(q.a)}</span><small>${cn[q.c]}${q.s?' · من الموقع':''}</small></button>`}).join('');$('gal').showModal()}
