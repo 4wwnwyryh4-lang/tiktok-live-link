@@ -164,7 +164,7 @@ dialog h2{margin:0 0 10px;font-size:22px}
 .mc .mi{font-size:54px;line-height:1}.mc b{font-size:28px;font-weight:900;color:var(--cy)}.mc>span:not(.mi){color:var(--mut);font-size:15px}
 .mc.live{border-color:#ff4d6d;box-shadow:0 0 22px #ff4d6d55}.mc.live b{color:#ff8fa3}
 @media(max-width:600px){.mcards{grid-template-columns:1fr}}
-.lvm #hintb,.lvm #saveb,.lvm #prevb,.lvm #ff,.lvm .tally,.lvm #redo,.lvm #galb,.lvm #again2,.lvm .chip[data-c=saved],.lvm #hint,.lvm #slots{display:none!important}
+.lvm #hintb,.lvm #saveb,.lvm #prevb,.lvm #ff,.lvm .tally,.lvm #redo,.lvm .smart,.lvm #galb,.lvm #again2,.lvm .chip[data-c=saved],.lvm #hint,.lvm #slots{display:none!important}
 .lvboard{border-top:1px solid var(--ln);padding-top:8px}.lvboard h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
 .lvboard ol,.wlist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .lvboard li,.wlist li{display:flex;align-items:center;gap:8px;background:#0b1d4f;border-radius:10px;padding:5px 9px;font-size:14px}
@@ -180,3 +180,10 @@ dialog h2{margin:0 0 10px;font-size:22px}
 .wav .lvav{width:84px;height:84px;font-size:36px;vertical-align:middle;margin-inline-end:14px;box-shadow:0 0 0 4px var(--gold)}
 #liveh[hidden]{display:none}
 #skipb{display:none}.lvm #skipb{display:inline-flex}
+
+/* المراجعة الذكية + علم دولة الممثل */
+.smart{display:flex;flex-direction:column;align-items:center;gap:4px}
+.smart small{font-size:12px;opacity:.75}
+#smartb[aria-pressed=true]{background:#1d6b4a;border-color:#36e09a}
+.acty{display:inline-flex;align-items:center;gap:6px;font-size:.6em;font-weight:700;vertical-align:middle;margin-inline-start:6px;opacity:.9}
+.acty .flg{height:1.3em;width:auto;border-radius:3px;box-shadow:0 0 0 1px #0004}
