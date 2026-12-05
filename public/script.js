@@ -1475,18 +1475,18 @@ document.addEventListener('keydown',e=>{if(e.target.tagName=='INPUT'||e.target.t
  if(e.code=='Space'){e.preventDefault();main()}else if(e.key=='ArrowLeft')step(1);else if(e.key=='ArrowRight')step(-1);else if(e.key=='h'||e.key=='ا')hint();else if(e.key=='f')fsToggle()});
 
 /* ============ بث تيك توك (بيتا) ============ */
-const LV={ws:null,want:false,src:store.get('lv_src',/^https?:$/.test(location.protocol)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname)?'helper':'cloud'),srv:store.get('lv_srv','')||'https://tiktok-live-link.onrender.com',user:store.get('lv_user',''),url:store.get('lv_url','ws://localhost:21213/'),auto:store.get('lv_auto',true),delay:store.get('lv_delay',6),feed:[],t:null,rt:null};
+const LV={ws:null,want:false,user:store.get('lv_user',''),auto:store.get('lv_auto',true),delay:store.get('lv_delay',6),feed:[],t:null,rt:null};
 let LVW={};
 const lvSt=(t,c)=>{$('lvst').textContent=t;$('lvst').className='lvst '+(c||'');$('liveb').classList.toggle('on',c=='ok');$('liveh').classList.toggle('on',c=='ok')};
-const LOCAL=/^https?:$/.test(location.protocol)&&/^(localhost|127\.0\.0\.1)$/.test(location.hostname);
-function lvUrl(){if(LV.src=='cloud'){let s=LV.srv.trim().replace(/\/+$/,'').replace(/^http/i,'ws');if(!/^wss?:\/\//i.test(s))s='wss://'+s;return s+'/?user='+encodeURIComponent(LV.user.trim().replace(/^@/,''))}return LV.src=='helper'?(LOCAL?'ws://'+location.host:'ws://localhost:21214')+'/?user='+encodeURIComponent(LV.user.replace(/^@/,'')):LV.url}
+// طريقة ربط واحدة: سيرفر اللعبة نفسه يقرأ تعليقات البث باسم الحساب. لو فُتحت اللعبة كملف من الجهاز نستخدم سيرفر الرابط.
+const LVSRV=/^https?:$/.test(location.protocol)?location.origin:'https://tiktok-live-link.onrender.com';
+function lvUrl(){return LVSRV.replace(/^http/i,'ws')+'/?user='+encodeURIComponent(LV.user.trim().replace(/^@/,''))}
 function lvConnect(){lvClose(true);LV.want=true;
- if((LV.src=='helper'||LV.src=='cloud')&&!LV.user.trim()){lvSt('اكتب اسم حسابك أولاً','bad');return}
- if((LV.src=='helper'||LV.src=='cloud')&&!/^[a-z0-9._]{2,30}$/i.test(LV.user.trim().replace(/^@/,''))){lvSt('اسم الحساب غير صحيح — حروف إنجليزية وأرقام و . _ فقط','bad');return}
- if(LV.src=='cloud'&&!LV.srv.trim()){lvSt('الصق عنوان السيرفر أولاً','bad');return}
+ if(!LV.user.trim()){lvSt('اكتب اسم حسابك أولاً','bad');return}
+ if(!/^[a-z0-9._]{2,30}$/i.test(LV.user.trim().replace(/^@/,''))){lvSt('اسم الحساب غير صحيح — حروف إنجليزية وأرقام و . _ فقط','bad');return}
  lvSt('جارٍ الاتصال…','wait');
- try{LV.ws=new WebSocket(lvUrl())}catch(e){lvSt('تعذّر الاتصال — افتح اللعبة من نسخة الكمبيوتر','bad');return}
- LV.ws.onopen=()=>{lvSt(LV.src=='cloud'?'متصل بالسيرفر — بانتظار البث…':LV.src=='helper'?'متصل بالمساعد — بانتظار البث…':'متصل بـ TikFinity ✔','ok');$('lvfeed').hidden=false};
+ try{LV.ws=new WebSocket(lvUrl())}catch(e){lvSt('تعذّر الاتصال','bad');return}
+ LV.ws.onopen=()=>{lvSt('متصل — بانتظار البث…','ok');$('lvfeed').hidden=false};
  LV.ws.onmessage=e=>{let o;try{o=JSON.parse(e.data)}catch(_){return}lvMsg(o)};
  LV.ws.onerror=()=>{};
  LV.ws.onclose=()=>{if(!LV.want)return;lvSt('انقطع الاتصال — إعادة المحاولة…','bad');clearTimeout(LV.rt);LV.rt=setTimeout(()=>{if(LV.want)lvConnect()},4000)}}
@@ -1512,12 +1512,9 @@ function lvWin(m){const box=$('img');box.querySelector('.lvwin')?.remove();const
  d.innerHTML=`${lvAv(m)}<div><small>أول إجابة صحيحة</small><b>${esc(m.name)}</b>${m.id?`<em>@${esc(m.id)}</em>`:''}</div><span class="ck">✔</span>`;box.appendChild(d)}
 {const _sh=show;show=function(){_sh();const m=LVW[order[i]];if(m&&RES[order[i]])lvWin(m)}}
 {const _b=build;build=function(...a){LVW={};clearTimeout(LV.t);return _b(...a)}}
-function lvPaint(){$('lvsrc').value=LV.src;$('lvuser').value=LV.user;$('lvurl').value=LV.src=='cloud'?LV.srv:LV.url;$('lvurl').placeholder=LV.src=='cloud'?'https://اسم-سيرفرك.onrender.com':'ws://localhost:21213/';$('lvhelp3').hidden=LV.src!='cloud';$('lvauto').checked=LV.auto;$('lvdelay').value=LV.delay;
- $('lvhelp1').hidden=LV.src!='helper'||LOCAL;$('lvpc').hidden=LOCAL||LV.src=='cloud';$('lvhelp2').hidden=LV.src!='tikfinity';$('lvurlrow').hidden=LV.src=='helper';$('lvuserrow').hidden=LV.src=='tikfinity'}
+function lvPaint(){$('lvuser').value=LV.user;$('lvauto').checked=LV.auto;$('lvdelay').value=LV.delay}
 $('liveb').onclick=$('liveh').onclick=()=>{lvPaint();$('lvdlg').showModal()};$('lvcls').onclick=()=>$('lvdlg').close();
-$('lvsrc').onchange=e=>{LV.src=e.target.value;store.set('lv_src',LV.src);lvPaint()};
 $('lvuser').oninput=e=>{LV.user=e.target.value.trim();store.set('lv_user',LV.user)};
-$('lvurl').oninput=e=>{const v=e.target.value.trim();if(LV.src=='cloud'){LV.srv=v;store.set('lv_srv',v)}else{LV.url=v;store.set('lv_url',v)}};
 $('lvauto').onchange=e=>{LV.auto=e.target.checked;store.set('lv_auto',LV.auto)};
 $('lvdelay').onchange=e=>{LV.delay=Math.max(2,Math.min(30,+e.target.value||6));store.set('lv_delay',LV.delay)};
 $('lvgo').onclick=lvConnect;$('lvstop').onclick=()=>lvClose();

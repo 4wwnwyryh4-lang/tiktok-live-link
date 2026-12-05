@@ -81,17 +81,12 @@
 <dialog id="lvdlg" class="lvdlg"><div class="row"><h2>🔴 ربط بث تيك توك <span class="beta">بيتا</span></h2><button class="btn" id="lvcls">إغلاق ✕</button></div>
  <p class="lvnote">المشاهدون يكتبون الإجابة في تعليقات البث، وأول من يجاوب صح يظهر اسمه وصورته على الصورة. الإجابات المرادفة محسوبة.</p>
  <div class="set">
-  <label>طريقة الربط <select id="lvsrc"><option value="cloud">سيرفر أونلاين (اسم الحساب فقط)</option><option value="tikfinity">TikFinity</option><option value="helper">مساعد خمّن</option></select></label>
   <label id="lvuserrow">اسم حساب البث <input id="lvuser" dir="ltr" placeholder="@username" autocomplete="off"></label>
-  <label id="lvurlrow">عنوان الاتصال <input id="lvurl" dir="ltr" autocomplete="off"></label>
-  <div class="lvhelp" id="lvhelp1">شغّل برنامج <b>مساعد خمّن</b> على الكمبيوتر (ملف <code>تشغيل.bat</code>) ثم اضغط اتصال، وابدأ البث.</div>
-  <div class="lvhelp" id="lvhelp2" hidden>شغّل TikFinity وسجّل دخولك بحسابك واتصل بالبث، ثم اضغط اتصال هنا. العنوان الافتراضي <code>ws://localhost:21213/</code></div>
-  <div class="lvhelp" id="lvhelp3" hidden>اكتب اسم حسابك، والصق عنوان سيرفرك (من Render) في «عنوان الاتصال»، ثم ابدأ البث واضغط اتصال. ما تحتاج أي برنامج على الجهاز، ويشتغل من أي متصفح.</div>
+  <div class="lvhelp">اكتب اسم حسابك في تيك توك، وابدأ البث، ثم اضغط <b>اتصال</b>. ما تحتاج أي برنامج على الجهاز.</div>
   <div class="row"><span class="lvst" id="lvst">غير متصل</span><span><button class="go sm" id="lvgo">اتصال</button> <button class="btn" id="lvstop">قطع</button> <button class="btn" id="lvsim">🤖 محاكاة بث</button></span></div>
   <label><span>انتقال تلقائي للسؤال التالي بعد الإجابة الصحيحة</span><input type="checkbox" id="lvauto"></label>
   <label>بعد كم ثانية <input id="lvdelay" type="number" min="2" max="30" style="width:80px"></label>
   <fieldset class="lvtf"><legend>تجربة بدون بث</legend><div class="row"><input id="lvtn" placeholder="الاسم"><input id="lvtc" placeholder="اكتب تعليقًا مثل: نجار"><button class="btn" id="lvtest">أرسل</button></div></fieldset>
-  <div class="lvhelp" id="lvpc">الربط يعمل من <b>نسخة الكمبيوتر</b> (ملف HTML على جهازك)، لأن صفحة الموقع لا تسمح بالاتصال ببرامج الجهاز.</div>
  </div>
 </dialog>
 <dialog id="dlg"><h2>الإعدادات</h2>
