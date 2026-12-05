@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحدي الثقافة</title>
+<style>
+  :root { --bg:#14213d; --card:#1f2f55; --acc:#fca311; --ok:#2a9d8f; --bad:#e63946; --txt:#f5f5f5; }
+  * { box-sizing:border-box; }
+  body { margin:0; min-height:100vh; display:flex; align-items:center; justify-content:center;
+         background:var(--bg); color:var(--txt); font-family:"Segoe UI",Tahoma,sans-serif; padding:16px; }
+  .card { background:var(--card); width:100%; max-width:520px; border-radius:18px; padding:28px;
+          box-shadow:0 10px 30px rgba(0,0,0,.35); text-align:center; }
+  h1 { margin:0 0 8px; color:var(--acc); }
+  .top { display:flex; justify-content:space-between; font-size:15px; opacity:.85; margin-bottom:10px; }
+  .bar { height:8px; background:#0006; border-radius:8px; overflow:hidden; margin-bottom:18px; }
+  .bar div { height:100%; background:var(--acc); transition:width 1s linear; }
+  .q { font-size:22px; font-weight:bold; margin:10px 0 22px; line-height:1.6; }
+  .opts { display:grid; gap:10px; }
+  button { font:inherit; font-size:18px; padding:14px; border:none; border-radius:12px; cursor:pointer;
+           background:#ffffff14; color:var(--txt); transition:transform .1s, background .2s; }
+  button:hover:not(:disabled) { background:#ffffff26; transform:scale(1.02); }
+  button.ok { background:var(--ok); } button.bad { background:var(--bad); }
+  .main { background:var(--acc); color:#14213d; font-weight:bold; margin-top:18px; width:100%; }
+  .big { font-size:56px; color:var(--acc); margin:10px 0; }
+  .hidden { display:none; }
+</style>
+</head>
+<body>
+<div class="card">
+  <div id="start">
+    <h1>🧠 تحدي الثقافة</h1>
+    <p>١٠ أسئلة عشوائية، عندك ١٥ ثانية لكل سؤال.</p>
+    <button class="main" onclick="startGame()">ابدأ</button>
+  </div>
+
+  <div id="play" class="hidden">
+    <div class="top"><span id="num"></span><span id="score"></span><span id="time"></span></div>
+    <div class="bar"><div id="timebar"></div></div>
+    <div class="q" id="question"></div>
+    <div class="opts" id="opts"></div>
+    <button class="main hidden" id="next" onclick="nextQ()">التالي</button>
+  </div>
+
+  <div id="end" class="hidden">
+    <h1>انتهت اللعبة</h1>
+    <div class="big" id="final"></div>
+    <p id="msg"></p>
+    <button class="main" onclick="startGame()">العب مرة ثانية</button>
+  </div>
+</div>
+
+<script>
+const BANK = [
+  ["ما هي عاصمة اليابان؟", ["طوكيو","أوساكا","كيوتو","سيول"]],
+  ["كم عدد قارات العالم؟", ["7","5","6","8"]],
+  ["ما أكبر كوكب في المجموعة الشمسية؟", ["المشتري","زحل","الأرض","نبتون"]],
+  ["ما هو أطول نهر في العالم؟", ["النيل","الأمازون","الفرات","المسيسيبي"]],
+  ["كم عدد أيام السنة الكبيسة؟", ["366","365","364","367"]],
+  ["ما الرمز الكيميائي للذهب؟", ["Au","Ag","Fe","Go"]],
+  ["ما أسرع حيوان بري؟", ["الفهد","الأسد","الحصان","الغزال"]],
+  ["ما عاصمة أستراليا؟", ["كانبرا","سيدني","ملبورن","بيرث"]],
+  ["كم عدد أضلاع الشكل السداسي؟", ["6","5","7","8"]],
+  ["ما هو أكبر محيط في العالم؟", ["الهادئ","الأطلسي","الهندي","المتجمد الشمالي"]],
+  ["ما الغاز الذي تمتصه النباتات من الجو؟", ["ثاني أكسيد الكربون","الأكسجين","النيتروجين","الهيدروجين"]],
+  ["كم عدد لاعبي فريق كرة القدم داخل الملعب؟", ["11","10","9","12"]],
+  ["ما أصغر دولة في العالم مساحة؟", ["الفاتيكان","موناكو","البحرين","مالطا"]],
+  ["في أي قارة تقع مصر؟", ["أفريقيا","آسيا","أوروبا","أمريكا"]],
+  ["كم ساعة في اليوم؟", ["24","12","20","48"]],
+  ["ما عملة المملكة المتحدة؟", ["الجنيه الإسترليني","اليورو","الدولار","الفرنك"]],
+  ["ما أعلى جبل في العالم؟", ["إيفرست","كليمنجارو","الألب","كي 2"]],
+  ["ما الكوكب المعروف بالكوكب الأحمر؟", ["المريخ","الزهرة","عطارد","المشتري"]],
+  ["كم عدد عظام جسم الإنسان البالغ تقريبًا؟", ["206","150","300","106"]],
+  ["ما هي عاصمة السعودية؟", ["الرياض","جدة","مكة","الدمام"]],
+];
+const TOTAL = 10, SECS = 15;
+let qs, idx, score, timer, left;
+const $ = id => document.getElementById(id);
+const shuffle = a => a.map(v => [Math.random(), v]).sort((x, y) => x[0] - y[0]).map(p => p[1]);
+const show = id => ["start","play","end"].forEach(s => $(s).classList.toggle("hidden", s !== id));
+
+function startGame() {
+  qs = shuffle(BANK).slice(0, TOTAL); idx = 0; score = 0;
+  show("play"); renderQ();
+}
+function renderQ() {
+  const [q, opts] = qs[idx];
+  $("num").textContent = `سؤال ${idx + 1} / ${TOTAL}`;
+  $("score").textContent = `النقاط: ${score}`;
+  $("question").textContent = q;
+  $("next").classList.add("hidden");
+  $("opts").innerHTML = "";
+  shuffle(opts).forEach(o => {
+    const b = document.createElement("button");
+    b.textContent = o; b.onclick = () => answer(b, o);
+    $("opts").appendChild(b);
+  });
+  left = SECS; tick();
+  clearInterval(timer); timer = setInterval(tick, 1000);
+}
+function tick() {
+  $("time").textContent = `⏱ ${left}`;
+  $("timebar").style.width = (left / SECS * 100) + "%";
+  if (left-- <= 0) answer(null, null);
+}
+function answer(btn, choice) {
+  clearInterval(timer);
+  const correct = qs[idx][1][0];
+  [...$("opts").children].forEach(b => {
+    b.disabled = true;
+    if (b.textContent === correct) b.classList.add("ok");
+  });
+  if (choice === correct) score++;
+  else if (btn) btn.classList.add("bad");
+  $("score").textContent = `النقاط: ${score}`;
+  $("next").textContent = idx + 1 < TOTAL ? "التالي" : "النتيجة";
+  $("next").classList.remove("hidden");
+}
+function nextQ() {
+  if (++idx < TOTAL) return renderQ();
+  show("end");
+  $("final").textContent = `${score} / ${TOTAL}`;
+  $("msg").textContent = score >= 8 ? "ممتاز! 🔥 ثقافتك عالية" : score >= 5 ? "حلو! 👍 تقدر أحسن" : "حاول مرة ثانية 💪";
+}
+</script>
+</body>
+</html>

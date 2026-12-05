@@ -54,6 +54,35 @@
 | 47 | كيا سبورتاج | CC BY-SA 4.0 | LuvsMG481 | https://commons.wikimedia.org/wiki/File:2025_Kia_Sportage_S_front_only.jpg |
 | 48 | فولفو | CC BY-SA 3.0 de | © M 93 | https://commons.wikimedia.org/wiki/File:Volvo_XC90_T8_AWD_Plug-in_Hybrid_Plus_(II,_2._Facelift)_%E2%80%93_f_03102025.jpg |
 | 49 | بيجو | CC BY-SA 4.0 | Vauxford | https://commons.wikimedia.org/wiki/File:2002_Peugeot_206_LX_1.4_Front.jpg |
+| 50 | تويوتا يارس | CC BY-SA 4.0 | Vauxford | https://commons.wikimedia.org/wiki/File:2020_Toyota_Yaris_Design_HEV_CVT_1.5_Front.jpg |
+| 51 | تويوتا راف فور | CC BY-SA 4.0 | Mr.choppers | https://commons.wikimedia.org/wiki/File:2024_Toyota_RAV4_Prime_XSE_Premium_in_Silver_Sky_with_Midnight_Black_roof,_front_left.jpg |
+| 52 | تويوتا فورتشنر | CC BY-SA 4.0 | NZ Car Freak | https://commons.wikimedia.org/wiki/File:2015_Toyota_Fortuner_(New_Zealand).jpg |
+| 53 | شاص لاندكروزر | CC BY-SA 4.0 | Ethan Llamas | https://commons.wikimedia.org/wiki/File:2022_Toyota_Land_Cruiser_79_pickup_truck,_06-30-2024.jpg |
+| 54 | نيسان ألتيما | CC BY-SA 4.0 | MercurySable99 | https://commons.wikimedia.org/wiki/File:2024_Nissan_Altima_SR,_front_left,_05-05-2025.jpg |
+| 55 | نيسان ددسن | CC BY-SA 3.0 | Lee Mills | https://commons.wikimedia.org/wiki/File:1980_Datsun_Pickup_(cropped).jpg |
+| 56 | سوزوكي جيمني | CC BY-SA 4.0 | Vauxford | https://commons.wikimedia.org/wiki/File:2019_Suzuki_Jimny_SZ5_4X4_Automatic_1.5.jpg |
+| 57 | مازدا 6 | CC BY-SA 4.0 | Vauxford | https://commons.wikimedia.org/wiki/File:2018_Mazda6_Sport_NAV%2B_Diesel_2.2_Front.jpg |
+| 58 | إنفينيتي | CC BY-SA 3.0 | Mr.choppers | https://commons.wikimedia.org/wiki/File:2019_Infiniti_QX80_Limited_in_Moonstone_White,_front_left.jpg |
+| 59 | فورد إكسبلورر | CC BY-SA 4.0 | Alexander Migl | https://commons.wikimedia.org/wiki/File:Ford_Explorer_(sixth_generation)_IMG_6063.jpg |
+| 60 | فورد رابتر | CC BY 2.0 | Dane from Metamora, Mi | https://commons.wikimedia.org/wiki/File:Edit_-1-19_(54248040892)_(cropped).jpg |
+| 61 | فورد إف 150 | CC BY-SA 4.0 | Kevauto | https://commons.wikimedia.org/wiki/File:2018_Ford_F-150_XLT_Crew_Cab,_front_11.10.19.jpg |
+| 62 | شيفروليه سلفرادو | CC BY-SA 4.0 | Elise240SX | https://commons.wikimedia.org/wiki/File:2022_Chevrolet_Silverado_2500HD_High_Country,_Front_Left,_11-21-2021.jpg |
+| 63 | جي إم سي سييرا | CC BY-SA 4.0 | Kevauto | https://commons.wikimedia.org/wiki/File:2019_GMC_Sierra_1500_SLE_X31_Off-Road_front_5.31.19.jpg |
+| 64 | شيفروليه سوبربان | CC BY-SA 4.0 | Kevauto | https://commons.wikimedia.org/wiki/File:2015_Chevrolet_Suburban_1500_LTZ,_front_4.18.19.jpg |
+| 65 | كرايسلر 300 | CC BY-SA 4.0 | Kevauto | https://commons.wikimedia.org/wiki/File:2016_Chrysler_300_Limited_AWD_front_4.22.19.jpg |
+| 66 | هيونداي أكسنت | CC BY-SA 4.0 | Kevauto | https://commons.wikimedia.org/wiki/File:2019_Hyundai_Accent_1.6L,_front_10.8.19.jpg |
+| 67 | كيا سيراتو | CC BY-SA 4.0 | Damian B Oh | https://commons.wikimedia.org/wiki/File:Kia_K3_BD_FL_Snow_White_Pearl_(13)_(cropped).jpg |
+| 68 | كيا كي 5 | CC BY-SA 4.0 | Elise240SX | https://commons.wikimedia.org/wiki/File:2022_Kia_K5_GT-Line_in_Pacific_Blue,_Front_Left,_09-05-2022.jpg |
+| 69 | جينيسيس | CC BY-SA 4.0 | Alexander Migl | https://commons.wikimedia.org/wiki/File:Genesis_G80_IAA_2021_1X7A0229.jpg |
+| 70 | رولز رويس كولينان | CC BY-SA 4.0 | Vauxford | https://commons.wikimedia.org/wiki/File:2019_Rolls-Royce_Cullinan_V12_Automatic_6.75_Front.jpg |
+| 71 | بنتلي بنتايغا | CC BY-SA 4.0 | Alexander Migl | https://commons.wikimedia.org/wiki/File:Bentley_Bentayga_V8_(FL)_IMG_0005.jpg |
+| 72 | لامبورغيني أوروس | CC BY-SA 4.0 | Alexander Migl | https://commons.wikimedia.org/wiki/File:Lamborghini_Urus_SE_DSC_8524.jpg |
+| 73 | مرسيدس مايباخ | CC BY-SA 4.0 | Alexander Migl | https://commons.wikimedia.org/wiki/File:Mercedes-Benz_X167_IMG_5259.jpg |
+| 74 | لكزس إل إس | CC BY-SA 4.0 | Kevauto | https://commons.wikimedia.org/wiki/File:2019_Lexus_LS_500_AWD_beige,_front_Hagerty_6.1.19.jpg |
+| 75 | إم جي | CC BY-SA 4.0 | Jengtingchen | https://commons.wikimedia.org/wiki/File:MG_ZS_facelift_002.jpg |
+| 76 | جيلي | CC BY-SA 4.0 | User3204 | https://commons.wikimedia.org/wiki/File:2018_Geely_Binyue.jpg |
+| 77 | شانجان | CC0 | JustAnotherCarDesigner | https://commons.wikimedia.org/wiki/File:Changan_CS75_Plus_IV_005.jpg |
+| 78 | هافال | CC BY-SA 4.0 | Zotyefan | https://commons.wikimedia.org/wiki/File:Haval_H6_III_IMG001_(cropped).jpg |
 
 # صور لعبة «الأجهزة والاختراعات»
 
@@ -111,3 +140,29 @@
 | 47 | المنطاد | CC BY-SA 3.0 | Kropsoq | https://commons.wikimedia.org/wiki/File:2006_Ojiya_balloon_festival_011.jpg |
 | 48 | الهليكوبتر | CC BY 4.0 | Fly45yt | https://commons.wikimedia.org/wiki/File:VH-SUF_Taking_Off.jpg |
 | 49 | المصعد | CC BY-SA 3.0 | Another Believer | https://commons.wikimedia.org/wiki/File:Spalding_Building,_Portland,_Oregon_(2012)_-_15.JPG |
+| 50 | البيجر | CC BY-SA 4.0 | Galizant | https://commons.wikimedia.org/wiki/File:GSL_28R.png |
+| 51 | الفاكس | CC BY-SA 4.0 | Pittigrilli | https://commons.wikimedia.org/wiki/File:Samsung_SF-3100_Inkjet_Fax_Machine.jpg |
+| 52 | نوكيا 3310 | Public domain | Michael Brandtner | https://commons.wikimedia.org/wiki/File:Nokia_3310_blue.jpg |
+| 53 | الووكمان | CC BY-SA 4.0 | Binarysequence | https://commons.wikimedia.org/wiki/File:Original_Sony_Walkman_TPS-L2.JPG |
+| 54 | الأتاري | Public domain | Evan-Amos | https://commons.wikimedia.org/wiki/File:Atari-2600-Wood-4Sw-Set.png |
+| 55 | البلايستيشن | Public domain | Evan-Amos | https://commons.wikimedia.org/wiki/File:PSX-Console-wController.jpg |
+| 56 | القرص المدمج | CC BY-SA 2.5 | The original uploader was Sakurambo~commonswiki at Wikimedia Commons. | https://commons.wikimedia.org/wiki/File:OD_Compact_disc.svg |
+| 57 | الفلاش ميموري | Public domain | Evan-Amos | https://commons.wikimedia.org/wiki/File:SanDisk-Cruzer-USB-4GB-ThumbDrive.jpg |
+| 58 | شريط الفيديو | CC BY-SA 3.0 | Michiel1972 at Dutch Wikipedia | https://commons.wikimedia.org/wiki/File:Videobanden.jpg |
+| 59 | الباور بانك | CC BY-SA 4.0 | Mk2010 | https://commons.wikimedia.org/wiki/File:Charging_a_smartphone_with_a_USB_power_bank.jpg |
+| 60 | الراوتر | CC BY-SA 3.0 | Weihao Chiu @ Chinese Wikipedia | https://commons.wikimedia.org/wiki/File:D-Link_DI-524.jpg |
+| 61 | غسالة الصحون | CC BY-SA 3.0 | No machine-readable author provided. Piotrus assumed (based on copyright claims). | https://commons.wikimedia.org/wiki/File:Dishwasher_with_dishes.JPG |
+| 62 | المكيف الصحراوي | CC BY-SA 1.0 | User:Utkarshsingh.1992 | https://commons.wikimedia.org/wiki/File:Air_cooler.jpg |
+| 63 | مكينة القهوة | CC BY 2.0 | HungryHuy | https://commons.wikimedia.org/wiki/File:Rocket_silver_metal_espresso_machine_on_table.jpg |
+| 64 | الفرن | CC0 | Tomwsulcer | https://commons.wikimedia.org/wiki/File:Stove_oven_combination_and_microwave_oven.jpg |
+| 65 | الشواية | CC BY 2.5 | Brian Chu | https://commons.wikimedia.org/wiki/File:Grilling.jpg |
+| 66 | الدلة | Public domain | Elph | https://commons.wikimedia.org/wiki/File:Dalleh.JPG |
+| 67 | الفنر | CC BY-SA 2.0 |  | https://commons.wikimedia.org/wiki/File:CNW_brakeman%27s_kerosene_lantern.JPG |
+| 68 | السراج | CC BY-SA 4.0 | Combirom2 | https://commons.wikimedia.org/wiki/File:Group_of_ancient_hellenistic_an_roan_oil_lamps.jpg |
+| 69 | الرحى | CC BY-SA 4.0 | Davidbena | https://commons.wikimedia.org/wiki/File:Basalt_quern.jpg |
+| 70 | المهفة | CC BY-SA 3.0 | Booradleyp1 | https://commons.wikimedia.org/wiki/File:Handmade_fan-palm_leaf_1.jpg |
+| 71 | المزولة | Public domain | Wilson44691 | https://commons.wikimedia.org/wiki/File:MootHallSundial.JPG |
+| 72 | الطاحونة الهوائية | CC BY-SA 3.0 | Cnyborg | https://commons.wikimedia.org/wiki/File:DK_Fanoe_Windmill01.JPG |
+| 73 | الناعورة | CC BY-SA 3.0 | Heretiq | https://commons.wikimedia.org/wiki/File:Hama-3_norias.jpg |
+| 74 | الكاميرا المظلمة | CC BY-SA 4.0 | Pitchayawat | https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%87%E0%B8%B2%E0%B8%AA%E0%B8%B0%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A5%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg |
+| 75 | المحرك البخاري | CC BY-SA 4.0 | Petar Milošević | https://commons.wikimedia.org/wiki/File:Steam_locomotive_gear_(J%C5%BD_06-018;_Slovenia).jpg |
