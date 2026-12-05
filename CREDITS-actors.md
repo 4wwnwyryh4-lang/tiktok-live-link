@@ -42,7 +42,7 @@
 | 35 | ظافر العابدين | CC BY 3.0 | El Adl Group | https://commons.wikimedia.org/wiki/File:Zafer_Abdin.jpg |
 | 36 | سعيد التغماوي | CC BY-SA 3.0 | Georges Biard | https://commons.wikimedia.org/wiki/File:Sa%C3%AFd_Taghmaoui_Cannes.jpg |
 | 37 | رشدي زم | CC BY-SA 3.0 | Georges Biard | https://commons.wikimedia.org/wiki/File:Roschdy_Zem_2017_2.jpg |
-| 38 | علي بن سالم | Public domain | غير معروفUnknown author | https://commons.wikimedia.org/wiki/File:Aly_ben_Salem.jpg |
+| 38 | شكري سرحان | Public domain | Unknown authorUnknown author | https://commons.wikimedia.org/wiki/File:Shoukry_Sarhan_2.jpg |
 | 39 | إياد نصار | CC BY 3.0 | Akhbar El yom TV | https://commons.wikimedia.org/wiki/File:%D8%A5%D9%8A%D8%A7%D8%AF_%D9%86%D8%B5%D8%A7%D8%B1.png |
 | 40 | صبا مبارك | CC BY 4.0 | Zafer | https://commons.wikimedia.org/wiki/File:Saba_Mubarak_at_the_2025_Red_Sea_Film_Festival_20251206_(1).jpg |
 | 41 | ميرفت أمين | Public domain | Not credited | https://commons.wikimedia.org/wiki/File:Mervat_Amin_1980.jpg |
