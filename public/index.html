@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>خمّن الصورة</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<section class="home" id="home">
+  <div class="hin">
+    <div class="hl"><svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="#0b2a6b" stroke="#62d4ff" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Cairo">؟</text></svg></div>
+<div id="msel">
+    <h1>اختر وضع اللعب</h1>
+    <div class="mcards">
+      <button class="mc" data-p="solo"><span class="mi">🎯</span><b>اللعب الفردي</b></button>
+      <button class="mc live" data-p="live"><span class="mi">🔴</span><b>وضع البث <span class="beta">بيتا</span></b></button>
+    </div>
+</div>
+<div id="gsel" hidden>
+    <h1>اختر اللعبة</h1>
+    <p class="hs" id="msub" hidden></p>
+<p class="hs"><button class="btn" id="mback">→ العودة للقائمة الرئيسية</button> <button class="btn live" id="liveh">🔴 ربط البث <small>بيتا</small></button></p>
+<div class="cards" id="cards"></div>
+</div>
+  </div>
+</section>
+<header class="top">
+  <button class="logo" id="homeb" aria-label="الرئيسية"><svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="#0b2a6b" stroke="#62d4ff" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Cairo">؟</text></svg><span id="ltxt">تحدّي المِهَن</span></button>
+  <button class="btn backb" id="backb">→ العودة</button>
+  <div class="sp"></div>
+  <div class="tb">
+    <button class="btn" id="snd" aria-pressed="true">🔊 الصوت</button>
+    <button class="btn" id="galb">🖼 كل الصور</button>
+    <button class="btn live" id="liveb">🔴 بث تيك توك <small>بيتا</small></button>
+    <button class="btn" id="setb">الإعدادات</button>
+    <button class="btn" id="full">⛶ ملء الشاشة</button>
+    <button class="btn red" id="end">↺ من جديد</button>
+  </div>
+</header>
+<nav class="chips" id="chips" aria-label="التصنيفات"></nav>
+<main>
+  <section class="stage">
+    <button class="nav r" id="prev" aria-label="السابق">»»</button>
+    <div class="frame">
+      <div class="badge"><div class="nm" id="gname">خمّن المهنة</div><div class="sub" id="catn">الكل</div></div>
+      <div class="img" id="img"><div class="ans" id="ansOv"></div></div>
+      <div class="foot" id="foot">جاهز للعب؟ <i>اضغط ابدأ الجولة</i></div>
+    </div>
+    <button class="nav l" id="next" aria-label="التالي">««</button>
+    <button class="fs" id="fs2" aria-label="ملء الشاشة">⛶</button>
+  </section>
+  <aside id="side">
+    <div class="row"><span class="tag" id="tagn">مهن</span><span class="cnt" id="cnt"></span></div>
+    <h2 class="q" id="qtxt">ما الإجابة؟</h2>
+    <span class="pill" id="words">الإجابة كلمة واحدة</span>
+    <div class="slots" id="slots"></div>
+    <div class="hint" id="hint"></div>
+    <div class="reveal"><small>الإجابة</small><div id="ans"></div><p id="alt"></p></div>
+    <form class="first" id="ff"><input id="who" placeholder="اكتب إجابتك…" autocomplete="off"><button>تحقق</button></form>
+    <div class="res" id="res"></div>
+    <div class="tally"><span>✔ <b id="ok">0</b></span><span>✘ <b id="bad">0</b></span><span>المتبقي <b id="left">0</b></span></div>
+    <button class="btn" id="redo" hidden>↻ راجع أخطائي فقط</button>
+  <div class="lvboard" id="lvboard" hidden><h3>🏆 الترتيب <small>(الفوز عند ١٥٠ نقطة)</small></h3><ol id="lvbl"></ol></div><div class="lvfeed" id="lvfeed" hidden><h3>🔴 تعليقات البث</h3><ul id="lvlist"></ul></div></aside>
+</main>
+<div class="bar">
+  <button class="btn" id="hintb">💡 تلميح</button>
+  <div class="ctrl" id="ctrl" hidden>
+    <button class="btn" id="prevb">→ السابق</button>
+    <button class="btn" id="revb">👁 عرض الإجابة</button>
+    <button class="btn" id="skipb">⏭ تخطي السؤال</button>
+    <button class="btn" id="saveb">☆ حفظ السؤال</button>
+  </div>
+  <button class="go" id="go">▶ ابدأ</button>
+  
+</div>
+<dialog id="lvdlg" class="lvdlg"><div class="row"><h2>🔴 ربط بث تيك توك <span class="beta">بيتا</span></h2><button class="btn" id="lvcls">إغلاق ✕</button></div>
+ <p class="lvnote">المشاهدون يكتبون الإجابة في تعليقات البث، وأول من يجاوب صح يظهر اسمه وصورته على الصورة. الإجابات المرادفة محسوبة.</p>
+ <div class="set">
+  <label>طريقة الربط <select id="lvsrc"><option value="cloud">سيرفر أونلاين (اسم الحساب فقط)</option><option value="tikfinity">TikFinity</option><option value="helper">مساعد خمّن</option></select></label>
+  <label id="lvuserrow">اسم حساب البث <input id="lvuser" dir="ltr" placeholder="@username" autocomplete="off"></label>
+  <label id="lvurlrow">عنوان الاتصال <input id="lvurl" dir="ltr" autocomplete="off"></label>
+  <div class="lvhelp" id="lvhelp1">شغّل برنامج <b>مساعد خمّن</b> على الكمبيوتر (ملف <code>تشغيل.bat</code>) ثم اضغط اتصال، وابدأ البث.</div>
+  <div class="lvhelp" id="lvhelp2" hidden>شغّل TikFinity وسجّل دخولك بحسابك واتصل بالبث، ثم اضغط اتصال هنا. العنوان الافتراضي <code>ws://localhost:21213/</code></div>
+  <div class="lvhelp" id="lvhelp3" hidden>اكتب اسم حسابك، والصق عنوان سيرفرك (من Render) في «عنوان الاتصال»، ثم ابدأ البث واضغط اتصال. ما تحتاج أي برنامج على الجهاز، ويشتغل من أي متصفح.</div>
+  <div class="row"><span class="lvst" id="lvst">غير متصل</span><span><button class="go sm" id="lvgo">اتصال</button> <button class="btn" id="lvstop">قطع</button> <button class="btn" id="lvsim">🤖 محاكاة بث</button></span></div>
+  <label><span>انتقال تلقائي للسؤال التالي بعد الإجابة الصحيحة</span><input type="checkbox" id="lvauto"></label>
+  <label>بعد كم ثانية <input id="lvdelay" type="number" min="2" max="30" style="width:80px"></label>
+  <fieldset class="lvtf"><legend>تجربة بدون بث</legend><div class="row"><input id="lvtn" placeholder="الاسم"><input id="lvtc" placeholder="اكتب تعليقًا مثل: نجار"><button class="btn" id="lvtest">أرسل</button></div></fieldset>
+  <div class="lvhelp" id="lvpc">الربط يعمل من <b>نسخة الكمبيوتر</b> (ملف HTML على جهازك)، لأن صفحة الموقع لا تسمح بالاتصال ببرامج الجهاز.</div>
+ </div>
+</dialog>
+<dialog id="dlg"><h2>الإعدادات</h2>
+  <div class="set">
+    <div class="row"><span></span><button class="btn" id="cls">إغلاق</button></div>
+  </div>
+</dialog>
+<dialog id="gal" class="gal"><div class="row gh"><h2>كل الصور <span class="cnt" id="gcount"></span></h2><div class="tb"><button class="btn" id="gnames" aria-pressed="true">إخفاء الأسماء</button><button class="btn" id="gcls">إغلاق ✕</button></div></div><div class="ggrid" id="ggrid"></div></dialog>
+<div class="win" id="win"><div><div class="crown" id="wcrown">انتهت المراجعة</div><div class="who" id="wn"></div><div class="cnt" id="wp"></div><ol class="wlist" id="wlist" hidden></ol><br><button class="go" id="again">ابدأ من جديد</button> <button class="btn" id="again2">راجع الأخطاء</button></div></div>
+<canvas class="conf" id="conf"></canvas>
+<!-- صور الألعاب (بيانات فقط) — يجب أن تُحمَّل قبل script.js -->
+<script src="data/jobs.js"></script>
+<script src="data/currency.js"></script>
+<script src="data/bread.js"></script>
+<script src="data/myth.js"></script>
+<script src="data/fruit.js"></script>
+<script src="script.js"></script>
+</body>
+</html>

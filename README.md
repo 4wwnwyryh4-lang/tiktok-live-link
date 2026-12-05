@@ -4,9 +4,12 @@
 السيرفر يقرأ تعليقات بثك ويرسلها للعبة. ما تحتاج تثبّت شيء على جهازك.
 
 ## التشغيل على Render (مجاني)
-1. ارفع هذا المجلد على مستودع GitHub جديد.
-2. في render.com: New → Web Service → اختر المستودع.
+1. ارفع المشروع كاملًا (مجلدا `game` و`server`) على مستودع GitHub.
+2. في render.com: New → Web Service → اختر المستودع، واكتب `server` في خانة Root Directory.
 3. Build: `npm install` — Start: `npm start` — الخطة: Free.
+
+السيرفر يقدّم اللعبة نفسها على نفس العنوان: يبحث عن ملفاتها في `GAME_DIR` إن وُجد، ثم `server/public`، ثم `../game`.
+إذا رفعت مجلد `server` وحده، انسخ محتويات `game` إلى `server/public`.
 4. بعد النشر انسخ العنوان (مثل https://tiktok-live-link.onrender.com).
 
 اختياري: لو كثرت الأخطاء، سجّل في eulerstream.com وحط المفتاح في متغير البيئة `EULER_API_KEY`.
