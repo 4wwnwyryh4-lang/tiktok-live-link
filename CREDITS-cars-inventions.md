@@ -166,3 +166,4 @@
 | 73 | الناعورة | CC BY-SA 3.0 | Heretiq | https://commons.wikimedia.org/wiki/File:Hama-3_norias.jpg |
 | 74 | الكاميرا المظلمة | CC BY-SA 4.0 | Pitchayawat | https://commons.wikimedia.org/wiki/File:%E0%B9%80%E0%B8%87%E0%B8%B2%E0%B8%AA%E0%B8%B0%E0%B8%97%E0%B9%89%E0%B8%AD%E0%B8%99%E0%B8%9E%E0%B8%A3%E0%B8%B0%E0%B8%98%E0%B8%B2%E0%B8%95%E0%B8%B8%E0%B8%A5%E0%B8%B3%E0%B8%9B%E0%B8%B2%E0%B8%87%E0%B8%AB%E0%B8%A5%E0%B8%A7%E0%B8%87.jpg |
 | 75 | المحرك البخاري | CC BY-SA 4.0 | Petar Milošević | https://commons.wikimedia.org/wiki/File:Steam_locomotive_gear_(J%C5%BD_06-018;_Slovenia).jpg |
+| 76 | الصندوق المبيت | صورة أرسلها صاحب اللعبة |  | مقصوصة بدون الشعار |

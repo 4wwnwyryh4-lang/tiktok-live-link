@@ -17,15 +17,44 @@
     <div class="mcards">
       <button class="mc" data-p="solo"><span class="mi">🎯</span><b>اللعب الفردي</b></button>
       <button class="mc live" data-p="live"><span class="mi">🔴</span><b>وضع البث <span class="beta">بيتا</span></b></button>
+      <button class="mc rvc" id="rvopen"><span class="mi">🧠</span><b>المراجعة الذكية</b><span id="rvbadge"></span></button>
     </div>
 </div>
 <div id="gsel" hidden>
     <h1>اختر اللعبة</h1>
     <p class="hs" id="msub" hidden></p>
-<p class="hs"><button class="btn" id="mback">→ العودة للقائمة الرئيسية</button> <button class="btn live" id="liveh">🔴 ربط البث <small>بيتا</small></button></p>
+<p class="hs"><button class="btn" id="mback">→ العودة للقائمة الرئيسية</button> <button class="btn live" id="liveh">🔴 ربط البث <small>بيتا</small></button> <button class="btn rvb" id="rvopen2">🧠 المراجعة الذكية</button></p>
 <div class="cards" id="cards"></div>
 </div>
   </div>
+</section>
+<section class="rv" id="rv" hidden>
+ <div class="rvin">
+  <div class="rvtop"><button class="btn backb" id="rvback">→ العودة</button><h1>🧠 المراجعة الذكية</h1></div>
+  <div id="rvhub">
+   <p class="hs">تعيد لك كل صورة قبل أن تنساها: ما تخطئ فيه يرجع قريبًا، وما تتقنه يتباعد حتى أسابيع. أخطاؤك في اللعب الفردي تنضاف هنا تلقائيًا.</p>
+   <div class="rvstats" id="rvstats"></div>
+   <button class="go" id="rvall">▶ ابدأ مراجعة اليوم</button>
+   <div class="rvgames" id="rvgames"></div>
+   <div class="rvhard" id="rvhard"></div>
+  </div>
+  <div id="rvplay" hidden>
+   <div class="rvbar"><div class="rvprog"><i id="rvpi"></i></div><span id="rvpn"></span><button class="btn" id="rvquit">إنهاء الجولة</button></div>
+   <div class="rvcard">
+    <div class="rvimg" id="rvimg"></div>
+    <div class="rvq">
+     <div class="row"><span class="tag" id="rvtag"></span><small id="rvlvl"></small></div>
+     <h2 id="rvqt"></h2>
+     <div class="rvopts" id="rvopts"></div>
+     <form class="first" id="rvform" hidden><input id="rvin" placeholder="اكتب الإجابة من ذاكرتك…" autocomplete="off"><button>تحقق</button></form>
+     <button class="btn" id="rvidk">🤷 لا أعرف</button>
+     <div class="rvfb" id="rvfb"></div>
+     <button class="go" id="rvnext" hidden>التالي ⟵</button>
+    </div>
+   </div>
+  </div>
+  <div id="rvend" class="rvend" hidden></div>
+ </div>
 </section>
 <header class="top">
   <button class="logo" id="homeb" aria-label="الرئيسية"><svg viewBox="0 0 40 40"><path d="M20 2 36 11v18L20 38 4 29V11Z" fill="#0b2a6b" stroke="#62d4ff" stroke-width="2"/><text x="20" y="27" text-anchor="middle" font-size="20" font-weight="900" fill="#fff" font-family="Cairo">؟</text></svg><span id="ltxt">تحدّي المِهَن</span></button>
@@ -64,7 +93,6 @@
     <div class="res" id="res"></div>
     <div class="tally"><span>✔ <b id="ok">0</b></span><span>✘ <b id="bad">0</b></span><span>المتبقي <b id="left">0</b></span></div>
     <button class="btn" id="redo" hidden>↻ راجع أخطائي فقط</button>
-    <div class="smart"><button class="btn" id="smartb" aria-pressed="false" title="يعيد عليك الأسئلة التي تخطئ فيها أكثر، ويؤخر التي أتقنتها">🧠 المراجعة الذكية</button><small id="smartst"></small></div>
   <div class="lvboard" id="lvboard" hidden><h3>🏆 الترتيب <small>(الفوز عند ١٥٠ نقطة)</small></h3><ol id="lvbl"></ol></div><div class="lvfeed" id="lvfeed" hidden><h3>🔴 تعليقات البث</h3><ul id="lvlist"></ul></div></aside>
 </main>
 <div class="bar">

@@ -1530,7 +1530,8 @@ const QI=[
 ['الطاحونة الهوائية','طاحونة هواء، طاحونة','sci'],
 ['الناعورة','ناعورة، نواعير','sci'],
 ['الكاميرا المظلمة','الغرفة المظلمة، كاميرا مظلمة','sci'],
-['المحرك البخاري','محرك بخاري','sci']
+['المحرك البخاري','محرك بخاري','sci'],
+['الصندوق المبيت','صندوق مبيت، المبيت','old']
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذا الاختراع؟',ph:1}));
 const CI=[['all','الكل'],['noimg','بانتظار صورة'],['tech','اتصالات وإلكترونيات'],['home','أجهزة البيت'],['sci','علوم واختراعات قديمة'],['move','نقل وحركة'],['old','تراثيات']];
 {const IM=KHAMMIN_DATA.IMG_i;QI.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
@@ -1564,24 +1565,12 @@ const fanfare=()=>[523,659,784,1046].forEach((f,k)=>setTimeout(()=>beep(f,.18,.1
 /* ============ العرض ============ */
 function renderChips(){$('chips').innerHTML=CATS.map(([k,n])=>k=='sep'?`<span class="sepc">${n}</span>`:`<button class="chip" data-c="${k}" aria-pressed="${k==cat}">${n}<b>${Q.filter(q=>inCat(q,k)).length}</b></button>`).join('')}
 let started=false,RES={};
-/* ============ المراجعة الذكية (اللعب الفردي) ============
-   لكل سؤال درجة من 0 إلى 5 تُحفظ في الجهاز: الصح يرفعها درجة، والخطأ أو عرض الإجابة يرجعها للصفر.
-   السؤال يعود للمراجعة بعد مدة تطول مع الدرجة. الجولة الذكية (20 سؤالًا): ما حان وقته (الأضعف أولًا)، ثم الجديد، ثم الأقرب موعدًا. */
-const SRI=[0,6e5,36e5,864e5,3*864e5,7*864e5],SRN=20;// فورًا، 10 دقائق، ساعة، يوم، 3 أيام، أسبوع
 const isLive=()=>document.body.classList.contains('lvm');// وضع البث مُعرَّف لاحقًا داخل كتلة خاصة
-let SMART=store.get("smart",false),SRS={};
-const srsDue=r=>r.t+SRI[r.b];
-function srsMark(q,y){if(isLive()||!q)return;const r=SRS[q.a]||{b:0,t:0};r.b=y?Math.min(r.b+1,5):0;r.t=Date.now();SRS[q.a]=r;store.set("srs_"+mode,SRS)}
-function smartOrder(ks){const now=Date.now(),due=[],fresh=[],later=[];
- shuffle(ks.slice()).forEach(k=>{const r=SRS[Q[k].a];(!r?fresh:srsDue(r)<=now?due:later).push(k)});
- due.sort((a,b)=>SRS[Q[a].a].b-SRS[Q[b].a].b);later.sort((a,b)=>srsDue(SRS[Q[a].a])-srsDue(SRS[Q[b].a]));
- return [...due,...fresh,...later].slice(0,SRN)}
-function srsPaint(ks){ks=ks||Q.map((q,k)=>k).filter(k=>inCat(Q[k],cat));const now=Date.now();let m=0,d=0,n=0;
- ks.forEach(k=>{const r=SRS[Q[k].a];if(!r)n++;else if(r.b>=3)m++;if(r&&srsDue(r)<=now)d++});
- $("smartb").setAttribute("aria-pressed",SMART);$("smartb").textContent=SMART?"🧠 المراجعة الذكية: تعمل":"🧠 المراجعة الذكية";
- $("smartst").textContent=`أتقنت ${m} · تحتاج مراجعة ${d} · جديدة ${n}`}
-function build(list){const ks=Q.map((q,k)=>k).filter(k=>inCat(Q[k],cat));order=list?shuffle(list):SMART&&!isLive()?smartOrder(ks):shuffle(ks);srsPaint(ks);i=0;ok=0;bad=0;wrong=[];RES={};started=false;tally();if(!order.length){stopTimer();phase='idle';answered=false;$('img').innerHTML='<div class="waitmsg" style="display:grid">لا توجد أسئلة هنا بعد</div>';$('go').hidden=true;$('ctrl').hidden=true;$('who').disabled=true;$('who').value='';$('slots').innerHTML='';$('hint').textContent='';$('res').textContent='';$('side').classList.remove('shown');$('cnt').textContent='';return}$('go').hidden=false;show()}
-function tally(){$('ok').textContent=ok;$('bad').textContent=bad;$('left').textContent=Math.max(0,order.length-ok-bad);$('redo').hidden=!wrong.length;if(!isLive()&&Q)srsPaint()}
+/* المراجعة الذكية صفحة مستقلة (انظر «مركز المراجعة» أدناه). من اللعب الفردي يُسجَّل الخطأ فقط فيدخل المراجعة. */
+function srsMark(q,y){if(isLive()||!q||y||(q.ph&&!q.img))return;const S=store.get('srs_'+mode,{}),r=S[q.a]||{b:0,t:0,n:0,w:0};
+ r.b=r.b>=3?1:0;r.t=Date.now();r.w=(r.w||0)+1;S[q.a]=r;store.set('srs_'+mode,S)}
+function build(list){const ks=Q.map((q,k)=>k).filter(k=>inCat(Q[k],cat));order=list?shuffle(list):shuffle(ks);i=0;ok=0;bad=0;wrong=[];RES={};started=false;tally();if(!order.length){stopTimer();phase='idle';answered=false;$('img').innerHTML='<div class="waitmsg" style="display:grid">لا توجد أسئلة هنا بعد</div>';$('go').hidden=true;$('ctrl').hidden=true;$('who').disabled=true;$('who').value='';$('slots').innerHTML='';$('hint').textContent='';$('res').textContent='';$('side').classList.remove('shown');$('cnt').textContent='';return}$('go').hidden=false;show()}
+function tally(){$('ok').textContent=ok;$('bad').textContent=bad;$('left').textContent=Math.max(0,order.length-ok-bad);$('redo').hidden=!wrong.length}
 function show(){const q=Q[order[i]];stopTimer();phase=started?'run':'idle';hintLvl=0;seed=order[i]*97+13;
  const box=$('img');box.classList.remove('in','shown');box.classList.toggle('wait',!started);box.innerHTML=draw(q)+'<div class="ans" id="ansOv"></div><div class="waitmsg"><button class="bigstart" type="button">▶ ابدأ</button></div>';void box.offsetWidth;box.classList.add('in');
  $('ansOv').textContent=q.a;$('ans').innerHTML=ansH(q);$('alt').innerHTML=q.alt?'<b>إجابات أخرى مقبولة</b>'+esc(q.alt):'';
@@ -1621,7 +1610,7 @@ $('go').onclick=main;$('img').addEventListener('click',e=>{if(e.target.closest('
 $('saveb').onclick=()=>{const q=Q[order[i]];if(!q)return;SAVED.has(q.a)?SAVED.delete(q.a):SAVED.add(q.a);store.set('saved_'+mode,[...SAVED]);paintSave();renderChips()};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('hintb').onclick=hint;
 $('full').onclick=fsToggle;$('fs2').onclick=fsToggle;
 $('ff').addEventListener('submit',e=>{e.preventDefault();check()});
-function setMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));SRS=store.get('srs_'+m,{});cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
+function setMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
  $('gname').textContent=g.n;$('tagn').textContent=g.tag;$('ltxt').textContent=g.logo;document.title=g.n;
  $('home').hidden=true;renderChips();build()}
 function home(){stopTimer();$('home').hidden=false;const m0=mode;
@@ -1635,7 +1624,87 @@ $('gnames').onclick=()=>{const g=$('gal');g.classList.toggle('hide');const hd=g.
 $('ggrid').addEventListener('click',e=>{const b=e.target.closest('.gi');if(!b)return;const k=+b.dataset.k;$('gal').close();if(!inCat(Q[k],cat)){cat='all';store.set('cat_'+mode,cat);renderChips();build()}else if(!order.includes(k))build();i=order.indexOf(k);if(i<0)i=0;show()});
 $('setb').onclick=()=>$('dlg').showModal();$('cls').onclick=()=>$('dlg').close();
 $('redo').onclick=()=>build(wrong.slice());
-$('smartb').onclick=()=>{SMART=!SMART;store.set('smart',SMART);build()};
+/* ============ مركز المراجعة الذكية (صفحة مستقلة) ============
+   لكل صورة مستوى من 0 إلى 6 محفوظ في الجهاز (srs_<اللعبة>): الصح يرفعه درجة، والخطأ يرجعه للبداية.
+   تعود الصورة بعد: فورًا، 10 دقائق، يوم، 3 أيام، أسبوع، 16 يومًا، 35 يومًا. المستوى 4 فما فوق = «أتقنتها».
+   الصور الجديدة والضعيفة تُسأل باختيار من 4، ومن المستوى 2 تكتب الإجابة بنفسك (تذكّر حقيقي).
+   الخطأ يعود مرة ثانية في نفس الجولة بعد ثلاث صور. أخطاء اللعب الفردي تدخل هنا تلقائيًا. */
+const RVI=[0,6e5,864e5,3*864e5,7*864e5,16*864e5,35*864e5],RVMAX=6,RVM=4,RVN=20,RVNEW=8,RVGOAL=20;
+const rvLoad=m=>store.get('srs_'+m,{}),rvDue=r=>r.t+RVI[Math.min(r.b,RVMAX)];
+const rvPool=m=>GM[m].Q.map((q,k)=>({m,k,q})).filter(x=>x.q&&x.q.a&&!(x.q.ph&&!x.q.img));
+const rvDay=(d=new Date())=>d.toLocaleDateString('en-CA');
+function rvStats(m){const S=rvLoad(m),now=Date.now();let nw=0,lr=0,ms=0,due=0,next=Infinity;
+ rvPool(m).forEach(({q})=>{const r=S[q.a];if(!r){nw++;return}r.b>=RVM?ms++:lr++;const d=rvDue(r);d<=now?due++:next=Math.min(next,d)});return {nw,lr,ms,due,next,tot:nw+lr+ms}}
+function rvStreak(){const L=store.get('rvlog',{}),d=new Date();let s=0;if(!L[rvDay(d)])d.setDate(d.getDate()-1);while(L[rvDay(d)]){s++;d.setDate(d.getDate()-1)}return s}
+const arN=(n,one,two,few)=>n==1?one:n==2?two:n>=3&&n<=10?n+' '+few:n+' '+one.split(' ')[0];// عدد مع المعدود بالعربي
+const rvWhen=t=>{const s=(t-Date.now())/1e3;return s<60?'الآن':'بعد '+(s<3600?arN(Math.ceil(s/60),'دقيقة','دقيقتين','دقائق'):s<86400?arN(Math.ceil(s/3600),'ساعة','ساعتين','ساعات'):arN(Math.ceil(s/86400),'يوم','يومين','أيام'))};
+function rvDraw(x){const m0=mode;mode=x.m;seed=x.k*97+13;try{return draw(x.q)}finally{mode=m0}}
+const rvQt=x=>x.m=='cur'?`ما عملة ${esc(x.q.cty)}؟ <img class="flg" src="${x.q.flag}" alt="">`:esc(x.q.qt||'ما الإجابة؟');
+let RV=null;
+function rvOpen(){$('rv').hidden=false;rvHub()}
+function rvClose(){$('rv').hidden=true;RV=null;rvBadge()}
+function rvBadge(){let d=0;for(const m in GM)d+=rvStats(m).due;const b=$('rvbadge');if(b)b.textContent=d?`${arN(d,'صورة واحدة','صورتان','صور')} تنتظر مراجعتك`:'تعلّم الصور وثبّتها في ذاكرتك'}
+function rvView(v){['rvhub','rvplay','rvend'].forEach(id=>$(id).hidden=id!=v);$('rv').scrollTop=0}
+function rvHub(){rvView('rvhub');const L=store.get('rvlog',{}),td=L[rvDay()]||0;let due=0,nw=0,ms=0,tot=0;
+ const rows=Object.entries(GM).map(([m,g])=>{const s=rvStats(m);due+=s.due;nw+=s.nw;ms+=s.ms;tot+=s.tot;return [m,g,s]});
+ $('rvstats').innerHTML=[['🔥',rvStreak(),'أيام متتالية'],['🎯',`${Math.min(td,RVGOAL)}/${RVGOAL}`,'هدف اليوم',Math.min(1,td/RVGOAL)],['⏰',due,'تنتظر المراجعة'],['🏆',ms,`أتقنتها من ${tot}`]]
+  .map(([i,v,t,p])=>`<div class="rvs"><span>${i}</span><b>${v}</b><small>${t}</small>${p!=null?`<i style="--p:${p}"></i>`:''}</div>`).join('');
+ const dn=Math.min(due,RVN),sz=dn+Math.min(nw,RVNEW,RVN-dn);$('rvall').textContent=due?`▶ ابدأ مراجعة اليوم · ${arN(sz,'صورة واحدة','صورتان','صور')}`:nw?'▶ تعلّم صورًا جديدة':'▶ تدرّب قبل موعدك';
+ $('rvgames').innerHTML=rows.map(([m,g,s])=>{const pc=n=>(100*n/Math.max(1,s.tot)).toFixed(1)+'%';const th=rvPool(m).find(x=>x.k==g.th)||rvPool(m)[0];
+  return `<div class="rvg"><div class="gimg">${th?rvDraw(th):''}</div><div><b>${g.n}</b>
+  <div class="rvmb" title="أتقنت ${s.ms} · أتعلّم ${s.lr} · جديدة ${s.nw}"><i class="ms" style="width:${pc(s.ms)}"></i><i class="lr" style="width:${pc(s.lr)}"></i></div>
+  <small>${s.due?`<em>${s.due} تنتظرك الآن</em> · `:''}أتقنت ${s.ms} من ${s.tot}${!s.due&&s.next<Infinity?` · القادمة ${rvWhen(s.next)}`:''}</small></div>
+  <button class="btn" data-rm="${m}">${s.due?'راجع':s.nw?'تعلّم':'تدرّب'}</button></div>`}).join('');
+ const hard=[];for(const m in GM){const S=rvLoad(m);rvPool(m).forEach(x=>{const r=S[x.q.a];if(r&&(r.w||0)>=2&&r.b<RVM)hard.push(Object.assign(x,{w:r.w}))})}
+ hard.sort((a,b)=>b.w-a.w);RV={hard:hard.slice(0,12)};
+ $('rvhard').innerHTML=hard.length?`<h3>😓 الأصعب عليك</h3><div class="rvhl">${RV.hard.map(x=>`<span>${esc(x.q.a)} <small>✘${x.w}</small></span>`).join('')}</div><button class="btn" id="rvhardb">ركّز على الأصعب</button>`:'';
+ if(hard.length)$('rvhardb').onclick=()=>rvStart(RV.hard.slice(),Object.keys(GM))}
+function rvPick(ms){const now=Date.now(),due=[],fresh=[],later=[];
+ ms.forEach(m=>{const S=rvLoad(m);rvPool(m).forEach(x=>{x.r=S[x.q.a];(!x.r?fresh:rvDue(x.r)<=now?due:later).push(x)})});
+ shuffle(due).sort((a,b)=>a.r.b-b.r.b);later.sort((a,b)=>rvDue(a.r)-rvDue(b.r));
+ let L=due.slice(0,RVN);if(L.length<RVN)L=L.concat(shuffle(fresh).slice(0,Math.min(RVNEW,RVN-L.length)));
+ if(!L.length)L=later.slice(0,10);return shuffle(L)}
+function rvStart(L,scope){if(!L.length)return;RV={list:L,scope,i:0,ok:0,bad:0,up:0,miss:[],n:L.length};rvView('rvplay');rvShow()}
+function rvOpts(x){const P=rvPool(x.m).map(y=>y.q).filter(q=>norm(q.a)!=norm(x.q.a)),sg=q=>!x.q.g||q.g==x.q.g;
+ const out=[];for(const q of [...shuffle(P.filter(q=>q.c==x.q.c&&sg(q))),...shuffle(P.filter(sg)),...shuffle(P)]){if(out.length>=3)break;if(!out.some(o=>o.a==q.a))out.push(q)}return shuffle([x.q,...out])}
+function rvShow(){const x=RV.list[RV.i],r=rvLoad(x.m)[x.q.a],typed=!x.re&&r&&r.b>=2;RV.ans=false;
+ $('rvpi').style.width=(100*RV.i/RV.list.length)+'%';$('rvpn').textContent=`${RV.i+1} / ${RV.list.length}`;
+ $('rvimg').innerHTML=rvDraw(x);$('rvtag').textContent=GM[x.m].tag;$('rvqt').innerHTML=rvQt(x);
+ $('rvlvl').innerHTML=x.re?'↺ محاولة ثانية — ثبّتها':!r?'🆕 صورة جديدة':`المستوى <span class="rvdots">${[...Array(RVMAX)].map((_,k)=>`<i class="${k<r.b?'on':''}"></i>`).join('')}</span>`;
+ $('rvfb').innerHTML='';$('rvnext').hidden=true;$('rvidk').hidden=false;
+ $('rvopts').hidden=typed;$('rvform').hidden=!typed;$('rvin').value='';$('rvin').disabled=false;
+ if(typed)setTimeout(()=>$('rvin').focus({preventScroll:true}),30);
+ else $('rvopts').innerHTML=rvOpts(x).map((q,k)=>`<button class="rvo" data-a="${esc(q.a)}"><kbd>${k+1}</kbd>${esc(q.a)}</button>`).join('')}
+function rvAnswer(y,given){if(!RV||RV.ans)return;RV.ans=true;const x=RV.list[RV.i],now=Date.now();
+ document.querySelectorAll('.rvo').forEach(b=>{b.disabled=true;if(b.dataset.a==x.q.a)b.classList.add('y');else if(b.dataset.a===given)b.classList.add('n')});$('rvin').disabled=true;$('rvidk').hidden=true;
+ let msg='';
+ if(!x.re){const S=rvLoad(x.m),r=S[x.q.a]||{b:0,t:0,n:0,w:0},b0=r.b;
+  r.b=y?Math.min(b0+1,RVMAX):b0>=3?1:0;r.t=now;r.n=(r.n||0)+1;if(!y)r.w=(r.w||0)+1;S[x.q.a]=r;store.set('srs_'+x.m,S);
+  const L=store.get('rvlog',{});L[rvDay()]=(L[rvDay()]||0)+1;store.set('rvlog',L);
+  if(y){RV.ok++;if(r.b>b0)RV.up++;msg=r.b>=RVM&&b0<RVM?'🏆 أتقنتها! ':'';msg+=`تعود لك ${rvWhen(now+RVI[r.b])}`}
+  else{RV.bad++;RV.miss.push(x);msg='ستعود لك بعد قليل في هذه الجولة'}}
+ else msg=y?'👍 ثبتت':'لا بأس — ستعود في الجولة القادمة';
+ if(!y&&!x.re)RV.list.splice(Math.min(RV.i+4,RV.list.length),0,Object.assign({},x,{re:true}));
+ const kw=(x.q.kw||[]).map(t=>'<li>'+esc(t)+'</li>').join('');
+ $('rvfb').innerHTML=`<div class="res ${y?'y':'n'}">${y?'✔ صح!':'✘ '+(given?'إجابتك: '+esc(given):'لا بأس')}</div>
+  <div class="rva"><small>الإجابة</small><b>${ansH(x.q)}</b>${x.q.alt?`<p>يُقبل أيضًا: ${esc(x.q.alt)}</p>`:''}</div>${kw?`<ul class="clues">${kw}</ul>`:''}<p class="rvwhen">${msg}</p>`;
+ y?beep(880,.12):beep(220,.3,.15);$('rvnext').hidden=false;$('rvnext').focus({preventScroll:true})}
+function rvNext(){if(!RV)return;RV.i++;RV.i>=RV.list.length?rvEnd():rvShow()}
+function rvEnd(){rvView('rvend');const t=RV.ok+RV.bad,p=t?Math.round(100*RV.ok/t):0;let nx=Infinity;for(const m of RV.scope)nx=Math.min(nx,rvStats(m).next);
+ let due=0;for(const m of RV.scope)due+=rvStats(m).due;
+ $('rvend').innerHTML=`<div class="crown">انتهت الجولة</div><div class="rvbig">${p}%</div><p class="hs">أجبت صح ${RV.ok} من ${t} · ارتقى مستوى ${arN(RV.up,'صورة واحدة','صورتين','صور')} · 🔥 ${arN(rvStreak(),'يوم','يومين','أيام')} متتالية</p>
+  ${RV.miss.length?`<h3>تحتاج تثبيت</h3><div class="rvhl">${RV.miss.map(x=>`<span>${ansH(x.q)}</span>`).join('')}</div>`:'<p class="rvwhen">كلها صح 👏</p>'}
+  <p class="rvwhen">${due?`ما زال ينتظرك ${arN(due,'صورة واحدة','صورتين','صور')}`:nx<Infinity?`المراجعة القادمة ${rvWhen(nx)}`:''}</p>
+  <button class="go" id="rvagain">جولة أخرى</button> <button class="btn" id="rvhome">العودة للمراجعة</button>`;
+ $('rvagain').onclick=()=>rvStart(rvPick(RV.scope),RV.scope);$('rvhome').onclick=rvHub;if(t&&!RV.bad){fanfare();confetti()}}
+$('rvopen').onclick=$('rvopen2').onclick=rvOpen;$('rvback').onclick=()=>{if(!$('rvplay').hidden&&RV&&RV.ok+RV.bad)rvEnd();else if(!$('rvhub').hidden)rvClose();else rvHub()};
+$('rvall').onclick=()=>{const s=Object.keys(GM);rvStart(rvPick(s),s)};
+$('rvgames').addEventListener('click',e=>{const b=e.target.closest('[data-rm]');if(b)rvStart(rvPick([b.dataset.rm]),[b.dataset.rm])});
+$('rvopts').addEventListener('click',e=>{const b=e.target.closest('.rvo');if(b)rvAnswer(b.dataset.a==RV.list[RV.i].q.a,b.dataset.a)});
+$('rvform').addEventListener('submit',e=>{e.preventDefault();const v=$('rvin').value.trim();if(!v||RV.ans)return;const q=RV.list[RV.i].q;rvAnswer([q.a,...(q.alt?q.alt.split('،'):[])].map(norm).includes(norm(v)),v)});
+$('rvidk').onclick=()=>rvAnswer(false,'');$('rvnext').onclick=rvNext;$('rvquit').onclick=()=>RV&&RV.ok+RV.bad?rvEnd():rvHub();
+document.addEventListener('keydown',e=>{if($('rv').hidden||$('rvplay').hidden||!RV||RV.ans||e.target.tagName=='INPUT')return;const b=document.querySelectorAll('.rvo')[+e.key-1];if(b&&!$('rvopts').hidden){e.preventDefault();b.click()}});
+rvBadge();
 const sb=$('snd');const paintS=()=>{sb.textContent=sound?'🔊 الصوت':'🔇 صامت';sb.setAttribute('aria-pressed',sound)};paintS();sb.onclick=()=>{sound=!sound;store.set('sound',sound);paintS()};
 $('end').onclick=()=>build();
 $('again').onclick=()=>{$('win').classList.remove('on');build()};
@@ -1691,7 +1760,7 @@ $('lvgo').onclick=lvConnect;$('lvstop').onclick=()=>lvClose();
 {
 let PLAY=store.get('play','solo'),PLAYSET=false,LIVEM=false,SC=new Map(),LQ={},LT={},LQT=null;const PTS=[30,20,10],MED=['🥇','🥈','🥉'];
 function applyPlay(){LIVEM=PLAY=='live';document.body.classList.toggle('lvm',LIVEM);$('liveh').hidden=!LIVEM;$('msub').innerHTML=LIVEM?'🔴 وضع البث <span class="beta">بيتا</span> — أول ٣ يجاوبون صح: ٣٠ · ٢٠ · ١٠ نقطة':'🎯 اللعب الفردي — راجع بالصور واكتب إجابتك'}
-document.querySelectorAll('.mc').forEach(b=>b.onclick=()=>{PLAY=b.dataset.p;store.set('play',PLAY);PLAYSET=true;applyPlay();$('msel').hidden=true;$('gsel').hidden=false});
+document.querySelectorAll('.mc[data-p]').forEach(b=>b.onclick=()=>{PLAY=b.dataset.p;store.set('play',PLAY);PLAYSET=true;applyPlay();$('msel').hidden=true;$('gsel').hidden=false});
 $('mback').onclick=()=>{PLAYSET=false;$('msel').hidden=false;$('gsel').hidden=true};
 {const _h=home;home=function(){clearTimeout(LQT);_h();$('msel').hidden=PLAYSET;$('gsel').hidden=!PLAYSET;applyPlay()}}
 $('homeb').onclick=$('backb').onclick=()=>home();
