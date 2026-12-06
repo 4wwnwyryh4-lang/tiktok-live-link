@@ -139,6 +139,139 @@
 | 47 | مارغو روبي | CC0 | Ondine Goat | https://commons.wikimedia.org/wiki/File:Margot_Robbie_Wuthering_Heights_premiere_(cropped).jpg |
 | 48 | جينيفر أنيستون | CC BY-SA 3.0 | Angela George | https://commons.wikimedia.org/wiki/File:JenniferAnistonHWoFFeb2012.jpg |
 | 49 | زندايا | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:Zendaya-byPhilipRomano.jpg |
+| 50 | مارك والبرغ | Public domain | U.S. Marine Corps photo by Sgt. Jorge A. Rosales | https://commons.wikimedia.org/wiki/File:Mark_Wahlberg_2021.jpg |
+| 51 | بن أفليك | CC BY-SA 4.0 | LucaFazPhoto | https://commons.wikimedia.org/wiki/File:Ben_Affleck_at_83rd_Venice_International_Film_Festival-1_(cropped).jpg |
+| 52 | جيك جيلنهال | CC BY-SA 4.0 | Toglenn | https://commons.wikimedia.org/wiki/File:Jake_Gyllenhaal_2019_by_Glenn_Francis.jpg |
+| 53 | ماثيو ماكونهي | CC BY-SA 4.0 | Gabriel Hutchinson | https://commons.wikimedia.org/wiki/File:Matthew_McConaughey_at_the_2025_Toronto_Film_Festival_(3x4_cropped).jpg |
+| 54 | كيفن هارت | CC BY-SA 2.0 | Eva Rinaldi | https://commons.wikimedia.org/wiki/File:Kevin_Hart_2014_(cropped_2).jpg |
+| 55 | آدم ساندلر | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Jackie_Sandler_Adam_Sandler_Jay_Kelly-36_(3x4).jpg |
+| 56 | بن ستيلر | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:BenStiller-byPhilipRomano.jpg |
+| 57 | أوين ويلسون | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:OwenWilson-byPhilipRomano.jpg |
+| 58 | ستيف كاريل | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Steve_Carell_-_The_40-Year-Old-Virgin.jpg |
+| 59 | بيل موراي | CC BY-SA 4.0 | Timelessblue | https://commons.wikimedia.org/wiki/File:Bill_Murray_at_the_2025_Sundance_Film_Festival_2_(cropped).jpg |
+| 60 | جاك نيكلسون | CC BY-SA 3.0 | Georges Biard | https://commons.wikimedia.org/wiki/File:Jack_Nicholson_2002.jpg |
+| 61 | كلينت إيستوود | Public domain | Lance Cpl. Melissa I. Ugalde | https://commons.wikimedia.org/wiki/File:Clint_Eastwood_visits_MCB_Camp_Pendleton_(1)_(cropped).jpg |
+| 62 | كيفن كوستنر | CC BY-SA 4.0 | Ariela Ortiz-Barrantes | https://commons.wikimedia.org/wiki/File:Kevin_Costner_at_81st_Venice_Film_Festival_(cropped).jpg |
+| 63 | بروس ويليس | CC BY-SA 3.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Bruce_Willis_by_Gage_Skidmore_3.jpg |
+| 64 | نيكولاس كيج | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Nicolas_Cage_at_Los_Angeles_Comic_Con_2026-2.jpg |
+| 65 | جون ترافولتا | CC BY-SA 2.0 | RON RAFFETY | https://commons.wikimedia.org/wiki/File:John_Travolta_in_2024_(cropped).jpg |
+| 66 | مايكل دوغلاس | CC BY-SA 4.0 | User:Janbery | https://commons.wikimedia.org/wiki/File:59th_Karlovy_Vary_International_Film_Festival,_Michael_Douglas_09(cropped).jpg |
+| 67 | داستن هوفمان | CC BY-SA 4.0 | Sara Komatsu | https://commons.wikimedia.org/wiki/File:Dustin_Hoffman_at_the_2025_Toronto_International_Film_Festival._02_(cropped).jpg |
+| 68 | روبن ويليامز | CC BY-SA 2.0 | Kingkongphoto &amp; www.celebrity-photos.com from Laurel, Maryland, USA | https://commons.wikimedia.org/wiki/File:Robin_Williams_1996_(cropped)_2.jpg |
+| 69 | جيف بريدجز | CC BY-SA 3.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Jeff_Bridges_by_Gage_Skidmore_4.jpg |
+| 70 | إدوارد نورتون | CC BY 4.0 | Max Surprenant | https://commons.wikimedia.org/wiki/File:Ed_Norton_and_Shauna_Robertson_TIFF_2025_(cropped).jpg |
+| 71 | كريس برات | CC BY 2.0 | Dick Thomas Johnson from Tokyo, Japan | https://commons.wikimedia.org/wiki/File:Chris_Pratt_Jurassic_World_Fallen_Kingdom_Japan_Premiere_Red_Carpet_(3x4_cropped).jpg |
+| 72 | كريس باين | CC BY-SA 4.0 | Colleen Sturtevant | https://commons.wikimedia.org/wiki/File:Chris_Pine_(Cropped).jpg |
+| 73 | مارك رافالو | CC BY-SA 2.0 | Gage Skidmore from Peoria, AZ, United States of America | https://commons.wikimedia.org/wiki/File:Mark_Ruffalo_(36201774756)_(cropped).jpg |
+| 74 | جيريمي رينر | CC BY 4.0 | Max Surprenant | https://commons.wikimedia.org/wiki/File:Jeremy_Renner_at_TIFF_2025_(cropped).jpg |
+| 75 | بول رود | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Paul_Rudd_at_the_2026_New_York_Film_Festival-003.jpg |
+| 76 | تشانينغ تيتوم | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Channing_Tatum_at_the_2026_Berlin_International_Film_Festival-69843.jpg |
+| 77 | جاريد ليتو | CC BY-SA 3.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Jared_Leto_by_Gage_Skidmore_2.jpg |
+| 78 | أوستن بتلر | CC BY-SA 4.0 | Gabriel Hutchinson | https://commons.wikimedia.org/wiki/File:Austin_Butler_at_the_2025_Cannes_Film_Festival_02.jpg |
+| 79 | تيموثي شالاميه | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Timoth%C3%A9e_Chalamet-63482_(cropped).jpg |
+| 80 | آدم درايفر | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Adam_Driver_at_the_2026_New_York_Film_Festival-084_(cropped).jpg |
+| 81 | أوسكار آيزك | CC BY-SA 4.0 | LucaFazPhoto | https://commons.wikimedia.org/wiki/File:Oscar_Isaac_at_82nd_Venice_International_Film_Festival-1_(cropped).jpg |
+| 82 | بيدرو باسكال | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Pedro_Pascal_at_the_2026_New_York_Film_Festival-042.jpg |
+| 83 | جيسون موموا | CC BY-SA 2.0 | Gage Skidmore from Peoria, AZ, United States of America | https://commons.wikimedia.org/wiki/File:Jason_Momoa_(43055621224)_(cropped).jpg |
+| 84 | مايكل بي جوردن | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Michael_B_Jordan_-_Sinners_(cropped).jpg |
+| 85 | تشادويك بوزمان | CC BY-SA 2.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Chadwick_Boseman_by_Gage_Skidmore_July_2017_(cropped).jpg |
+| 86 | جيمي فوكس | CC BY 2.0 | John Bauld from Toronto, Canada | https://commons.wikimedia.org/wiki/File:TIFF_2019_jamie_foxx_(cropped).jpg |
+| 87 | ستانلي توتشي | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:ConclaveBFILFF101024_(9_of_44)_(54062519935)_(cropped).jpg |
+| 88 | جون كراسينسكي | CC BY 3.0 | Prime Video AU &amp; NZ | https://commons.wikimedia.org/wiki/File:John_Krasinski_2022.jpg |
+| 89 | بريان كرانستون | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:BryanCranston-byPhilipRomano_(cropped).jpg |
+| 90 | زاك إيفرون | CC BY 2.0 | Eva Rinaldi | https://commons.wikimedia.org/wiki/File:Zac_Efron_at_the_Baywatch_Red_Carpet_Premiere_Sydney_Australia.jpg |
+| 91 | ويل فيريل | CC BY-SA 4.0 | Adam Chitayat | https://commons.wikimedia.org/wiki/File:Will_Ferrell_at_the_2024_Toronto_International_Film_Festival_5_(cropped).jpg |
+| 92 | جاك بلاك | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:TenaciousDO2160623_(38_of_62)_Jack_Black.jpg |
+| 93 | جونا هيل | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Jonah_Hill-4939_(cropped)_(cropped).jpg |
+| 94 | جوش برولين | CC BY 4.0 | Max Surprenant | https://commons.wikimedia.org/wiki/File:Josh_Brolin_TIFF_2025_(cropped).jpg |
+| 95 | إيثان هوك | CC BY 4.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:BlueMoonBFILFF161025-53_(54875551295)_(cropped_2).jpg |
+| 96 | ويليم دافو | CC BY-SA 4.0 | Kalai Ramu | https://commons.wikimedia.org/wiki/File:Willem_Dafoe_at_78th_Locarno_Film_Festival_(cropped).jpg |
+| 97 | مارلون براندو | Public domain | None visible/Paramount Pictures | https://commons.wikimedia.org/wiki/File:Marlon_Brando_publicity_for_One-Eyed_Jacks.png |
+| 98 | داني ديفيتو | CC BY-SA 3.0 | Gage Skidmore [CC BY-SA 3.0 (https://creativecommons.org/licenses/by-sa/3.0)], via Wikimedia Commons | https://commons.wikimedia.org/wiki/File:Danny_DeVito_cropped_and_edited_for_brightness.jpg |
+| 99 | أدريان برودي | CC BY-SA 4.0 | PhilipRomanoPhoto | https://commons.wikimedia.org/wiki/File:AdrienBrody-byPhilipRomano.jpg |
+| 100 | مايكل كيتون | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Michael_Keaton-63916_(cropped).jpg |
+| 101 | ناتالي بورتمان | CC BY 4.0 | Colleen Sturtevant | https://commons.wikimedia.org/wiki/File:NataliePortman.jpg |
+| 102 | جينيفر لوبيز | CC BY 4.0 | Everwest | https://commons.wikimedia.org/wiki/File:Jennifer_Lopez_at_the_2025_Sundance_Film_Festival_(cropped_3).jpg |
+| 103 | هالي بيري | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Halle_Berry-1910.jpg |
+| 104 | كاميرون دياز | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Cameron_Diaz_at_WWD_Style_Awards_2026-1998.jpg |
+| 105 | ريس ويذرسبون | CC BY-SA 4.0 | CaseyJNewell | https://commons.wikimedia.org/wiki/File:Reese_Witherspoon_at_Nashville_Film_Festival_2026_(cropped_head_room).jpg |
+| 106 | درو باريمور | CC BY-SA 2.0 | Eva Rinaldi | https://commons.wikimedia.org/wiki/File:Drew_Barrymore_in_2019_(cropped).jpg |
+| 107 | ميغ رايان | CC BY 3.0 | David Shankbone | https://commons.wikimedia.org/wiki/File:Meg_Ryan_2_Met_Opera_2010_Shankbone.jpg |
+| 108 | ديمي مور | CC BY-SA 4.0 | Gabriel Hutchinson | https://commons.wikimedia.org/wiki/File:Demi_Moore_at_the_2026_Cannes_Film_Festival_(cropped).jpg |
+| 109 | شارون ستون | CC BY-SA 4.0 | Gabriel Hutchinson | https://commons.wikimedia.org/wiki/File:Sharon_Stone_at_the_2026_Cannes_Film_Festival_(cropped).jpg |
+| 110 | سيغورني ويفر | CC BY 4.0 | Desmond Herzfelder | https://commons.wikimedia.org/wiki/File:Sigourney_Weaver_at_the_2025_Toronto_International_Film_Festival_(cropped).jpg |
+| 111 | جودي فوستر | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Jodie_Foster_Taxi_Driver_Tribeca_Festival_2026-20_(cropped).jpg |
+| 112 | جيسيكا ألبا | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Jessica_Alba_-_Los_Angeles_Comic_Con_2025.jpg |
+| 113 | جيسيكا تشاستين | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Jessica_Chastain-64631_(cropped).jpg |
+| 114 | إيمي آدامز | CC BY-SA 4.0 | Sara Komatsu | https://commons.wikimedia.org/wiki/File:Amy_Adams_at_the_2024_Toronto_International_Film_Festival._03_(cropped).jpg |
+| 115 | كريستين ستيوارت | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Kristen_Stewart_at_WWD_Style_Awards_2026.jpg |
+| 116 | ميلا كونيس | CC BY 4.0 | Max Surprenant | https://commons.wikimedia.org/wiki/File:Mila_Kunis_TIFF_2025_(cropped).jpg |
+| 117 | جينيفر غارنر | CC BY-SA 2.0 | Gage Skidmore from Surprise, AZ, United States of America | https://commons.wikimedia.org/wiki/File:Jennifer_Garner_-_2024_(54106107278)_(cropped).jpg |
+| 118 | إليزابيث أولسن | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Elizabeth_Olsen_-_Los_Angeles_Comic_Con_2025.jpg |
+| 119 | بري لارسون | CC BY 3.0 | The CW Network | https://commons.wikimedia.org/wiki/File:Brie_Larson_at_29th_Critics%27_Choice_Awards_(brightened).jpg |
+| 120 | جينيفر كونيلي | CC BY 3.0 | MTV International | https://commons.wikimedia.org/wiki/File:Jennifer_Connelly_2019_2.png |
+| 121 | فيولا ديفيس | CC BY 4.0 | Maryland GovPics | https://commons.wikimedia.org/wiki/File:Viola_Davis_2026_(cropped).jpg |
+| 122 | سيلينا غوميز | CC BY-SA 4.0 | Frank Sun | https://commons.wikimedia.org/wiki/File:Selena_Gomez_at_the_2024_Toronto_International_Film_Festival_10_(cropped).jpg |
+| 123 | جينا أورتيغا | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Jenna_Ortega-63799_(cropped).jpg |
+| 124 | سيدني سويني | CC BY-SA 4.0 | Jay Dixit | https://commons.wikimedia.org/wiki/File:Sydney_Sweeney_at_the_2024_Toronto_International_Film_Festival_01_(3x4_cropped_and_rotated).jpg |
+| 125 | أنيا تايلور جوي | CC BY-SA 4.0 | Sara Komatsu | https://commons.wikimedia.org/wiki/File:Anya_Taylor-Joy_at_the_2025_Toronto_International_Film_Festival._07_(cropped).jpg |
+| 126 | ووبي غولدبرغ | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:WhoopiGoldberg-byPhilipRomano2.jpg |
+| 127 | مارلين مونرو | Public domain | Bert Parry | https://commons.wikimedia.org/wiki/File:Monroecirca1953.jpg |
+| 128 | جود لو | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Jude_Law-7806_(cropped).jpg |
+| 129 | كولين فيرث | CC BY-SA 2.0 | Gage Skidmore from Peoria, AZ, United States of America | https://commons.wikimedia.org/wiki/File:Colin_Firth_(36124162705)_(cropped).jpg |
+| 130 | هيو غرانت | CC BY-SA 3.0 | Kurt Kulac | https://commons.wikimedia.org/wiki/File:Hugh_Grant_in_2014.jpg |
+| 131 | إيوان ماكغريغور | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Ewan_McGregor_-_Los_Angeles_Comic_Con_2024.jpg |
+| 132 | أورلاندو بلوم | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Orlando_Bloom-9047_(cropped).jpg |
+| 133 | مايكل كين | CC BY 4.0 |  | https://commons.wikimedia.org/wiki/File:Michael_Caine_1967_further_crop.tif |
+| 134 | إيان ماكيلين | CC BY-SA 2.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:SDCC13_-_Ian_McKellen.jpg |
+| 135 | باتريك ستيوارت | CC BY-SA 2.0 | Kingkongphoto &amp; www.celebrity-photos.com from Laurel Maryland, USA | https://commons.wikimedia.org/wiki/File:Patrick_Stewart_1999_(retouch).jpg |
+| 136 | غاري أولدمان | CC BY-SA 2.0 | Gage Skidmore from Peoria, AZ, United States of America | https://commons.wikimedia.org/wiki/File:Gary_Oldman_(13925515511)_(cropped).jpg |
+| 137 | توم هاردي | CC BY-SA 3.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Tom_Hardy_by_Gage_Skidmore_in_2018.jpg |
+| 138 | إدريس إلبا | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Idris_Elba_A_House_of_Dynamite-21_(cropped).jpg |
+| 139 | هنري كافيل | CC BY-SA 2.0 | Gage Skidmore from Peoria, AZ, United States of America | https://commons.wikimedia.org/wiki/File:Henry_Cavill_(48417913146)_(cropped).jpg |
+| 140 | توم هيدلستون | CC BY-SA 4.0 | Kevin Payravi | https://commons.wikimedia.org/wiki/File:Tom_Hiddleston_at_the_2024_Toronto_International_Film_Festival_(cropped).jpg |
+| 141 | إيدي ريدماين | CC0 | VeeTee776 | https://commons.wikimedia.org/wiki/File:Eddie_Redmayne_Broadway_2024.jpg |
+| 142 | روبرت باتينسون | CC BY-SA 4.0 | Colleen Sturtevant | https://commons.wikimedia.org/wiki/File:Robert_Pattinson_Venice_Film_Festival_(3x4_cropped).jpg |
+| 143 | دانيال كالويا | CC BY-SA 4.0 | Marlene Landu | https://commons.wikimedia.org/wiki/File:Daniel_Kaluuya_in_2026_(cropped).jpg |
+| 144 | جون بوييغا | CC BY-SA 4.0 | Miguel Discart &amp; Kiri Karma | https://commons.wikimedia.org/wiki/File:John_Boyega_(54716098702).jpg |
+| 145 | مارتن فريمان | CC BY-SA 3.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Martin_Freeman-5341.jpg |
+| 146 | شون كونري | CC BY-SA 4.0 | Unknown authorUnknown author – Comet Photo AG (Zürich) | https://commons.wikimedia.org/wiki/File:Sean_Connery_as_James_Bond_at_Switzerland_1964_(two_thirds_crop).jpg |
+| 147 | آلان ريكمان | CC BY 2.0 | Marie-Lan Nguyen | https://commons.wikimedia.org/wiki/File:Alan_Rickman_after_Seminar_(3).jpg |
+| 148 | رالف فاينز | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:ConclaveBFILFF101024_(16_of_44)_(54062064271)_(cropped).jpg |
+| 149 | تارون إيغرتون | CC BY-SA 4.0 | Gabriel Hutchinson | https://commons.wikimedia.org/wiki/File:Taron_Egerton_at_TIFF_2026_03_(cropped2).jpg |
+| 150 | ديف باتيل | CC BY-SA 2.0 | Gordon Correll | https://commons.wikimedia.org/wiki/File:Dev_Patel_(29870651654).jpg |
+| 151 | أندرو غارفيلد | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Andrew_Garfield_at_the_2026_New_York_Film_Festival-18.jpg |
+| 152 | جيمس ماكافوي | CC BY-SA 4.0 | Kacy Bao | https://commons.wikimedia.org/wiki/File:James_McAvoy_at_2026_Toronto_Film_Festival_(cropped).jpg |
+| 153 | بن كينغسلي | CC BY-SA 3.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Ben_Kingsley_by_Gage_Skidmore.jpg |
+| 154 | هيلين ميرين | CC BY-SA 4.0 | Sarran Hamilton | https://commons.wikimedia.org/wiki/File:Helen_Mirren_-_Tribute_Awards_-_TIFF_2026-2.jpg |
+| 155 | جودي دنش | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:Judi_Dench_2023.jpg |
+| 156 | ماغي سميث | Public domain | N/A studio | https://commons.wikimedia.org/wiki/File:Maggie_Smith_-_Vintage_(trim).jpg |
+| 157 | إيميلي بلانت | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Emily_Blunt_at_WWD_Style_Awards_2026-02.jpg |
+| 158 | فلورنس بيو | CC BY-SA 4.0 | Marlene Landu | https://commons.wikimedia.org/wiki/File:Florence_Pugh_2026.jpg |
+| 159 | ميلي بوبي براون | CC BY 3.0 | TheWrap | https://commons.wikimedia.org/wiki/File:Millie_Bobby_Brown_2025_(1).png |
+| 160 | إميليا كلارك | CC0 | Vengerb3rg | https://commons.wikimedia.org/wiki/File:Emilia_Clarke_at_the_2023_Harper%27s_Bazaar_Women_of_the_Year_Awards.jpg |
+| 161 | هيلينا بونهام كارتر | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:MerchantIvoryCurzMayfair201124_(16_of_28)_(54154554145)_(cropped).jpg |
+| 162 | أوليفيا كولمان | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:Olivia_Colman_2022_(cropped_).jpg |
+| 163 | ريتشل وايز | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Rachel_Weisz-62940_(cropped).jpg |
+| 164 | ديزي ريدلي | CC BY 3.0 | Our Movie Guide | https://commons.wikimedia.org/wiki/File:Daisy_Ridley_Our_Movie_Guide_2024.png |
+| 165 | ريان غوسلينغ | CC BY 2.0 | Raph_PH | https://commons.wikimedia.org/wiki/File:GoslingBFI081223_(10_of_30)_(53389077811)_(cropped).jpg |
+| 166 | مايكل جيه فوكس | Public domain | Chuck Kennedy (Pete for America) | https://commons.wikimedia.org/wiki/File:Michael_J_Fox_2020.jpg |
+| 167 | سيث روغن | CC BY-SA 4.0 | Jay Dixit | https://commons.wikimedia.org/wiki/File:Seth_Rogen_at_Toronto_International_Film_Festival_2026_-_8.jpg |
+| 168 | ريتشل مكآدامز | CC BY 4.0 | Kevin Paul | https://commons.wikimedia.org/wiki/File:Rachel_McAdams_-_Walk_of_Fame.jpg |
+| 169 | ساندرا أوه | CC BY-SA 4.0 | Sara Komatsu | https://commons.wikimedia.org/wiki/File:Sandra_Oh_at_the_2024_Toronto_International_Film_Festival._01_(1).jpg |
+| 170 | كيت بلانشيت | CC BY-SA 4.0 | Harald Krichel | https://commons.wikimedia.org/wiki/File:Cate_Blanchett-63298_(cropped_2).jpg |
+| 171 | هيث ليدجر | CC BY-SA 2.0 | Howie | https://commons.wikimedia.org/wiki/File:Heath_Ledger_(2).jpg |
+| 172 | راسل كرو | CC BY-SA 4.0 | Colleen Sturtevant | https://commons.wikimedia.org/wiki/File:Russell_Crowe_Venice_2026.jpg |
+| 173 | جيفري راش | CC BY-SA 2.0 | Nuță Lucian from Cluj-Napoca, Romania | https://commons.wikimedia.org/wiki/File:Gala_de_%C3%AEnchidere_TIFF.22_2023_(52983461438)~2.jpg |
+| 174 | إريك بانا | CC BY 3.0 | David Shankbone | https://commons.wikimedia.org/wiki/File:Eric_Bana_at_the_2009_Tribeca_Film_Festival.jpg |
+| 175 | ناعومي واتس | CC BY-SA 4.0 | Bryan Berlin | https://commons.wikimedia.org/wiki/File:Naomi_Watts_at_the_2024_New_York_Film_Festival_2_(cropped).jpg |
+| 176 | تايكا وايتيتي | CC BY-SA 4.0 | CaseyJNewell | https://commons.wikimedia.org/wiki/File:Taika_Waititi_at_Venice_Film_Festival_2026-4.jpg |
+| 177 | كارل أوربان | CC BY-SA 3.0 | Gage Skidmore | https://commons.wikimedia.org/wiki/File:Karl_Urban_by_Gage_Skidmore_3.jpg |
+| 178 | دونالد ساذرلاند | CC BY-SA 3.0 | Festival TV Monte-Carlo | https://commons.wikimedia.org/wiki/File:Donald_Sutherland_(cropped).JPG |
+| 179 | مايك مايرز | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:MikeMyers-byPhilipRomano.jpg |
+| 180 | تشارليز ثيرون | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:CharlizeTheron-byPhilipRomano2.jpg |
+| 181 | سلمى حايك | CC BY-SA 4.0 | Martin Kraft | https://commons.wikimedia.org/wiki/File:MKr383631_Salma_Hayek_(Women_In_Motion,_Cannes_2025)_crop.jpg |
+| 182 | لوبيتا نيونغو | CC BY-SA 4.0 | PhilipRomano | https://commons.wikimedia.org/wiki/File:LupitaNyongo-byPhilipRomano3.jpg |
 
 # صور لعبة «الكائنات البحرية»
 
