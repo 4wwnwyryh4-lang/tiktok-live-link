@@ -1590,10 +1590,34 @@ const QR=[
 ['بنترست','بنتريست، pinterest','tech'],
 ['بلوتوث','البلوتوث، bluetooth','tech'],
 ['إير بي إن بي','اير بي ان بي، airbnb','oth'],
-['أوبل','opel','car']
+['أوبل','opel','car'],
+['ستاربكس','ستار بكس، starbucks','food'],
+['شل','شيل، shell','oth'],
+['كنتاكي','كي إف سي، كي اف سي، kfc','food'],
+['ديسكورد','دسكورد، discord','tech'],
+['شانيل','شانل، chanel','fash'],
+['ريد بول','ردبل، ريدبول، red bull','food'],
+['نتفليكس','نتفلكس، نيتفليكس، netflix','tech'],
+['ديزني','والت ديزني، disney','oth'],
+['البيك','بيك، albaik','food'],
+['المراعي','مراعي، almarai','food'],
+['أرامكو','ارامكو، أرامكو السعودية، aramco','oth'],
+['زين','zain','tech'],
+['طيران الإمارات','الإمارات، الاماراتية، طيران الامارات، emirates','oth'],
+['الخطوط السعودية','السعودية، الخطوط الجوية السعودية، saudia','oth'],
+['القطرية','الخطوط القطرية، الخطوط الجوية القطرية، qatar airways','oth'],
+['هرفي','herfy','food'],
+['كودو','kudu','food'],
+['نون','noon','tech'],
+['جرير','مكتبة جرير، jarir','oth'],
+['كريم','careem','tech'],
+['ليغو','ليجو، lego','oth'],
+['برجر كنج','برغر كنغ، برقر كنق، برجر كينج، burger king','food'],
+['إس تي سي','اس تي سي، stc، الاتصالات السعودية','tech']
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذه العلامة التجارية؟',ph:1}));
 const CR=[['all','الكل'],['noimg','بانتظار صورة'],['tech','تقنية وتطبيقات'],['car','سيارات'],['fash','أزياء وساعات'],['food','مطاعم ومشروبات'],['oth','أخرى']];
 {const IM=KHAMMIN_DATA.IMG_r;QR.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
+{const F=KHAMMIN_DATA.IMG_r2||{};QR.forEach((q,i)=>{if(F[i])q.full=F[i]})}
 /* ============ الممثلون الغربيون ============ */
 // أضف الجديد في آخر القائمة دائمًا: الصور في data/west.js مربوطة بالترتيب
 const QW=[
@@ -1707,7 +1731,7 @@ const QS=[
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذا الكائن البحري؟',ph:1}));
 const CS=[['all','الكل'],['noimg','بانتظار صورة'],['fish','أسماك'],['mam','ثدييات بحرية'],['rep','زواحف وطيور بحرية'],['inv','لافقاريات']];
 {const IM=KHAMMIN_DATA.IMG_s;QS.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
-const SECS=[[1,'القسم الأول'],[2,'القسم الثاني'],[3,'القسم الثالث']];
+const SECS=[[1,'القسم الأول'],[2,'القسم الثاني']];
 const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِهَن',Q:QJ,C:CJ,u:'صورة',th:5,d:q=>q.img?photo(q):svg(SC[q.d]())},
  cur:{n:'خمّن العملة',tag:'عملات',logo:'تحدّي العملات',Q:QC,C:CC,u:'عملة',th:0,d:q=>q.img?photo(q):svg(note(q))},
  bread:{n:'خمّن الخبز',tag:'خبز',logo:'تحدّي الخبز',Q:QB,C:CB,u:'نوع خبز',th:6,d:q=>q.img?photo(q):svg(BR[q.d]())},
@@ -1716,9 +1740,9 @@ const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِ
  actors:{n:'الممثلون العرب',tag:'ممثلون',logo:'تحدّي الممثلين',Q:QA,C:CA,u:'ممثل',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
  cars:{n:'السيارات',tag:'سيارات',logo:'تحدّي السيارات',Q:QV,C:CV,u:'سيارة',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
  inv:{n:'الأجهزة والاختراعات',tag:'اختراعات',logo:'تحدّي الاختراعات',Q:QI,C:CI,u:'اختراع',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
- brand:{n:'العلامات التجارية',tag:'علامات',logo:'تحدّي العلامات',Q:QR,C:CR,u:'علامة',th:0,sec:3,d:q=>q.img?photo(q):ph(q)},
- west:{n:'الممثلون الغربيون',tag:'هوليوود',logo:'تحدّي هوليوود',Q:QW,C:CW,u:'ممثل',th:0,sec:3,d:q=>q.img?photo(q):ph(q)},
- sea:{n:'الكائنات البحرية',tag:'بحر',logo:'تحدّي البحار',Q:QS,C:CS,u:'كائن',th:0,sec:3,d:q=>q.img?photo(q):ph(q)}};
+ brand:{n:'العلامات التجارية',tag:'علامات',logo:'تحدّي العلامات',Q:QR,C:CR,u:'علامة',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
+ west:{n:'الممثلون الغربيون',tag:'هوليوود',logo:'تحدّي هوليوود',Q:QW,C:CW,u:'ممثل',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
+ sea:{n:'الكائنات البحرية',tag:'بحر',logo:'تحدّي البحار',Q:QS,C:CS,u:'كائن',th:0,sec:2,d:q=>q.img?photo(q):ph(q)}};
 const draw=q=>q.ph&&!q.img?ph(q):GM[mode].d(q);
 
 /* ============ الحالة ============ */
@@ -1747,14 +1771,14 @@ function srsMark(q,y){if(isLive()||!q||y||(q.ph&&!q.img))return;const S=store.ge
 function build(list){const ks=Q.map((q,k)=>k).filter(k=>inCat(Q[k],cat));order=list?shuffle(list):shuffle(ks);i=0;ok=0;bad=0;wrong=[];RES={};started=false;tally();if(!order.length){stopTimer();phase='idle';answered=false;$('img').innerHTML='<div class="waitmsg" style="display:grid">لا توجد أسئلة هنا بعد</div>';$('go').hidden=true;$('ctrl').hidden=true;$('who').disabled=true;$('who').value='';$('slots').innerHTML='';$('hint').textContent='';$('res').textContent='';$('side').classList.remove('shown');$('cnt').textContent='';return}$('go').hidden=false;show()}
 function tally(){$('ok').textContent=ok;$('bad').textContent=bad;$('left').textContent=Math.max(0,order.length-ok-bad);$('redo').hidden=!wrong.length}
 function show(){const q=Q[order[i]];stopTimer();phase=started?'run':'idle';hintLvl=0;seed=order[i]*97+13;
- const box=$('img');box.classList.remove('in','shown');box.classList.toggle('wait',!started);box.innerHTML=draw(q)+'<div class="ans" id="ansOv"></div><div class="waitmsg"><button class="bigstart" type="button">▶ ابدأ</button></div>';void box.offsetWidth;box.classList.add('in');
+ const box=$('img');box.classList.remove('in','shown');box.classList.toggle('wait',!started);delete box.dataset.full;box.innerHTML=draw(q)+'<div class="ans" id="ansOv"></div><div class="waitmsg"><button class="bigstart" type="button">▶ ابدأ</button></div>';void box.offsetWidth;box.classList.add('in');
  $('ansOv').textContent=q.a;$('ans').innerHTML=ansH(q);$('alt').innerHTML=q.alt?'<b>إجابات أخرى مقبولة</b>'+esc(q.alt):'';
  const wc=q.a.trim().split(/\s+/).length;$('words').textContent=wc==1?'الإجابة كلمة واحدة':wc==2?'الإجابة كلمتان':`الإجابة ${wc} كلمات`;
  $('slots').innerHTML='';$('hint').textContent='';$('clues').innerHTML='';$('side').classList.remove('shown');
  $('cnt').textContent=`الصورة ${i+1} من ${order.length}`;answered=false;$('catn').textContent=mode=='cur'?'🌍 '+q.cty:CATS.find(c=>c[0]==cat)[1];$('catn').style.cssText='';if(mode=='cur')$('catn').innerHTML=`ما عملة ${esc(q.cty)}؟ <img class="flg" src="${q.flag}" alt="">`;else $('catn').textContent=q.qt||CATS.find(c=>c[0]==cat)[1];$('catn').classList.add('qq');$('qtxt').innerHTML=mode=='cur'?`ما عملة هذه الدولة؟<span class="cty"><img class="flg" src="${q.flag}" alt="">${esc(q.cty)}</span>`:esc(q.qt||'ما الإجابة؟');$('qtxt').classList.toggle('long',mode!='cur');$('res').textContent='';$('res').className='res';$('who').value='';$('who').disabled=false;
  $('go').textContent=started?'التالي ⟵':'▶ ابدأ';$('go').classList.remove('rev');$('ctrl').hidden=!started;$('who').disabled=!started;paintSave();
  $('foot').innerHTML=started?'اكتب إجابتك <i>واضغط تحقق</i>':'جاهز؟ <i>اضغط ابدأ</i>';
- const rs=RES[order[i]];if(rs){answered=true;$('who').disabled=true;$('res').textContent=rs=='ok'?'✔ صح!':rs=='rev'?'👁 تم عرض الإجابة':'✘ خطأ';$('res').className='res '+(rs=='ok'?'y':'n');phase='shown';box.classList.add('shown');$('side').classList.add('shown');$('foot').innerHTML='الإجابة: <i>'+ansH(q)+'</i>'}}
+ const rs=RES[order[i]];if(rs){answered=true;$('who').disabled=true;$('res').textContent=rs=='ok'?'✔ صح!':rs=='rev'?'👁 تم عرض الإجابة':'✘ خطأ';$('res').className='res '+(rs=='ok'?'y':'n');phase='shown';showFull(q,box);box.classList.add('shown');$('side').classList.add('shown');$('foot').innerHTML='الإجابة: <i>'+ansH(q)+'</i>'}}
 function paintSave(){const q=Q[order[i]];if(!q)return;const s=SAVED.has(q.a);$('saveb').textContent=s?'★ محفوظ':'☆ حفظ السؤال';$('saveb').classList.toggle('saved',s)}
 function letters(q,reveal){const plain=q.a.replace(/[ً-ْ]/g,'');$('slots').innerHTML=[...plain].map((ch,k)=>ch==' '?'<span class="gap"></span>':`<span>${reveal&&k==0?esc(ch):''}</span>`).join('')}
 function hint(){const q=Q[order[i]];if(!q)return;hintLvl=Math.min(hintLvl+1,3);
@@ -1764,7 +1788,8 @@ function hint(){const q=Q[order[i]];if(!q)return;hintLvl=Math.min(hintLvl+1,3);
 function showClues(n){const q=Q[order[i]],k=(q&&q.kw)||[];$('clues').innerHTML=k.slice(0,Math.min(n,k.length)).map(t=>'<li>'+esc(t)+'</li>').join('')}
 function start(){started=true;phase='run';$('img').classList.remove('wait');$('go').textContent='التالي ⟵';$('ctrl').hidden=false;$('who').disabled=false;$('foot').innerHTML='اكتب إجابتك <i>واضغط تحقق</i>';setTimeout(()=>$('who').focus({preventScroll:true}),30);beep(740,.1)}
 function stopTimer(){clearInterval(tick);tick=null}
-function reveal(){stopTimer();phase='shown';showClues(99);$('img').classList.add('shown');$('side').classList.add('shown');$('foot').innerHTML='الإجابة: <i>'+ansH(Q[order[i]])+'</i>';if(!answered)mark(false,true)}
+function showFull(q,box){const sv=box&&box.querySelector('svg');if(q&&q.full&&sv&&!box.dataset.full){box.dataset.full=1;sv.outerHTML=photo(Object.assign({},q,{img:q.full}))}}
+function reveal(){stopTimer();phase='shown';showFull(Q[order[i]],$('img'));showClues(99);$('img').classList.add('shown');$('side').classList.add('shown');$('foot').innerHTML='الإجابة: <i>'+ansH(Q[order[i]])+'</i>';if(!answered)mark(false,true)}
 function step(d){if(!order.length)return;if(d>0&&i==order.length-1&&ok+bad>=order.length){done();return}i=(i+d+order.length)%order.length;show()}
 function main(){if(!order.length)return;if(!started)start();else step(1)}
 const norm=t=>t.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').trim().split(/\s+/).map(w=>w.replace(/^ال(?=..)/,'')).join(' ');
@@ -1844,7 +1869,7 @@ function rvOpts(x){const P=rvPool(x.m).map(y=>y.q).filter(q=>norm(q.a)!=norm(x.q
  const out=[];for(const q of [...shuffle(P.filter(q=>q.c==x.q.c&&sg(q))),...shuffle(P.filter(sg)),...shuffle(P)]){if(out.length>=3)break;if(!out.some(o=>o.a==q.a))out.push(q)}return shuffle([x.q,...out])}
 function rvShow(){const x=RV.list[RV.i],r=rvLoad(x.m)[x.q.a],typed=!x.re&&r&&r.b>=2;RV.ans=false;
  $('rvpi').style.width=(100*RV.i/RV.list.length)+'%';$('rvpn').textContent=`${RV.i+1} / ${RV.list.length}`;
- $('rvimg').innerHTML=rvDraw(x);$('rvtag').textContent=GM[x.m].tag;$('rvqt').innerHTML=rvQt(x);
+ delete $('rvimg').dataset.full;$('rvimg').innerHTML=rvDraw(x);$('rvtag').textContent=GM[x.m].tag;$('rvqt').innerHTML=rvQt(x);
  $('rvlvl').innerHTML=x.re?'↺ محاولة ثانية — ثبّتها':!r?'🆕 صورة جديدة':`المستوى <span class="rvdots">${[...Array(RVMAX)].map((_,k)=>`<i class="${k<r.b?'on':''}"></i>`).join('')}</span>`;
  $('rvfb').innerHTML='';$('rvnext').hidden=true;$('rvidk').hidden=false;
  $('rvopts').hidden=typed;$('rvform').hidden=!typed;$('rvin').value='';$('rvin').disabled=false;
@@ -1852,7 +1877,7 @@ function rvShow(){const x=RV.list[RV.i],r=rvLoad(x.m)[x.q.a],typed=!x.re&&r&&r.b
  else $('rvopts').innerHTML=rvOpts(x).map((q,k)=>`<button class="rvo" data-a="${esc(q.a)}"><kbd>${k+1}</kbd>${esc(q.a)}</button>`).join('')}
 function rvAnswer(y,given){if(!RV||RV.ans)return;RV.ans=true;const x=RV.list[RV.i],now=Date.now();
  document.querySelectorAll('.rvo').forEach(b=>{b.disabled=true;if(b.dataset.a==x.q.a)b.classList.add('y');else if(b.dataset.a===given)b.classList.add('n')});$('rvin').disabled=true;$('rvidk').hidden=true;
- let msg='';
+ showFull(x.q,$('rvimg'));let msg='';
  if(!x.re){const S=rvLoad(x.m),r=S[x.q.a]||{b:0,t:0,n:0,w:0},b0=r.b;
   r.b=y?Math.min(b0+1,RVMAX):b0>=3?1:0;r.t=now;r.n=(r.n||0)+1;if(!y)r.w=(r.w||0)+1;S[x.q.a]=r;store.set('srs_'+x.m,S);
   const L=store.get('rvlog',{});L[rvDay()]=(L[rvDay()]||0)+1;store.set('rvlog',L);
