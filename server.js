@@ -21,6 +21,7 @@ const status = (room, state, msg) => {
 function picOf(u) {
   if (!u) return '';
   if (typeof u.profilePictureUrl === 'string') return u.profilePictureUrl;
+  for (const k of ['avatarThumb', 'avatarMedium', 'avatarLarge']) { const a = u[k]; if (a && Array.isArray(a.urlList) && a.urlList.length) return a.urlList[0] } // الإصدار 2.5: صيغة v3
   const p = u.profilePicture;
   if (p && Array.isArray(p.urls) && p.urls.length) return p.urls[p.urls.length - 1];
   if (p && Array.isArray(p.url) && p.url.length) return p.url[0];
@@ -44,9 +45,14 @@ function connect(room) {
   conn.on(WebcastEvent.CHAT, d => {
     if (!current()) return;
     const u = d.user || {};
+    // الإصدار 2.5 من المكتبة يرسل نص التعليق في content واسم الحساب في displayId (الصيغ القديمة: comment و uniqueId)
+    const text = String(d.content || d.comment || '').trim();
+    if (!text) return;
+    room.chats = (room.chats || 0) + 1;
+    const id = u.displayId || u.uniqueId || '';
     const msg = { event: 'chat', data: {
-      comment: String(d.comment || ''),
-      user: { uniqueId: u.uniqueId || '', nickname: u.nickname || u.uniqueId || 'مشاهد', profilePictureUrl: picOf(u) }
+      comment: text,
+      user: { uniqueId: id, nickname: u.nickname || id || 'مشاهد', profilePictureUrl: picOf(u) }
     } };
     const s = JSON.stringify(msg);
     for (const c of room.clients) if (c.readyState === 1) c.send(s);
@@ -82,6 +88,7 @@ function retryLater(room, ms) {
 }
 
 function closeRoom(room) {
+  console.log('room closed', room.user, 'comments:', room.chats || 0);
   room.closed = true; clearTimeout(room.retry);
   const old = room.conn; room.conn = null; stop(old);
   if (rooms.get(room.user) === room) rooms.delete(room.user);
