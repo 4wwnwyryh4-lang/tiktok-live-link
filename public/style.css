@@ -221,3 +221,10 @@ dialog h2{margin:0 0 10px;font-size:22px}
 .rvwhen{color:var(--cy);font-weight:700;margin:6px 0}
 .rvend{padding-top:20px}.rvend .crown{font-size:22px;color:var(--gold);font-weight:900}.rvbig{font-size:clamp(56px,10vw,96px);font-weight:900;text-shadow:0 0 30px #2f8cff;line-height:1.1}
 @media(max-width:760px){.rvstats{grid-template-columns:repeat(2,minmax(0,1fr))}.rvgames,.rvcard{grid-template-columns:1fr}.rvtop{flex-direction:column}.rvtop .btn{position:static}}
+/* شاشة تحميل صور اللعبة */
+.ldov{position:fixed;inset:0;z-index:200;display:grid;place-items:center;background:rgba(3,10,30,.72);backdrop-filter:blur(3px)}
+.ldov[hidden]{display:none}
+.ldov>div{display:flex;flex-direction:column;align-items:center;gap:14px;padding:26px 34px;border-radius:18px;background:#0b1d4a;border:1px solid #2a5bd7;color:#fff;font-size:18px;text-align:center}
+.ldov .spin{width:44px;height:44px;border-radius:50%;border:4px solid #1e3c8a;border-top-color:#62d4ff;animation:ldsp .8s linear infinite}
+.ldov .le{display:none}.ldov.err .le{display:block}.ldov.err .lt,.ldov.err .spin{display:none}
+@keyframes ldsp{to{transform:rotate(360deg)}}

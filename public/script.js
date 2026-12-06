@@ -1,5 +1,8 @@
 
 {
+/* صور كل لعبة تُحمَّل عند اختيارها فقط (data/*.js)، وتُربط بالأسئلة عبر att */
+const KD=window.KHAMMIN_DATA=window.KHAMMIN_DATA||{},ATT={};const att=(m,f)=>(ATT[m]=ATT[m]||[]).push(f);
+const noImg=q=>!!(q.ph&&!q.img&&!q.hi);// سؤال ينتظر صورة (hi = له صورة لم تُحمَّل بعد)
 /* ============ أدوات الرسم ============ */
 let seed=1;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;const pick=a=>a[Math.floor(rnd()*a.length)];
 const R=(x,y,w,h,f,o='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${f}" ${o}/>`;
@@ -575,8 +578,7 @@ const QC=[
 ['شلن كيني','شلن',"f",'كينيا','ke','#5a4a2a','#f0ecdc','1000'],
 ['بير إثيوبي','بير',"f",'إثيوبيا','et','#2a6a4a','#e2f0e8','200']
 ].map(([a,alt,c,cty,f,c1,c2,v])=>({a,alt,c,cty,h:'',f,col:[c1,c2],v}));
-const CIMG=KHAMMIN_DATA.CIMG;
-QC.forEach((q,i)=>{if(CIMG[i])q.img=CIMG[i]});
+att('cur',()=>{const CIMG=KHAMMIN_DATA.CIMG;QC.forEach((q,i)=>{if(CIMG[i])q.img=CIMG[i]})});
 function photo(q){const [src,w,h]=q.img;const sc=Math.min(340/w,200/h),W=w*sc,H=h*sc,x=200-W/2,y=125-H/2;const u=++uid;
  return `<svg direction="ltr" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="t${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset="1" stop-color="#22150c"/></linearGradient><radialGradient id="v${u}" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><filter id="s${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".55"/></filter></defs><rect width="400" height="250" fill="url(#t${u})"/>${[...Array(9)].map((_,k)=>`<line x1="0" y1="${k*30+8}" x2="400" y2="${k*30+2}" stroke="#000" stroke-opacity=".12"/>`).join('')}<ellipse cx="200" cy="110" rx="220" ry="120" fill="#ffe6b0" opacity=".12"/><image href="${src}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" filter="url(#s${u})"/><rect width="400" height="250" fill="url(#v${u})"/></svg>`}
 const CC=[['all','الكل'],['noimg','بانتظار صورة'],['g','الخليج'],['a','الدول العربية'],['s','آسيا'],['e','أوروبا'],['m','الأمريكتان'],['f','أفريقيا وأوقيانوسيا'],['sep','حسب الاسم:'],['n:ريال','ريال'],['n:دينار','دينار'],['n:درهم','درهم'],['n:دولار','دولار'],['n:جنيه','جنيه'],['n:ليرة','ليرة'],['n:روبية','روبية'],['n:بيزو','بيزو'],['n:كرونة','كرونة'],['n:other','أسماء أخرى']];
@@ -1062,11 +1064,9 @@ const QJ=[
 ];
 const CJ=[['all','الكل'],['site','من الموقع'],['craft','حِرف ومحلات'],['care','صحة وعلوم'],['out','بحر وبرّ وجو'],['work','مكاتب وخدمات'],['art','فن وإعلام ورياضة']];
 const NM=['ريال','دينار','درهم','دولار','جنيه','ليرة','روبية','بيزو','كرونة'];
-let SAVED=new Set();const inCat=(q,c)=>c=='all'||(c=='saved'?SAVED.has(q.a):false)||c!='saved'&&(c=='noimg'?!!(q.ph&&!q.img):false)||c!='noimg'&&((c=='site'?q.s:c.startsWith('n:')?(c=='n:other'?!NM.includes(q.a.split(' ')[0]):q.a.split(' ')[0]==c.slice(2)):q.c==c));
-const IMG_b=KHAMMIN_DATA.IMG_b;
-QB.forEach((q,i)=>{if(IMG_b[i])q.img=IMG_b[i]});
-const IMG_m=KHAMMIN_DATA.IMG_m;
-QM.forEach((q,i)=>{if(IMG_m[i])q.img=IMG_m[i]});
+let SAVED=new Set();const inCat=(q,c)=>c=='all'||(c=='saved'?SAVED.has(q.a):false)||c!='saved'&&(c=='noimg'?noImg(q):false)||c!='noimg'&&((c=='site'?q.s:c.startsWith('n:')?(c=='n:other'?!NM.includes(q.a.split(' ')[0]):q.a.split(' ')[0]==c.slice(2)):q.c==c));
+att('bread',()=>{const IMG_b=KHAMMIN_DATA.IMG_b;QB.forEach((q,i)=>{if(IMG_b[i])q.img=IMG_b[i]})});
+att('myth',()=>{const IMG_m=KHAMMIN_DATA.IMG_m;QM.forEach((q,i)=>{if(IMG_m[i])q.img=IMG_m[i]})});
 
 /* ============ أسئلة بانتظار صور ============ */
 const PH=(arr,list)=>arr.push(...list.map(([a,alt,c,h,cty])=>({a,alt,c,h,cty,ph:1})));
@@ -1095,25 +1095,17 @@ PH(QB,[
 function ph(q){const u=++uid;return `<svg direction="ltr" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><radialGradient id="p${u}" cx=".5" cy=".45" r=".7"><stop offset="0" stop-color="#16306e"/><stop offset="1" stop-color="#050b22"/></radialGradient></defs><rect width="400" height="250" fill="url(#p${u})"/><rect x="40" y="30" width="320" height="190" rx="14" fill="none" stroke="#2f8cff" stroke-width="2" stroke-dasharray="8 6" opacity=".7"/><text x="200" y="140" text-anchor="middle" font-family="Cairo" font-weight="900" font-size="96" fill="#62d4ff" opacity=".85">؟</text><text x="200" y="190" text-anchor="middle" font-family="Cairo" font-weight="700" font-size="16" fill="#8ea6d6">الصورة تُضاف لاحقًا</text></svg>`}
 const QT={"منجّد": "من الحرفي الذي يصنع ويصلح الكنب والمراتب بالقماش والإسفنج؟", "صيدلي": "من الذي يصرف الأدوية للمرضى؟", "بقّال": "من صاحب دكان الحارة الذي يبيع المواد الغذائية؟", "خبّاز": "من الذي يخبز الخبز في الفرن كل صباح؟", "طبّاخ": "من الذي يطهو الطعام في المطعم؟", "غوّاص": "من الذي ينزل إلى أعماق البحر بأسطوانة الأكسجين؟", "نجّار": "من الحرفي الذي يصنع الأثاث من الخشب؟", "حدّاد": "من الحرفي الذي يطرق الحديد المحمّى على السندان؟", "خيّاط": "من الذي يفصّل الملابس ويخيطها؟", "حلّاق": "من الذي يقص شعر الرجال ويحلق اللحى؟", "طبيب أسنان": "من الطبيب الذي يعالج الأسنان؟", "معلّم": "من الذي يشرح الدروس للطلاب في الفصل؟", "طيّار": "من الذي يقود الطائرة؟", "مزارع": "من الذي يزرع الأرض ويحصد المحاصيل؟", "صيّاد": "من الذي يصطاد السمك بالقارب والشبكة؟", "رسّام": "من الفنان الذي يرسم اللوحات بالألوان؟", "ميكانيكي": "من الذي يصلح أعطال السيارات؟", "رجل إطفاء": "من الذي يطفئ الحرائق وينقذ الناس؟", "فلكي": "من الذي يرصد النجوم والكواكب بالتلسكوب؟", "مصوّر": "من الذي يلتقط الصور بالكاميرا؟", "ساعاتي": "من الحرفي الذي يصلح الساعات؟", "كهربائي": "من الذي يمدّ الأسلاك ويصلح أعطال الكهرباء؟", "سبّاك": "من الذي يصلح أنابيب الماء والتسربات؟", "صائغ": "من الذي يصنع الحلي ويبيع الذهب؟", "أمين مكتبة": "من الذي ينظّم الكتب ويعيرها في المكتبة؟", "طبيب": "من الذي يفحص المرضى ويشخّص أمراضهم؟", "عازف": "من الذي يعزف على العود والآلات الموسيقية؟", "فخّاري": "من الحرفي الذي يشكّل الأواني من الطين؟", "كيميائي": "من العالم الذي يجري التجارب على المواد في المختبر؟", "رائد فضاء": "من الذي يسافر إلى الفضاء؟", "ممرض": "من الذي يرعى المرضى ويعطيهم الأدوية في المستشفى؟", "شرطي": "من الذي يحفظ الأمن ويطبّق النظام؟", "مهندس": "من الذي يخطط ويشرف على بناء المشاريع؟", "مهندس معماري": "من الذي يصمم المباني ويرسم مخططاتها؟", "مبرمج": "من الذي يكتب الأكواد ويصنع التطبيقات؟", "مخرج": "من الذي يدير تصوير الأفلام والمسلسلات؟", "مغني": "من الذي يؤدي الأغاني على المسرح؟", "مصفف شعر": "من الذي يصفف الشعر ويجففه في الصالون؟", "محامي": "من الذي يدافع عن موكليه أمام المحكمة؟", "قاضي": "من الذي يحكم بين الناس في المحكمة؟", "عالم": "من الذي يجري الأبحاث والتجارب العلمية؟", "قبطان": "من الذي يقود السفينة؟", "سائق قطار": "من الذي يقود القطار على السكة؟", "سائق تاكسي": "من الذي ينقل الركاب بسيارة الأجرة؟", "سائق حافلة": "من الذي يقود الباص وينقل الركاب؟", "مدرب لياقة": "من الذي يدرّب الناس في النادي الرياضي؟", "لاعب كرة قدم": "من الذي يلعب في الملعب ويسجّل الأهداف؟", "طبيب بيطري": "من الطبيب الذي يعالج الحيوانات؟", "محاسب": "من الذي يحسب الأموال ويراجع الحسابات؟", "موظف بنك": "من الذي يستقبل العملاء ويصرف الأموال في البنك؟", "مندوب توصيل": "من الذي يوصّل الطلبات والطرود إلى البيوت؟", "صحفي": "من الذي يكتب الأخبار وينقلها للناس؟", "مذيع": "من الذي يقرأ نشرة الأخبار على الشاشة؟", "مدير": "من الذي يدير الشركة والموظفين؟", "حارس أمن": "من الذي يحرس المكان ويراقب الكاميرات؟", "عامل نظافة": "من الذي ينظّف الشوارع والمباني؟", "عامل مصنع": "من الذي يعمل على خطوط الإنتاج في المصنع؟", "فني صيانة": "من الذي يصلح الأجهزة والمكيفات؟", "أخصائي نفسي": "من الذي يساعد الناس على حل مشكلاتهم النفسية؟", "مفتش سلامة": "من الذي يتأكد من تطبيق إجراءات السلامة في مواقع العمل؟", "مرشد سياحي": "من الذي يرافق السياح ويشرح لهم المعالم؟", "خبز عربي": "ما اسم الخبز الدائري الذي له جيب من الداخل؟", "صامولي": "ما اسم الخبز الأبيض الطري الطويل المشهور في مخابز الخليج؟", "تميس": "ما اسم الخبز البيضاوي الكبير المغطى بالسمسم ويُخبز في التنور؟", "خبز التنور": "ما اسم الخبز الذي يُلصق على جدار فرن طيني؟", "خبز الصاج": "ما اسم الخبز الرقيق الذي يُخبز على قبة حديدية محدّبة؟", "باغيت": "ما اسم الخبز الفرنسي الطويل المقرمش؟", "كرواسون": "ما اسم المعجنات الفرنسية التي على شكل هلال؟", "خبز التوست": "ما اسم الخبز المقطّع شرائح مربعة للتحميص؟", "سميت": "ما اسم الخبز التركي الدائري المغطى بالسمسم؟", "بريتزل": "ما اسم الخبز الألماني المعقود المملّح؟", "نان": "ما اسم الخبز الهندي الذي يُخبز في التندور؟", "تورتيا": "ما اسم الأقراص الرقيقة المكسيكية المصنوعة من الذرة أو القمح؟", "فوكاتشا": "ما اسم الخبز الإيطالي المسطح بزيت الزيتون والإكليل؟", "تشاباتا": "ما اسم الخبز الإيطالي المسطح المليء بفتحات الهواء؟", "بيغل": "ما اسم الخبز الحلقي الكثيف الذي يُسلق قبل خبزه؟", "خبز الجاودار": "ما اسم الخبز الداكن المصنوع من حبوب الشيلم؟", "بريوش": "ما اسم الخبز الفرنسي الغني بالزبدة والبيض؟", "خبز الذرة": "ما اسم الخبز الأمريكي الأصفر المصنوع من دقيق الذرة؟", "باو": "ما اسم الكعك الصيني الأبيض المطهو على البخار؟", "عيش بلدي": "ما اسم الخبز المصري الشعبي المصنوع بالردة؟", "إنجيرا": "ما اسم الخبز الإسفنجي الحامض الذي يؤكل في إثيوبيا؟", "بوري": "ما اسم الخبز الهندي المقلي المنفوخ؟", "خبز الملة": "ما اسم خبز البادية الذي يُدفن في الرمل والجمر؟", "خبز الموز": "ما اسم الكيك المخبوز في قالب بالموز المهروس؟", "خبز الثوم": "ما اسم شرائح الخبز المحمّصة بالزبدة والثوم؟", "خبز البرغر": "ما اسم الخبز الدائري المقسوم المغطى بالسمسم للشطائر؟", "براتا": "ما اسم الرغيف الهندي المورّق بطبقات من السمن؟", "خبز العجين المخمر": "ما اسم الخبز المصنوع بخميرة طبيعية حامضة؟", "بانيني": "ما اسم الشطيرة الإيطالية المشوية بخطوط؟", "خبز الشعير": "ما اسم الخبز الداكن المصنوع من دقيق الشعير؟", "مناقيش": "ما اسم المعجنات الشامية المغطاة بالزعتر وزيت الزيتون؟", "لحوح": "ما اسم الخبز اليمني الإسفنجي الرقيق؟", "معروك": "ما اسم الخبز الرمضاني الحلو المجدول؟", "رقاق": "ما اسم الخبز الرقيق المقرمش الذي يُخبز على صاج حار؟", "بقسماط": "ما اسم شرائح الخبز المجففة المحمّصة؟", "كماج": "ما اسم الأرغفة الشامية السميكة؟", "الخبز المجدول": "ما اسم الخبز المضفور على شكل جديلة؟", "بانيتوني": "ما اسم خبز الأعياد الإيطالي الطويل بالفواكه المجففة؟", "غريسيني": "ما اسم أعواد الخبز الإيطالية الرفيعة المقرمشة؟", "خبز الصودا": "ما اسم الخبز الإيرلندي المخمّر ببيكربونات الصودا؟", "مافن إنجليزي": "ما اسم الأقراص الإنجليزية التي تُقسم نصفين وتُحمّص؟", "بان أو شوكولا": "ما اسم المعجنات الفرنسية المورّقة المحشوة بالشوكولاتة؟", "سكونز": "ما اسم الكعكات الإنجليزية التي تُقدم مع المربى والقشطة؟", "خاتشابوري": "ما اسم الخبز الجورجي على شكل قارب المحشو بالجبن والبيض؟", "بروتشن": "ما اسم لفائف الخبز الألمانية الصغيرة المقرمشة؟", "لافاش": "ما اسم الخبز الأرمني الرقيق جدًا؟", "ميلون بان": "ما اسم الخبز الياباني الحلو ذي القشرة المقرمشة المربعات؟", "شوكوبان": "ما اسم خبز الحليب الياباني الطري جدًا؟", "باو دي كيجو": "ما اسم كرات خبز الجبن البرازيلية؟", "أريبا": "ما اسم أقراص الذرة المشهورة في فنزويلا وكولومبيا؟", "خبز لبناني": "ما اسم الرغيف الرقيق الكبير المشهور في لبنان؟", "خبز تركي": "ما اسم الخبز التركي المنفوخ المغطى بالسمسم؟", "خبز إيطالي": "ما اسم الرغيف الإيطالي المقرمش الشائع في إيطاليا؟", "خبز التنور العراقي": "ما اسم الرغيف العراقي الذي يُخبز في التنور الطيني؟", "روتي": "ما اسم الرغيف الهندي الرقيق المصنوع من القمح الكامل؟", "تشاباتي": "ما اسم الخبز الهندي المسطح الذي يُخبز على الصاج؟", "خبز الشوفان": "ما اسم الخبز المغطى برقائق الشوفان؟", "خبز الحبوب الكاملة": "ما اسم الخبز البني المليء بالبذور والحبوب؟", "خبز القمح": "ما اسم الخبز البني المصنوع من دقيق القمح الكامل؟", "خبز البطاطس": "ما اسم الخبز الطري المصنوع بالبطاطس المهروسة؟", "خبز الحليب": "ما اسم الخبز الأبيض الطري المعجون بالحليب؟", "خبز بالزبدة": "ما اسم الخبز الغني بالزبدة؟", "خبز الهوت دوغ": "ما اسم الخبز الطويل الذي توضع فيه النقانق؟", "خبز الساندويتش": "ما اسم الخبز المربع المستخدم في الشطائر؟", "خبز رولز": "ما اسم لفائف الخبز الصغيرة الطرية؟", "خبز السمسم": "ما اسم الخبز المغطى بحبوب السمسم؟", "خبز الحبة السوداء": "ما اسم الخبز المرشوش بحبة البركة؟", "خبز الزيتون": "ما اسم الخبز المحشو بقطع الزيتون؟", "ميدوسا": "من المرأة الأسطورية التي شعرها ثعابين ونظرتها تحوّل البشر إلى حجارة؟", "بيغاسوس": "ما اسم الحصان الأسطوري المجنّح؟", "مينوتور": "ما اسم الوحش الذي له رأس ثور وجسد إنسان ويعيش في متاهة؟", "سايكلوب": "ما اسم العملاق الأسطوري الذي له عين واحدة؟", "العنقاء": "ما اسم الطائر الذي يحترق ثم يولد من رماده؟", "هيدرا": "ما اسم الأفعى ذات الرؤوس المتعددة التي تنمو من جديد كلما قُطعت؟", "سيربيروس": "ما اسم الكلب ذي الرؤوس الثلاثة حارس العالم السفلي؟", "كراكن": "ما اسم الوحش البحري العملاق ذي المجسات الذي يُغرق السفن؟", "التنين": "ما اسم الزاحف الأسطوري المجنح الذي ينفث النار؟", "غريفين": "ما اسم المخلوق الذي له رأس نسر وجسد أسد؟", "قنطور": "ما اسم المخلوق الذي نصفه إنسان ونصفه حصان؟", "أبو الهول": "ما اسم التمثال الذي له جسد أسد ورأس إنسان قرب أهرامات الجيزة؟", "أنوبيس": "من إله الموتى عند المصريين القدماء برأس ابن آوى؟", "ثور": "من إله الرعد في الأساطير الإسكندنافية صاحب المطرقة؟", "بوسيدون": "من إله البحر عند الإغريق صاحب الرمح الثلاثي؟", "زيوس": "من كبير آلهة الإغريق صاحب الصاعقة؟", "حصان طروادة": "ما اسم الحصان الخشبي الذي اختبأ فيه الجنود لدخول المدينة؟", "صندوق باندورا": "ما اسم الصندوق الذي خرجت منه شرور العالم عند فتحه؟", "إيكاروس": "من الذي طار بجناحين من الشمع فاقترب من الشمس وسقط؟", "أطلس": "من العملاق الذي حُكم عليه بحمل السماء على كتفيه؟", "حورية البحر": "ما اسم المخلوق الذي نصفه امرأة ونصفه سمكة؟", "وحيد القرن": "ما اسم الحصان الأسطوري الذي له قرن واحد في جبهته؟", "الرخ": "ما اسم الطائر العملاق في حكايات السندباد؟", "عين حورس": "ما اسم الرمز المصري القديم للحماية الذي على شكل عين؟", "إكسكاليبر": "ما اسم سيف الملك آرثر الأسطوري؟", "يغدراسيل": "ما اسم الشجرة العظيمة التي تربط العوالم في الأساطير الإسكندنافية؟", "كيتسوني": "ما اسم الثعلب الياباني الأسطوري ذي الذيول التسعة؟", "هرمس": "من رسول الآلهة الإغريقية صاحب الصندل المجنّح؟", "نرسيس": "من الشاب الذي افتتن بصورته المنعكسة في الماء؟", "الغول": "ما اسم الوحش المخيف في الحكايات العربية الذي يسكن الصحراء؟", "سيرين": "ما اسم الكائنات التي تغني لتغري البحّارة وتُغرقهم؟", "بروميثيوس": "من الذي سرق النار من الآلهة وأعطاها للبشر؟", "هرقل": "من البطل الإغريقي المشهور بقوته الخارقة ومهامه الاثنتي عشرة؟", "كعب أخيل": "ما اسم نقطة الضعف الوحيدة في جسد البطل الإغريقي أخيل؟", "الصوف الذهبي": "ما اسم الجلد الذهبي الذي أبحر جيسون للبحث عنه؟", "كيميرا": "ما اسم الوحش الذي يجمع رأس أسد وماعز وذيل أفعى؟", "فالكيري": "ما اسم المحاربات اللواتي يحملن أرواح الأبطال إلى فالهالا؟", "فنرير": "ما اسم الذئب العملاق المقيّد بالسلاسل في الأساطير الإسكندنافية؟", "يورمونغاندر": "ما اسم الأفعى العملاقة التي تلتف حول الأرض؟", "أودين": "من كبير الآلهة الإسكندنافية ذو العين الواحدة والغرابين؟", "رع": "من إله الشمس عند المصريين القدماء؟", "الجعران": "ما اسم الخنفساء المقدسة عند المصريين القدماء؟", "باستت": "من الإلهة المصرية التي تُصوَّر على هيئة قطة؟", "مصباح علاء الدين": "ما اسم المصباح الذي يخرج منه الجني عند فركه؟", "بساط الريح": "ما اسم السجادة الطائرة في حكايات ألف ليلة وليلة؟", "السعلوة": "ما اسم الكائن المخيف في حكايات الجدّات العربية؟", "المستذئب": "ما اسم الإنسان الذي يتحول إلى ذئب عند اكتمال القمر؟", "اليتي": "ما اسم الكائن الأبيض الضخم الذي يُقال إنه يعيش في جبال الهيمالايا؟", "وحش بحيرة لوخ نيس": "ما اسم الكائن الطويل العنق الذي يُقال إنه يعيش في بحيرة اسكتلندية؟", "كيتزالكواتل": "ما اسم الأفعى المريّشة في أساطير الأزتك؟", "أوديسيوس": "من البطل الإغريقي الذي استغرقت رحلة عودته عشر سنوات بعد حرب طروادة؟", "هاديس": "من إله العالم السفلي عند الإغريق؟", "أثينا": "من إلهة الحكمة عند الإغريق وطائرها البومة؟", "آريس": "من إله الحرب عند الإغريق؟", "أبولو": "من إله الشمس والموسيقى عند الإغريق؟", "أفروديت": "من إلهة الجمال والحب عند الإغريق؟", "لوكي": "من إله المكر والخداع في الأساطير الإسكندنافية؟", "سيغورد": "من البطل الإسكندنافي الذي قتل التنين فافنير؟", "بيولف": "من بطل الملحمة الإنجليزية القديمة الذي قتل الوحش غريندل؟", "الملك آرثر": "من الملك الأسطوري قائد فرسان الطاولة المستديرة؟", "ميرلين": "من الساحر الأسطوري في بلاط الملك آرثر؟", "روبن هود": "من الذي كان يسرق من الأغنياء ليعطي الفقراء في غابة شيروود؟", "مصاص الدماء": "ما اسم المخلوق الذي يخاف الشمس ويشرب الدماء؟", "العملاق": "ما اسم الكائن الهائل الحجم في الحكايات الشعبية؟", "باسيليسق": "ما اسم ملك الأفاعي الذي يقتل بنظرته؟", "ليفياثان": "ما اسم الوحش البحري العظيم المذكور في الأساطير القديمة؟", "وحش البحر": "ما اسم المخلوق الضخم الذي يهاجم السفن في حكايات البحّارة؟", "التنين الصيني": "ما اسم التنين الطويل بلا أجنحة الذي يجلب المطر والحظ في الصين؟", "عنترة بن شداد": "من الفارس والشاعر الجاهلي صاحب المعلقة وحبيب عبلة؟", "سيف بن ذي يزن": "من بطل السيرة الشعبية اليمنية الذي حارب الأحباش؟", "الزير سالم": "من البطل الذي ثأر لأخيه كليب في حرب البسوس؟", "السندباد": "من البحّار صاحب الرحلات السبع في ألف ليلة وليلة؟", "جحا": "من صاحب النوادر والحكايات المضحكة في التراث العربي؟", "بلقيس": "من ملكة سبأ في اليمن القديم؟", "شهريار": "من الملك الذي كانت تحكي له شهرزاد الحكايات؟", "شهرزاد": "من راوية حكايات ألف ليلة وليلة؟", "مارد": "ما اسم الجني العملاق شديد القوة في الحكايات؟", "عفريت": "ما اسم الجني الماكر القوي في الحكايات العربية؟"};
 [QJ,QB,QM].forEach(A=>A.forEach(q=>q.qt=QT[q.a]||""));
-const IMG2_j=KHAMMIN_DATA.IMG2_j;
-QJ.forEach((q,i)=>{if(IMG2_j[i])q.img=IMG2_j[i]});
-const IMG2_c=KHAMMIN_DATA.IMG2_c;
-QC.forEach((q,i)=>{if(IMG2_c[i])q.img=IMG2_c[i]});
-const IMG2_b=KHAMMIN_DATA.IMG2_b;
-QB.forEach((q,i)=>{if(IMG2_b[i])q.img=IMG2_b[i]});
-const IMG2_m=KHAMMIN_DATA.IMG2_m;
-QM.forEach((q,i)=>{if(IMG2_m[i])q.img=IMG2_m[i]});
-const IMG3_j=KHAMMIN_DATA.IMG3_j;
-QJ.forEach((q,i)=>{if(IMG3_j[i])q.img=IMG3_j[i]});
-const IMG3_c=KHAMMIN_DATA.IMG3_c;
-QC.forEach((q,i)=>{if(IMG3_c[i])q.img=IMG3_c[i]});
-const IMG3_b=KHAMMIN_DATA.IMG3_b;
-QB.forEach((q,i)=>{if(IMG3_b[i])q.img=IMG3_b[i]});
-const IMG3_m=KHAMMIN_DATA.IMG3_m;
-QM.forEach((q,i)=>{if(IMG3_m[i])q.img=IMG3_m[i]});
+att('jobs',()=>{const IMG2_j=KHAMMIN_DATA.IMG2_j;QJ.forEach((q,i)=>{if(IMG2_j[i])q.img=IMG2_j[i]})});
+att('cur',()=>{const IMG2_c=KHAMMIN_DATA.IMG2_c;QC.forEach((q,i)=>{if(IMG2_c[i])q.img=IMG2_c[i]})});
+att('bread',()=>{const IMG2_b=KHAMMIN_DATA.IMG2_b;QB.forEach((q,i)=>{if(IMG2_b[i])q.img=IMG2_b[i]})});
+att('myth',()=>{const IMG2_m=KHAMMIN_DATA.IMG2_m;QM.forEach((q,i)=>{if(IMG2_m[i])q.img=IMG2_m[i]})});
+att('jobs',()=>{const IMG3_j=KHAMMIN_DATA.IMG3_j;QJ.forEach((q,i)=>{if(IMG3_j[i])q.img=IMG3_j[i]})});
+att('cur',()=>{const IMG3_c=KHAMMIN_DATA.IMG3_c;QC.forEach((q,i)=>{if(IMG3_c[i])q.img=IMG3_c[i]})});
+att('bread',()=>{const IMG3_b=KHAMMIN_DATA.IMG3_b;QB.forEach((q,i)=>{if(IMG3_b[i])q.img=IMG3_b[i]})});
+att('myth',()=>{const IMG3_m=KHAMMIN_DATA.IMG3_m;QM.forEach((q,i)=>{if(IMG3_m[i])q.img=IMG3_m[i]})});
 QM[70].d='zir';QM[41].d='scarab2';QM[70].ph=0;
-const IMG4_m=KHAMMIN_DATA.IMG4_m;QM.forEach((q,i)=>{if(IMG4_m[i])q.img=IMG4_m[i]});delete QM[41].img;
-[57,8,28,42,10,53,44,48,0,6,21,25,34,56].forEach(i=>delete QJ[i].img);
+att('myth',()=>{const IMG4_m=KHAMMIN_DATA.IMG4_m;QM.forEach((q,i)=>{if(IMG4_m[i])q.img=IMG4_m[i]})});att('myth',()=>{delete QM[41].img});
+att('jobs',()=>[57,8,28,42,10,53,44,48,0,6,21,25,34,56].forEach(i=>delete QJ[i].img));
 const FLG=KHAMMIN_DATA.FLG;QC.forEach((q,i)=>q.flag=FLG[i]);
 /* ============ الفواكه ============ */
 const QF=[
@@ -1170,7 +1162,7 @@ const QF=[
 ].map(([a,alt,c,k])=>({a,alt,c,k,qt:'ما اسم هذه الفاكهة؟'}));
 const CF=[['all','الكل'],['noimg','بانتظار صورة'],['com','شائعة'],['cit','حمضيات'],['trop','استوائية'],['ber','توتيات'],['stone','ذات نواة']];
 QF.forEach(q=>q.ph=1);
-const IMG_f=KHAMMIN_DATA.IMG_f;QF.forEach((q,i)=>{if(IMG_f[i])q.img=IMG_f[i]});
+att('fruit',()=>{const IMG_f=KHAMMIN_DATA.IMG_f;QF.forEach((q,i)=>{if(IMG_f[i])q.img=IMG_f[i]})});
 /* ============ الممثلون العرب ============ */
 // أضف الممثلين الجدد في آخر القائمة دائمًا: الصور في data/actors.js مربوطة بالترتيب
 const QA=[
@@ -1365,7 +1357,7 @@ const ACTY={tn:'ظافر العابدين،لطفي العبدلي،أحمد ا�
  dz:'صالح أوقروت،عثمان بن داود،حسان بن زراري،بيونة،بهية راشدي،أمل بوشوشة',bh:'أحمد مبارك،سلوى بخيت،زهرة عرفات،جمعان الرويعي،محمد ياسين،شيماء سبت'};
 const ACOF={};for(const [f,ns] of Object.entries(ACTY))ns.split('،').forEach(n=>ACOF[n]=f);
 QA.forEach(q=>{const f=ACOF[q.a]||{mg:'ma'}[q.c]||q.c,c=QC.find(x=>x.f==f);if(c){q.fl=c.flag;q.cn=c.cty}});
-const IMG_a=KHAMMIN_DATA.IMG_a;QA.forEach((q,i)=>{if(IMG_a[i])q.img=IMG_a[i]});
+att('actors',()=>{const IMG_a=KHAMMIN_DATA.IMG_a;QA.forEach((q,i)=>{if(IMG_a[i])q.img=IMG_a[i]})});
 // عناوين الأقسام في صفحة اختيار اللعبة (sec في GM)
 /* ============ السيارات ============ */
 // أضف الجديد في آخر القائمة دائمًا: الصور في data/cars.js مربوطة بالترتيب
@@ -1451,7 +1443,7 @@ const QV=[
 ['هافال','هافال اتش 6','cn']
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذه السيارة؟',ph:1}));
 const CV=[['all','الكل'],['noimg','بانتظار صورة'],['jp','يابانية'],['us','أمريكية'],['de','ألمانية'],['eu','أوروبية'],['kr','كورية'],['cn','صينية']];
-{const IM=KHAMMIN_DATA.IMG_v;QV.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
+att('cars',()=>{const IM=KHAMMIN_DATA.IMG_v;QV.forEach((q,i)=>{if(IM[i])q.img=IM[i]})});
 /* ============ الأجهزة والاختراعات ============ */
 // أضف الجديد في آخر القائمة دائمًا: الصور في data/inventions.js مربوطة بالترتيب
 const QI=[
@@ -1534,7 +1526,7 @@ const QI=[
 ['الصندوق المبيت','صندوق مبيت، المبيت','old']
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذا الاختراع؟',ph:1}));
 const CI=[['all','الكل'],['noimg','بانتظار صورة'],['tech','اتصالات وإلكترونيات'],['home','أجهزة البيت'],['sci','علوم واختراعات قديمة'],['move','نقل وحركة'],['old','تراثيات']];
-{const IM=KHAMMIN_DATA.IMG_i;QI.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
+att('inv',()=>{const IM=KHAMMIN_DATA.IMG_i;QI.forEach((q,i)=>{if(IM[i])q.img=IM[i]})});
 /* ============ العلامات التجارية ============ */
 // أضف الجديد في آخر القائمة دائمًا: الصور في data/brands.js مربوطة بالترتيب
 const QR=[
@@ -1616,8 +1608,8 @@ const QR=[
 ['إس تي سي','اس تي سي، stc، الاتصالات السعودية','tech']
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذه العلامة التجارية؟',ph:1}));
 const CR=[['all','الكل'],['noimg','بانتظار صورة'],['tech','تقنية وتطبيقات'],['car','سيارات'],['fash','أزياء وساعات'],['food','مطاعم ومشروبات'],['oth','أخرى']];
-{const IM=KHAMMIN_DATA.IMG_r;QR.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
-{const F=KHAMMIN_DATA.IMG_r2||{};QR.forEach((q,i)=>{if(F[i])q.full=F[i]})}
+att('brand',()=>{const IM=KHAMMIN_DATA.IMG_r;QR.forEach((q,i)=>{if(IM[i])q.img=IM[i]})});
+att('brand',()=>{const F=KHAMMIN_DATA.IMG_r2||{};QR.forEach((q,i)=>{if(F[i])q.full=F[i]})});
 /* ============ الممثلون الغربيون ============ */
 // أضف الجديد في آخر القائمة دائمًا: الصور في data/west.js مربوطة بالترتيب
 const QW=[
@@ -1674,7 +1666,7 @@ const QW=[
 ].map(([a,alt,c,g,k,f])=>({a,alt,c,g,f,kw:k.split('|'),qt:g=='f'?'من هذه الممثلة؟':'من هذا الممثل؟',ph:1}));
 QW.forEach(q=>{const c=QC.find(x=>x.f==q.f);if(c){q.fl=c.flag;q.cn=c.cty}});
 const CW=[['all','الكل'],['noimg','بانتظار صورة'],['us','أمريكا'],['gb','بريطانيا'],['ot','كندا وأستراليا']];
-{const IM=KHAMMIN_DATA.IMG_w;QW.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
+att('west',()=>{const IM=KHAMMIN_DATA.IMG_w;QW.forEach((q,i)=>{if(IM[i])q.img=IM[i]})});
 /* ============ الكائنات البحرية ============ */
 // أضف الجديد في آخر القائمة دائمًا: الصور في data/sea.js مربوطة بالترتيب
 const QS=[
@@ -1730,7 +1722,7 @@ const QS=[
 ['المحار','محار اللؤلؤ، محارة اللؤلؤ، المحارة','inv']
 ].map(([a,alt,c])=>({a,alt,c,qt:'ما هذا الكائن البحري؟',ph:1}));
 const CS=[['all','الكل'],['noimg','بانتظار صورة'],['fish','أسماك'],['mam','ثدييات بحرية'],['rep','زواحف وطيور بحرية'],['inv','لافقاريات']];
-{const IM=KHAMMIN_DATA.IMG_s;QS.forEach((q,i)=>{if(IM[i])q.img=IM[i]})}
+att('sea',()=>{const IM=KHAMMIN_DATA.IMG_s;QS.forEach((q,i)=>{if(IM[i])q.img=IM[i]})});
 const SECS=[[1,'القسم الأول'],[2,'القسم الثاني']];
 const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِهَن',Q:QJ,C:CJ,u:'صورة',th:5,d:q=>q.img?photo(q):svg(SC[q.d]())},
  cur:{n:'خمّن العملة',tag:'عملات',logo:'تحدّي العملات',Q:QC,C:CC,u:'عملة',th:0,d:q=>q.img?photo(q):svg(note(q))},
@@ -1744,6 +1736,13 @@ const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِ
  west:{n:'الممثلون الغربيون',tag:'هوليوود',logo:'تحدّي هوليوود',Q:QW,C:CW,u:'ممثل',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
  sea:{n:'الكائنات البحرية',tag:'بحر',logo:'تحدّي البحار',Q:QS,C:CS,u:'كائن',th:0,sec:2,d:q=>q.img?photo(q):ph(q)}};
 const draw=q=>q.ph&&!q.img?ph(q):GM[mode].d(q);
+// HAS: أرقام الأسئلة التي لها صورة، TH: صورة بطاقة كل لعبة (data/index.js يولّده tools/make-index.cjs)
+{const H=KD.HAS||{},T=KD.TH||{};for(const m in GM){const Q=GM[m].Q;(H[m]||[]).forEach(k=>{if(Q[k])Q[k].hi=1});if(T[m]&&Q[GM[m].th]&&!Q[GM[m].th].img)Q[GM[m].th].img=T[m]}}
+const DF={jobs:'jobs',cur:'currency',bread:'bread',myth:'myth',fruit:'fruit',actors:'actors',cars:'cars',inv:'inventions',brand:'brands',west:'west',sea:'sea'},LDP={},LDD={};
+function loadData(m){if(!LDP[m])LDP[m]=new Promise((ok,no)=>{const s=document.createElement('script');s.src='data/'+DF[m]+'.js?v=4';// غيّر الرقم مع ?v= في index.html عند تحديث الصور
+ s.onload=()=>{(ATT[m]||[]).forEach(f=>f());LDD[m]=1;ok()};s.onerror=()=>{delete LDP[m];s.remove();no(new Error(m))};document.head.appendChild(s)});return LDP[m]}
+function withData(ms,go){ms=ms.filter(m=>!LDD[m]);if(!ms.length)return go();const o=$('ldov');o.hidden=false;o.classList.remove('err');
+ Promise.all(ms.map(loadData)).then(()=>{o.hidden=true;go()},()=>{o.classList.add('err')})}
 
 /* ============ الحالة ============ */
 const $=id=>document.getElementById(id);
@@ -1762,11 +1761,11 @@ let ac=null;const beep=(f=880,d=.12,v=.15)=>{if(!sound)return;try{ac=ac||new (wi
 const fanfare=()=>[523,659,784,1046].forEach((f,k)=>setTimeout(()=>beep(f,.18,.18),k*120));
 
 /* ============ العرض ============ */
-function renderChips(){$('chips').innerHTML=CATS.map(([k,n])=>k=='sep'?`<span class="sepc">${n}</span>`:`<button class="chip" data-c="${k}" aria-pressed="${k==cat}">${n}<b>${Q.filter(q=>inCat(q,k)).length}</b></button>`).join('')}
+function renderChips(){$('chips').innerHTML=CATS.map(([k,n])=>k=='sep'?`<span class="sepc">${n}</span>`:k=='noimg'&&k!=cat&&!Q.some(noImg)?'':`<button class="chip" data-c="${k}" aria-pressed="${k==cat}">${n}<b>${Q.filter(q=>inCat(q,k)).length}</b></button>`).join('')}
 let started=false,RES={};
 const isLive=()=>document.body.classList.contains('lvm');// وضع البث مُعرَّف لاحقًا داخل كتلة خاصة
 /* المراجعة الذكية صفحة مستقلة (انظر «مركز المراجعة» أدناه). من اللعب الفردي يُسجَّل الخطأ فقط فيدخل المراجعة. */
-function srsMark(q,y){if(isLive()||!q||y||(q.ph&&!q.img))return;const S=store.get('srs_'+mode,{}),r=S[q.a]||{b:0,t:0,n:0,w:0};
+function srsMark(q,y){if(isLive()||!q||y||noImg(q))return;const S=store.get('srs_'+mode,{}),r=S[q.a]||{b:0,t:0,n:0,w:0};
  r.b=r.b>=3?1:0;r.t=Date.now();r.w=(r.w||0)+1;S[q.a]=r;store.set('srs_'+mode,S)}
 function build(list){const ks=Q.map((q,k)=>k).filter(k=>inCat(Q[k],cat));order=list?shuffle(list):shuffle(ks);i=0;ok=0;bad=0;wrong=[];RES={};started=false;tally();if(!order.length){stopTimer();phase='idle';answered=false;$('img').innerHTML='<div class="waitmsg" style="display:grid">لا توجد أسئلة هنا بعد</div>';$('go').hidden=true;$('ctrl').hidden=true;$('who').disabled=true;$('who').value='';$('slots').innerHTML='';$('hint').textContent='';$('res').textContent='';$('side').classList.remove('shown');$('cnt').textContent='';return}$('go').hidden=false;show()}
 function tally(){$('ok').textContent=ok;$('bad').textContent=bad;$('left').textContent=Math.max(0,order.length-ok-bad);$('redo').hidden=!wrong.length}
@@ -1810,7 +1809,8 @@ $('go').onclick=main;$('img').addEventListener('click',e=>{if(e.target.closest('
 $('saveb').onclick=()=>{const q=Q[order[i]];if(!q)return;SAVED.has(q.a)?SAVED.delete(q.a):SAVED.add(q.a);store.set('saved_'+mode,[...SAVED]);paintSave();renderChips()};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('hintb').onclick=hint;
 $('full').onclick=fsToggle;$('fs2').onclick=fsToggle;
 $('ff').addEventListener('submit',e=>{e.preventDefault();check()});
-function setMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
+let MREQ=0;function setMode(m){const id=++MREQ;withData([m],()=>{if(id==MREQ)applyMode(m)})}
+function applyMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
  $('gname').textContent=g.n;$('tagn').textContent=g.tag;$('ltxt').textContent=g.logo;document.title=g.n;
  $('home').hidden=true;renderChips();build()}
 function home(){stopTimer();$('home').hidden=false;const m0=mode;
@@ -1831,7 +1831,7 @@ $('redo').onclick=()=>build(wrong.slice());
    الخطأ يعود مرة ثانية في نفس الجولة بعد ثلاث صور. أخطاء اللعب الفردي تدخل هنا تلقائيًا. */
 const RVI=[0,6e5,864e5,3*864e5,7*864e5,16*864e5,35*864e5],RVMAX=6,RVM=4,RVN=20,RVNEW=8,RVGOAL=20;
 const rvLoad=m=>store.get('srs_'+m,{}),rvDue=r=>r.t+RVI[Math.min(r.b,RVMAX)];
-const rvPool=m=>GM[m].Q.map((q,k)=>({m,k,q})).filter(x=>x.q&&x.q.a&&!(x.q.ph&&!x.q.img));
+const rvPool=m=>GM[m].Q.map((q,k)=>({m,k,q})).filter(x=>x.q&&x.q.a&&!noImg(x.q));
 const rvDay=(d=new Date())=>d.toLocaleDateString('en-CA');
 function rvStats(m){const S=rvLoad(m),now=Date.now();let nw=0,lr=0,ms=0,due=0,next=Infinity;
  rvPool(m).forEach(({q})=>{const r=S[q.a];if(!r){nw++;return}r.b>=RVM?ms++:lr++;const d=rvDue(r);d<=now?due++:next=Math.min(next,d)});return {nw,lr,ms,due,next,tot:nw+lr+ms}}
@@ -1864,7 +1864,7 @@ function rvPick(ms){const now=Date.now(),due=[],fresh=[],later=[];
  shuffle(due).sort((a,b)=>a.r.b-b.r.b);later.sort((a,b)=>rvDue(a.r)-rvDue(b.r));
  let L=due.slice(0,RVN);if(L.length<RVN)L=L.concat(shuffle(fresh).slice(0,Math.min(RVNEW,RVN-L.length)));
  if(!L.length)L=later.slice(0,10);return shuffle(L)}
-function rvStart(L,scope){if(!L.length)return;RV={list:L,scope,i:0,ok:0,bad:0,up:0,miss:[],n:L.length};rvView('rvplay');rvShow()}
+function rvStart(L,scope){if(!L.length)return;withData([...new Set(L.map(x=>x.m))],()=>{RV={list:L,scope,i:0,ok:0,bad:0,up:0,miss:[],n:L.length};rvView('rvplay');rvShow()})}
 function rvOpts(x){const P=rvPool(x.m).map(y=>y.q).filter(q=>norm(q.a)!=norm(x.q.a)),sg=q=>!x.q.g||q.g==x.q.g;
  const out=[];for(const q of [...shuffle(P.filter(q=>q.c==x.q.c&&sg(q))),...shuffle(P.filter(sg)),...shuffle(P)]){if(out.length>=3)break;if(!out.some(o=>o.a==q.a))out.push(q)}return shuffle([x.q,...out])}
 function rvShow(){const x=RV.list[RV.i],r=rvLoad(x.m)[x.q.a],typed=!x.re&&r&&r.b>=2;RV.ans=false;
@@ -2002,5 +2002,5 @@ $('lvsim').onclick=()=>{if(SIMT){clearTimeout(SIMT);SIMT=null;$('lvsim').textCon
 $('lvtest').onclick=()=>{const c=$('lvtc').value.trim();if(!c)return;lvChat({id:'test_user',name:$('lvtn').value.trim()||'مشاهد تجريبي',pic:'',c});$('lvtc').value=''};
 $('lvtc').onkeydown=e=>{if(e.key=='Enter')$('lvtest').click()};
 
-setMode('jobs');home();
+applyMode('jobs');home();
 }

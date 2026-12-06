@@ -6,7 +6,7 @@
 <title>خمّن الصورة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=4">
 </head>
 <body>
 <section class="home" id="home">
@@ -125,18 +125,10 @@
 <dialog id="gal" class="gal"><div class="row gh"><h2>كل الصور <span class="cnt" id="gcount"></span></h2><div class="tb"><button class="btn" id="gnames" aria-pressed="true">إخفاء الأسماء</button><button class="btn" id="gcls">إغلاق ✕</button></div></div><div class="ggrid" id="ggrid"></div></dialog>
 <div class="win" id="win"><div><div class="crown" id="wcrown">انتهت المراجعة</div><div class="who" id="wn"></div><div class="cnt" id="wp"></div><ol class="wlist" id="wlist" hidden></ol><br><button class="go" id="again">ابدأ من جديد</button> <button class="btn" id="again2">راجع الأخطاء</button></div></div>
 <canvas class="conf" id="conf"></canvas>
-<!-- صور الألعاب (بيانات فقط) — يجب أن تُحمَّل قبل script.js -->
-<script src="data/jobs.js"></script>
-<script src="data/currency.js"></script>
-<script src="data/bread.js"></script>
-<script src="data/myth.js"></script>
-<script src="data/fruit.js"></script>
-<script src="data/actors.js"></script>
-<script src="data/inventions.js"></script>
-<script src="data/cars.js"></script>
-<script src="data/brands.js"></script>
-<script src="data/west.js"></script>
-<script src="data/sea.js"></script>
-<script src="script.js"></script>
+<div class="ldov" id="ldov" hidden><div><span class="spin"></span><b class="lt">جاري تحميل الصور…</b><b class="le">تعذّر التحميل، تأكد من الإنترنت ثم <button class="btn" onclick="location.reload()">أعد المحاولة</button></b></div></div>
+<!-- أعلام الدول وفهرس الصور فقط؛ صور كل لعبة (data/*.js) تُحمَّل عند اختيارها -->
+<script src="data/flags.js"></script>
+<script src="data/index.js?v=4"></script>
+<script src="script.js?v=4"></script>
 </body>
 </html>

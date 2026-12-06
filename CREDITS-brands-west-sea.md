@@ -20,7 +20,7 @@
 | 13 | بيجو | CC0 | Flexingflex1224 | https://commons.wikimedia.org/wiki/File:Peugeot_logo_(1982-1991).png |
 | 14 | لكزس | CC BY 2.0 | leginmat | https://commons.wikimedia.org/wiki/File:Lexus_logo.jpg |
 | 15 | سوبارو | Public domain | TW8 MGP | https://commons.wikimedia.org/wiki/File:Subaru_Logo_2024.svg |
-| 16 | فولفو | Public domain | Asianthieu (talk) 22:11, 3 December 2018 (UTC) | https://commons.wikimedia.org/wiki/File:Volvo_Trucks_Logo.png |
+| 16 | فولفو | Public domain | Asianthieu (talk) 22:11, 3 December 2018 (UTC) | https://commons.wikimedia.org/wiki/File:Volvo_Trucks_Logo.png (صورة السؤال: حُذفت كلمة VOLVO؛ الشعار كامل يظهر بعد الإجابة) |
 | 17 | ستروين | Public domain | Groupe PSA | https://commons.wikimedia.org/wiki/File:Citroen_2016_logo.svg |
 | 18 | مازيراتي | Public domain | Maserati | https://commons.wikimedia.org/wiki/File:Maserati_logo_2.svg |
 | 19 | تسلا | Public domain | Tesla | https://commons.wikimedia.org/wiki/File:Tesla_Motors.svg |
