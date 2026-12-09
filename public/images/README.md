@@ -10,11 +10,11 @@
 
 ## الصور الموجودة
 
-15 شخصية و2 بوستر من ويكيميديا كومنز (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
+13 شخصية و2 بوستر من ويكيميديا كومنز (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
 
-## الصور الناقصة (83)
+## الصور الناقصة (85)
 
-## خمّن الشخصية الكرتونية — `images/cartoons/` (35)
+## خمّن الشخصية الكرتونية — `images/cartoons/` (37)
 
 ### كرتون عربي قديم (14)
 
@@ -33,7 +33,7 @@
 - [ ] `images/cartoons/بوجي.jpg`
 - [ ] `images/cartoons/أم سعيد.jpg`
 
-### أنمي (8)
+### أنمي (9)
 
 - [ ] `images/cartoons/ناروتو.jpg`
 - [ ] `images/cartoons/لوفي.jpg`
@@ -41,15 +41,17 @@
 - [ ] `images/cartoons/المحقق كونان.jpg`
 - [ ] `images/cartoons/بيكاتشو.jpg`
 - [ ] `images/cartoons/توتورو.jpg`
+- [ ] `images/cartoons/سيلور مون.jpg`
 - [ ] `images/cartoons/تانجيرو.jpg`
 - [ ] `images/cartoons/إيرين.jpg`
 
-### ديزني وبيكسار (9)
+### ديزني وبيكسار (10)
 
 - [ ] `images/cartoons/سيمبا.jpg`
 - [ ] `images/cartoons/علاء الدين.jpg`
 - [ ] `images/cartoons/الجني.jpg`
 - [ ] `images/cartoons/إلسا.jpg`
+- [ ] `images/cartoons/موانا.jpg`
 - [ ] `images/cartoons/ستيتش.jpg`
 - [ ] `images/cartoons/نيمو.jpg`
 - [ ] `images/cartoons/ماكوين.jpg`

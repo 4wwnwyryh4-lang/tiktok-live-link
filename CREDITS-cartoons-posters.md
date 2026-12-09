@@ -15,8 +15,6 @@
 | `cartoons/سبونج بوب.png` | [SpongeBob SquarePants character.png](https://commons.wikimedia.org/wiki/File:SpongeBob_SquarePants_character.png) | Nickelodeon (NickRewind), Stephen Hillenberg | CC BY 3.0 |  |
 | `cartoons/باغز باني.jpg` | [Bugs Bunny MultiVersus.png](https://commons.wikimedia.org/wiki/File:Bugs_Bunny_MultiVersus.png) | MultiVersus | CC BY 3.0 |  |
 | `cartoons/توم.jpg` | [Tom and Jerry in MultiVersus.png](https://commons.wikimedia.org/wiki/File:Tom_and_Jerry_in_MultiVersus.png) | Warner Bros. Games | CC BY 3.0 | مقصوصة من الصورة الأصلية |
-| `cartoons/سيلور مون.jpg` | [WonderCon 2011 - Pretty Guardian Sailor Moon (5580827927).jpg](https://commons.wikimedia.org/wiki/File:WonderCon_2011_-_Pretty_Guardian_Sailor_Moon_(5580827927).jpg) | The Conmunity - Pop Culture Geek from Los Angeles, CA, USA | CC BY 2.0 |  |
-| `cartoons/موانا.jpg` | [Moana Disney Parks.jpg](https://commons.wikimedia.org/wiki/File:Moana_Disney_Parks.jpg) | Joshua David Vega | CC BY-SA 2.0 |  |
 | `cartoons/دونالد داك.jpg` | [Donald Duck Corsair Fleet.jpg](https://commons.wikimedia.org/wiki/File:Donald_Duck_Corsair_Fleet.jpg) | Walt Disney | Public domain |  |
 | `posters/ذهب مع الريح.jpg` | [Poster - Gone With the Wind 01.jpg](https://commons.wikimedia.org/wiki/File:Poster_-_Gone_With_the_Wind_01.jpg) | Armando Seguso (per Heritage Auctions) | Public domain | مقصوصة لإخفاء اسم الفيلم |
 | `posters/الفك المفترس.jpg` | [Jaws movie poster.jpg](https://commons.wikimedia.org/wiki/File:Jaws_movie_poster.jpg) | Roger Kastel | Public domain | مقصوصة لإخفاء اسم الفيلم |
