@@ -9,111 +9,15 @@
 
 ## الصور الموجودة
 
-23 شخصية و2 بوستر من ويكيميديا كومنز وUnsplash (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
+50 شخصية و49 بوستر. مصادر صور ويكيميديا كومنز وUnsplash في `CREDITS-cartoons-posters.md`، والباقي صور أضافها صاحب الموقع.
 
-## الصور الناقصة (75)
+## الصور الناقصة (1)
 
-لا توجد لها صور حرة الاستخدام (بحثتُ في ويكيميديا كومنز وUnsplash)، فتحتاج أن تضيفها بنفسك.
+## خمّن الفيلم من البوستر — `images/posters/` (1)
 
-## خمّن الشخصية الكرتونية — `images/cartoons/` (27)
 
-### كرتون عربي قديم (14)
 
-- [ ] `images/cartoons/عدنان.jpg`
-- [ ] `images/cartoons/لينا.jpg`
-- [ ] `images/cartoons/سندباد.jpg`
-- [ ] `images/cartoons/ساندي بل.jpg`
-- [ ] `images/cartoons/سالي.jpg`
-- [ ] `images/cartoons/ريمي.jpg`
-- [ ] `images/cartoons/هايدي.jpg`
-- [ ] `images/cartoons/فلونة.jpg`
-- [ ] `images/cartoons/ماوكلي.jpg`
-- [ ] `images/cartoons/كابتن ماجد.jpg`
-- [ ] `images/cartoons/النمر المقنع.jpg`
-- [ ] `images/cartoons/بكار.jpg`
-- [ ] `images/cartoons/بوجي.jpg`
-- [ ] `images/cartoons/أم سعيد.jpg`
+### عالمي كلاسيكي (1)
 
-### أنمي (3)
-
-- [ ] `images/cartoons/سيلور مون.jpg`
-- [ ] `images/cartoons/تانجيرو.jpg`
-- [ ] `images/cartoons/إيرين.jpg`
-
-### ديزني وبيكسار (7)
-
-- [ ] `images/cartoons/سيمبا.jpg`
-- [ ] `images/cartoons/علاء الدين.jpg`
-- [ ] `images/cartoons/الجني.jpg`
-- [ ] `images/cartoons/موانا.jpg`
-- [ ] `images/cartoons/نيمو.jpg`
-- [ ] `images/cartoons/والي.jpg`
-- [ ] `images/cartoons/سولي.jpg`
-
-### كرتون عالمي (3)
-
-- [ ] `images/cartoons/سكوبي دو.jpg`
-- [ ] `images/cartoons/بابا سنفور.jpg`
-- [ ] `images/cartoons/بو.jpg`
-
-## خمّن الفيلم من البوستر — `images/posters/` (48)
-
-### عربي كلاسيكي (12)
-
-- [ ] `images/posters/الرسالة.jpg`
-- [ ] `images/posters/عمر المختار.jpg`
-- [ ] `images/posters/الكيت كات.jpg`
-- [ ] `images/posters/الإرهاب والكباب.jpg`
-- [ ] `images/posters/المصير.jpg`
-- [ ] `images/posters/صعيدي في الجامعة الأمريكية.jpg`
-- [ ] `images/posters/باب الحديد.jpg`
-- [ ] `images/posters/الأرض.jpg`
-- [ ] `images/posters/شيء من الخوف.jpg`
-- [ ] `images/posters/الزوجة الثانية.jpg`
-- [ ] `images/posters/أبي فوق الشجرة.jpg`
-- [ ] `images/posters/إسماعيلية رايح جاي.jpg`
-
-### عربي حديث (12)
-
-- [ ] `images/posters/اللمبي.jpg`
-- [ ] `images/posters/عمارة يعقوبيان.jpg`
-- [ ] `images/posters/الفيل الأزرق.jpg`
-- [ ] `images/posters/وجدة.jpg`
-- [ ] `images/posters/ذيب.jpg`
-- [ ] `images/posters/كفرناحوم.jpg`
-- [ ] `images/posters/هلأ لوين.jpg`
-- [ ] `images/posters/سكر بنات.jpg`
-- [ ] `images/posters/الجزيرة.jpg`
-- [ ] `images/posters/الممر.jpg`
-- [ ] `images/posters/كيرة والجن.jpg`
-- [ ] `images/posters/ولاد رزق.jpg`
-
-### عالمي كلاسيكي (11)
-
-- [ ] `images/posters/العراب.jpg`
-- [ ] `images/posters/تايتانيك.jpg`
-- [ ] `images/posters/حرب النجوم.jpg`
-- [ ] `images/posters/العودة إلى المستقبل.jpg`
 - [ ] `images/posters/ذهب مع الريح.jpg`
-- [ ] `images/posters/الخلاص من شاوشانك.jpg`
-- [ ] `images/posters/فورست غامب.jpg`
-- [ ] `images/posters/ماتريكس.jpg`
-- [ ] `images/posters/وحيد في المنزل.jpg`
-- [ ] `images/posters/إي تي.jpg`
-- [ ] `images/posters/حديقة الديناصورات.jpg`
 
-### عالمي حديث (13)
-
-- [ ] `images/posters/المصارع.jpg`
-- [ ] `images/posters/فارس الظلام.jpg`
-- [ ] `images/posters/استهلال.jpg`
-- [ ] `images/posters/أفاتار.jpg`
-- [ ] `images/posters/بين النجوم.jpg`
-- [ ] `images/posters/المنتقمون.jpg`
-- [ ] `images/posters/سيد الخواتم.jpg`
-- [ ] `images/posters/هاري بوتر.jpg`
-- [ ] `images/posters/الجوكر.jpg`
-- [ ] `images/posters/أوبنهايمر.jpg`
-- [ ] `images/posters/قراصنة الكاريبي.jpg`
-- [ ] `images/posters/الطفيلي.jpg`
-- [ ] `images/posters/كثيب.jpg`

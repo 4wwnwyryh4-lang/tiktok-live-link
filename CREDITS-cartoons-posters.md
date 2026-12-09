@@ -23,16 +23,6 @@
 | `cartoons/توتورو.jpg` | [Balloon Totoro (13729602294).jpg](https://commons.wikimedia.org/wiki/File:Balloon_Totoro_(13729602294).jpg) | Terry Robinson | CC BY-SA 2.0 | |
 | `cartoons/لوفي.jpg` | [Figura Monkey D Luffy A74007320250206.jpg](https://commons.wikimedia.org/wiki/File:Figura_Monkey_D_Luffy_A74007320250206.jpg) | Rjcastillo | CC BY-SA 4.0 |  |
 
-## صور من Unsplash
+## صور أضافها صاحب الموقع
 
-بترخيص [Unsplash](https://unsplash.com/license): مجاني للاستخدام التجاري وغير التجاري، والإسناد غير مطلوب لكنه مذكور هنا تقديرًا للمصوّرين.
-
-| الملف | المصدر | المصوّر |
-|---|---|---|
-| `cartoons/بيكاتشو.jpg` | [unsplash.com/photos/FhbQUEWjcWM](https://unsplash.com/photos/FhbQUEWjcWM) | Jepretualang (@jepretualang) |
-| `cartoons/ستيتش.jpg` | [unsplash.com/photos/hdsXkEBxDb4](https://unsplash.com/photos/hdsXkEBxDb4) | Sukhjeevan Singh (@pixelsbysukh) |
-| `cartoons/هومر سمبسون.jpg` | [unsplash.com/photos/0q9EexwGaXM](https://unsplash.com/photos/0q9EexwGaXM) | Robert Schwarz (@robertschwarz) |
-| `cartoons/غوكو.jpg` | [unsplash.com/photos/2c8sf7ojFv8](https://unsplash.com/photos/2c8sf7ojFv8) | Mohitotsu Concept (@mohitotsu) |
-| `cartoons/إلسا.jpg` | [unsplash.com/photos/uZ_CfABNKvg](https://unsplash.com/photos/uZ_CfABNKvg) | Rajesh Rajput (@rrajputphotography) |
-| `cartoons/المحقق كونان.jpg` | [unsplash.com/photos/aTCzm4Ctyao](https://unsplash.com/photos/aTCzm4Ctyao) | Soumyojit Sinha (@theblack_hood) |
-| `cartoons/ناروتو.jpg` | [unsplash.com/photos/2_QBEmhYPIA](https://unsplash.com/photos/2_QBEmhYPIA) | Miguel Lindo (@miguel_ind0) |
+باقي صور `images/cartoons/` و`images/posters/` (غير المذكورة في الجدول أعلاه) أضافها صاحب الموقع بنفسه من لقطات شاشة، وحقوقها لأصحابها.
