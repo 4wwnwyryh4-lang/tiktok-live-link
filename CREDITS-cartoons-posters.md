@@ -19,3 +19,7 @@
 | `posters/ذهب مع الريح.jpg` | [Poster - Gone With the Wind 01.jpg](https://commons.wikimedia.org/wiki/File:Poster_-_Gone_With_the_Wind_01.jpg) | Armando Seguso (per Heritage Auctions) | Public domain | مقصوصة لإخفاء اسم الفيلم |
 | `posters/الفك المفترس.jpg` | [Jaws movie poster.jpg](https://commons.wikimedia.org/wiki/File:Jaws_movie_poster.jpg) | Roger Kastel | Public domain | مقصوصة لإخفاء اسم الفيلم |
 | `cartoons/جيري.jpg` | [Tom and Jerry in MultiVersus.png](https://commons.wikimedia.org/wiki/File:Tom_and_Jerry_in_MultiVersus.png) | Warner Bros. Games | CC BY 3.0 | مقصوصة من الصورة الأصلية |
+| `posters/الناصر صلاح الدين.jpg` | [SaladintheVictorious.jpg](https://commons.wikimedia.org/wiki/File:SaladintheVictorious.jpg) | Sweety 1990 | Public domain | مقصوصة لإخفاء اسم الفيلم وأسماء الممثلين |
+| `cartoons/ماكوين.jpg` | [Lightning McQueen at Disney's Hollywood Studios (6746004967) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Lightning_McQueen_at_Disney%27s_Hollywood_Studios_(6746004967)_(cropped).jpg) | Paul Hudson | CC BY 2.0 |  |
+| `cartoons/توتورو.jpg` | [Balloon Totoro (13729602294).jpg](https://commons.wikimedia.org/wiki/File:Balloon_Totoro_(13729602294).jpg) | Terry Robinson | CC BY-SA 2.0 | مقصوصة |
+| `cartoons/لوفي.jpg` | [Figura Monkey D Luffy A74007320250206.jpg](https://commons.wikimedia.org/wiki/File:Figura_Monkey_D_Luffy_A74007320250206.jpg) | Rjcastillo | CC BY-SA 4.0 |  |

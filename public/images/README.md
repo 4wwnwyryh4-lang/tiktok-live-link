@@ -10,11 +10,13 @@
 
 ## الصور الموجودة
 
-13 شخصية و2 بوستر من ويكيميديا كومنز (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
+16 شخصية و3 بوسترات من ويكيميديا كومنز (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
 
-## الصور الناقصة (85)
+## الصور الناقصة (81)
 
-## خمّن الشخصية الكرتونية — `images/cartoons/` (37)
+لا توجد لها صور حرة الاستخدام (بحثتُ في ويكيميديا كومنز)، فتحتاج أن تضيفها بنفسك.
+
+## خمّن الشخصية الكرتونية — `images/cartoons/` (34)
 
 ### كرتون عربي قديم (14)
 
@@ -33,19 +35,17 @@
 - [ ] `images/cartoons/بوجي.jpg`
 - [ ] `images/cartoons/أم سعيد.jpg`
 
-### أنمي (9)
+### أنمي (7)
 
 - [ ] `images/cartoons/ناروتو.jpg`
-- [ ] `images/cartoons/لوفي.jpg`
 - [ ] `images/cartoons/غوكو.jpg`
 - [ ] `images/cartoons/المحقق كونان.jpg`
 - [ ] `images/cartoons/بيكاتشو.jpg`
-- [ ] `images/cartoons/توتورو.jpg`
 - [ ] `images/cartoons/سيلور مون.jpg`
 - [ ] `images/cartoons/تانجيرو.jpg`
 - [ ] `images/cartoons/إيرين.jpg`
 
-### ديزني وبيكسار (10)
+### ديزني وبيكسار (9)
 
 - [ ] `images/cartoons/سيمبا.jpg`
 - [ ] `images/cartoons/علاء الدين.jpg`
@@ -54,7 +54,6 @@
 - [ ] `images/cartoons/موانا.jpg`
 - [ ] `images/cartoons/ستيتش.jpg`
 - [ ] `images/cartoons/نيمو.jpg`
-- [ ] `images/cartoons/ماكوين.jpg`
 - [ ] `images/cartoons/والي.jpg`
 - [ ] `images/cartoons/سولي.jpg`
 
@@ -65,13 +64,12 @@
 - [ ] `images/cartoons/بابا سنفور.jpg`
 - [ ] `images/cartoons/بو.jpg`
 
-## خمّن الفيلم من البوستر — `images/posters/` (48)
+## خمّن الفيلم من البوستر — `images/posters/` (47)
 
-### عربي كلاسيكي (13)
+### عربي كلاسيكي (12)
 
 - [ ] `images/posters/الرسالة.jpg`
 - [ ] `images/posters/عمر المختار.jpg`
-- [ ] `images/posters/الناصر صلاح الدين.jpg`
 - [ ] `images/posters/الكيت كات.jpg`
 - [ ] `images/posters/الإرهاب والكباب.jpg`
 - [ ] `images/posters/المصير.jpg`
