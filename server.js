@@ -103,7 +103,7 @@ function gameFile(urlPath) {
   if (!GAME_DIR) return null;
   let p; try { p = decodeURIComponent(urlPath) } catch (_) { return null }
   if (p === '/') p = '/index.html';
-  if (!/^\/(index\.html|script\.js|style\.css|data\/[a-z0-9_-]+\.js)$/i.test(p)) return null; // قائمة بيضاء فقط
+  if (!/^\/(index\.html|trivia\.html|script\.js|style\.css|data\/[a-z0-9_-]+\.js)$/i.test(p)) return null; // قائمة بيضاء فقط
   const f = nodePath.join(GAME_DIR, p);
   return f.startsWith(GAME_DIR + nodePath.sep) && fs.existsSync(f) ? f : null;
 }
