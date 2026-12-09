@@ -1982,8 +1982,8 @@ const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِ
  brand:{n:'العلامات التجارية',tag:'علامات',logo:'تحدّي العلامات',Q:QR,C:CR,u:'علامة',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
  west:{n:'الممثلون الغربيون',tag:'هوليوود',logo:'تحدّي هوليوود',Q:QW,C:CW,u:'ممثل',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
  sea:{n:'الكائنات البحرية',tag:'بحر',logo:'تحدّي البحار',Q:QS,C:CS,u:'كائن',th:0,sec:2,d:q=>q.img?photo(q):ph(q)},
- toon:{n:'خمّن الشخصية الكرتونية',tag:'كرتون',logo:'تحدّي الكرتون',Q:QK,C:CK,u:'شخصية',th:0,sec:3,dir:'cartoons',d:q=>q.img?photo(q):ph(q)},
- poster:{n:'خمّن الفيلم من البوستر',tag:'أفلام',logo:'تحدّي الأفلام',Q:QP,C:CP,u:'فيلم',th:0,sec:3,dir:'posters',d:q=>q.img?photo(q):ph(q)}};
+ toon:{n:'خمّن الشخصية الكرتونية',tag:'كرتون',logo:'تحدّي الكرتون',Q:QK,C:CK,u:'شخصية',th:25,sec:3,dir:'cartoons',d:q=>q.img?photo(q):ph(q)},
+ poster:{n:'خمّن الفيلم من البوستر',tag:'أفلام',logo:'تحدّي الأفلام',Q:QP,C:CP,u:'فيلم',th:28,sec:3,dir:'posters',d:q=>q.img?photo(q):ph(q)}};
 const draw=q=>q.ph&&!q.img?ph(q):GM[mode].d(q);
 // HAS: أرقام الأسئلة التي لها صورة، TH: صورة بطاقة كل لعبة (data/index.js يولّده tools/make-index.cjs)
 {const H=KD.HAS||{},T=KD.TH||{};for(const m in GM){const Q=GM[m].Q;(H[m]||[]).forEach(k=>{if(Q[k])Q[k].hi=1});if(T[m]&&Q[GM[m].th]&&!Q[GM[m].th].img)Q[GM[m].th].img=T[m]}}

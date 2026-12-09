@@ -8,11 +8,15 @@
 - **البوسترات:** اسم الفيلم مكتوب عادةً على البوستر، فقُصّ العنوان أو غطِّه قبل رفع الصورة حتى لا تنكشف الإجابة.
 - يُفضَّل أن تكون الصورة بعرض 800 بكسل تقريبًا أو أقل حتى يبقى الموقع سريعًا.
 
-## الصور الناقصة (100)
+## الصور الموجودة
 
-## خمّن الشخصية الكرتونية — `images/cartoons/` (50)
+15 شخصية و2 بوستر من ويكيميديا كومنز (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
 
-### كرتون عربي قديم
+## الصور الناقصة (83)
+
+## خمّن الشخصية الكرتونية — `images/cartoons/` (35)
+
+### كرتون عربي قديم (14)
 
 - [ ] `images/cartoons/عدنان.jpg`
 - [ ] `images/cartoons/لينا.jpg`
@@ -29,54 +33,39 @@
 - [ ] `images/cartoons/بوجي.jpg`
 - [ ] `images/cartoons/أم سعيد.jpg`
 
-### أنمي
+### أنمي (8)
 
-- [ ] `images/cartoons/جريندايزر.jpg`
 - [ ] `images/cartoons/ناروتو.jpg`
 - [ ] `images/cartoons/لوفي.jpg`
 - [ ] `images/cartoons/غوكو.jpg`
 - [ ] `images/cartoons/المحقق كونان.jpg`
 - [ ] `images/cartoons/بيكاتشو.jpg`
 - [ ] `images/cartoons/توتورو.jpg`
-- [ ] `images/cartoons/دورايمون.jpg`
-- [ ] `images/cartoons/سيلور مون.jpg`
 - [ ] `images/cartoons/تانجيرو.jpg`
 - [ ] `images/cartoons/إيرين.jpg`
 
-### ديزني وبيكسار
+### ديزني وبيكسار (9)
 
-- [ ] `images/cartoons/ميكي ماوس.jpg`
-- [ ] `images/cartoons/دونالد داك.jpg`
 - [ ] `images/cartoons/سيمبا.jpg`
 - [ ] `images/cartoons/علاء الدين.jpg`
 - [ ] `images/cartoons/الجني.jpg`
 - [ ] `images/cartoons/إلسا.jpg`
-- [ ] `images/cartoons/موانا.jpg`
 - [ ] `images/cartoons/ستيتش.jpg`
-- [ ] `images/cartoons/وودي.jpg`
-- [ ] `images/cartoons/باز يطير.jpg`
 - [ ] `images/cartoons/نيمو.jpg`
 - [ ] `images/cartoons/ماكوين.jpg`
 - [ ] `images/cartoons/والي.jpg`
 - [ ] `images/cartoons/سولي.jpg`
 
-### كرتون عالمي
+### كرتون عالمي (4)
 
-- [ ] `images/cartoons/توم.jpg`
-- [ ] `images/cartoons/جيري.jpg`
-- [ ] `images/cartoons/سبونج بوب.jpg`
-- [ ] `images/cartoons/باغز باني.jpg`
 - [ ] `images/cartoons/سكوبي دو.jpg`
 - [ ] `images/cartoons/هومر سمبسون.jpg`
-- [ ] `images/cartoons/شريك.jpg`
-- [ ] `images/cartoons/باباي.jpg`
-- [ ] `images/cartoons/النمر الوردي.jpg`
 - [ ] `images/cartoons/بابا سنفور.jpg`
 - [ ] `images/cartoons/بو.jpg`
 
-## خمّن الفيلم من البوستر — `images/posters/` (50)
+## خمّن الفيلم من البوستر — `images/posters/` (48)
 
-### عربي كلاسيكي
+### عربي كلاسيكي (13)
 
 - [ ] `images/posters/الرسالة.jpg`
 - [ ] `images/posters/عمر المختار.jpg`
@@ -92,7 +81,7 @@
 - [ ] `images/posters/أبي فوق الشجرة.jpg`
 - [ ] `images/posters/إسماعيلية رايح جاي.jpg`
 
-### عربي حديث
+### عربي حديث (12)
 
 - [ ] `images/posters/اللمبي.jpg`
 - [ ] `images/posters/عمارة يعقوبيان.jpg`
@@ -107,14 +96,12 @@
 - [ ] `images/posters/كيرة والجن.jpg`
 - [ ] `images/posters/ولاد رزق.jpg`
 
-### عالمي كلاسيكي
+### عالمي كلاسيكي (10)
 
 - [ ] `images/posters/العراب.jpg`
 - [ ] `images/posters/تايتانيك.jpg`
 - [ ] `images/posters/حرب النجوم.jpg`
-- [ ] `images/posters/الفك المفترس.jpg`
 - [ ] `images/posters/العودة إلى المستقبل.jpg`
-- [ ] `images/posters/ذهب مع الريح.jpg`
 - [ ] `images/posters/الخلاص من شاوشانك.jpg`
 - [ ] `images/posters/فورست غامب.jpg`
 - [ ] `images/posters/ماتريكس.jpg`
@@ -122,7 +109,7 @@
 - [ ] `images/posters/إي تي.jpg`
 - [ ] `images/posters/حديقة الديناصورات.jpg`
 
-### عالمي حديث
+### عالمي حديث (13)
 
 - [ ] `images/posters/المصارع.jpg`
 - [ ] `images/posters/فارس الظلام.jpg`
