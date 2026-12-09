@@ -107,8 +107,35 @@ function gameFile(urlPath) {
   const f = nodePath.join(GAME_DIR, p);
   return f.startsWith(GAME_DIR + nodePath.sep) && fs.existsSync(f) ? f : null;
 }
+// صور القسم الثالث: public/images/cartoons و public/images/posters، كل صورة باسم إجابتها
+const IMG_DIRS = ['cartoons', 'posters'];
+const IMG_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
+function imageRoute(urlPath) {
+  let p; try { p = decodeURIComponent(urlPath) } catch (_) { return null }
+  const m = /^\/images\/([a-z]+)\/([^/\\]*)$/.exec(p);
+  if (!GAME_DIR || !m || !IMG_DIRS.includes(m[1])) return null;
+  const dir = nodePath.join(GAME_DIR, 'images', m[1]);
+  if (m[2] === '') { // قائمة الصور الموجودة
+    let names = []; try { names = fs.readdirSync(dir).filter(n => IMG_TYPES[nodePath.extname(n).toLowerCase()]) } catch (_) {}
+    return { list: names };
+  }
+  const f = nodePath.join(dir, m[2]);
+  if (!IMG_TYPES[nodePath.extname(f).toLowerCase()] || !f.startsWith(dir + nodePath.sep) || !fs.existsSync(f)) return null;
+  return { file: f };
+}
 const server = http.createServer((req, res) => {
   const path = (req.url || '/').split('?')[0];
+  const im = imageRoute(path);
+  if (im && im.list) {
+    res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' });
+    res.end(JSON.stringify(im.list));
+    return;
+  }
+  if (im && im.file) {
+    res.writeHead(200, { 'content-type': IMG_TYPES[nodePath.extname(im.file).toLowerCase()], 'cache-control': 'public, max-age=600' });
+    fs.createReadStream(im.file).pipe(res);
+    return;
+  }
   const f = gameFile(path);
   if (f) {
     res.writeHead(200, { 'content-type': TYPES[nodePath.extname(f)], 'cache-control': f.endsWith('.html') ? 'no-cache' : 'public, max-age=3600' });
