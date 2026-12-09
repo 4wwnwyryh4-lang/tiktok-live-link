@@ -2150,13 +2150,17 @@ function done(){$('wn').textContent=`${ok} من ${order.length}`;$('wp').textCon
 function confetti(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const c=$('conf'),x=c.getContext('2d');c.width=innerWidth;c.height=innerHeight;
  const ps=Array.from({length:160},()=>({x:Math.random()*c.width,y:-20-Math.random()*c.height,v:2+Math.random()*4,r:Math.random()*6,c:pick(['#62d4ff','#f6c84a','#ff5d73','#36e09a','#fff'])}));let f=0;
  const run=()=>{x.clearRect(0,0,c.width,c.height);ps.forEach(p=>{p.y+=p.v;p.x+=Math.sin((p.y+p.r*20)/30);x.fillStyle=p.c;x.fillRect(p.x,p.y,6,10)});if(++f<260)requestAnimationFrame(run);else x.clearRect(0,0,c.width,c.height)};run()}
-const fsToggle=()=>{try{document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen().catch(()=>{})}catch(e){}};
+/* ملء الشاشة: يعمل في كل الصفحات، ويختفي الزر في الأجهزة التي لا تدعمه (آيفون) */
+const D=document,fsEl=()=>D.fullscreenElement||D.webkitFullscreenElement,fsOK=!!(D.fullscreenEnabled||D.webkitFullscreenEnabled);
+const fsToggle=()=>{try{const r=D.documentElement;if(fsEl())(D.exitFullscreen||D.webkitExitFullscreen).call(D);else{const p=(r.requestFullscreen||r.webkitRequestFullscreen).call(r);p&&p.catch&&p.catch(()=>{})}}catch(e){}};
+const fsPaint=()=>{const on=!!fsEl();D.body.classList.toggle('isfs',on);D.querySelectorAll('.fsb').forEach(b=>{b.title=on?'خروج من ملء الشاشة':'ملء الشاشة'});$('full').textContent=on?'✕ خروج من ملء الشاشة':'⛶ ملء الشاشة'};
+D.body.classList.toggle('nofs',!fsOK);D.addEventListener('fullscreenchange',fsPaint);D.addEventListener('webkitfullscreenchange',fsPaint);
 
 /* ============ الأحداث ============ */
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;store.set('cat_'+mode,cat);renderChips();build()});
 $('go').onclick=main;$('img').addEventListener('click',e=>{if(e.target.closest('.bigstart')&&!started)start()});$('prevb').onclick=()=>step(-1);$('revb').onclick=()=>{if(!started)start();if(!answered)mark(false,true);else reveal()};
 $('saveb').onclick=()=>{const q=Q[order[i]];if(!q)return;SAVED.has(q.a)?SAVED.delete(q.a):SAVED.add(q.a);store.set('saved_'+mode,[...SAVED]);paintSave();renderChips()};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('hintb').onclick=hint;
-$('full').onclick=fsToggle;$('fs2').onclick=fsToggle;
+$('full').onclick=fsToggle;$('fs2').onclick=fsToggle;$('fsg').onclick=fsToggle;
 $('ff').addEventListener('submit',e=>{e.preventDefault();check()});
 let MREQ=0;function setMode(m){const id=++MREQ;withData([m],()=>{if(id==MREQ)applyMode(m)})}
 function applyMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
@@ -2354,4 +2358,21 @@ $('lvtc').onkeydown=e=>{if(e.key=='Enter')$('lvtest').click()};
 applyMode('jobs');home();
 // صور القسم الثالث: قائمة صغيرة تُجلب مبكرًا حتى تظهر صورة بطاقة اللعبة
 for(const m in GM)if(GM[m].dir)loadData(m).then(()=>{if(!$('home').hidden)home()});
+/* ============ تكبير الصورة بالضغط عليها ============ */
+function zoomFrom(box){if(!box||box.classList.contains('wait'))return;const im=box.querySelector('svg image'),c=$('lbxc');c.innerHTML='';
+ if(im){const i=new Image();i.alt='';i.src=im.getAttribute('href');c.append(i)}else{const sv=box.querySelector('svg');if(!sv)return;c.append(sv.cloneNode(true))}
+ $('lbx').hidden=false;$('lbxx').focus()}
+const lbxClose=()=>{$('lbx').hidden=true;$('lbxc').innerHTML=''};
+$('lbx').addEventListener('click',lbxClose);
+D.addEventListener('keydown',e=>{if($('lbx').hidden)return;e.stopImmediatePropagation();if(e.key=='Escape'||e.key==' '||e.key=='Enter'){e.preventDefault();lbxClose()}},true);
+$('img').addEventListener('click',e=>{if(!started||e.target.closest('button,a,.bigstart'))return;zoomFrom($('img'))});
+$('rvimg').addEventListener('click',()=>zoomFrom($('rvimg')));
+
+/* ============ ملاءمة المسرح لارتفاع الشاشة (كمبيوتر وآيباد بالعرض) ============ */
+function fitStage(){const st=D.querySelector('.stage'),fr=st.querySelector('.frame'),im=$('img');
+ if(!matchMedia('(min-width:901px)').matches){fr.style.width='';return}
+ const cs=getComputedStyle(st),avH=st.clientHeight-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom),avW=st.clientWidth-parseFloat(cs.paddingLeft)-parseFloat(cs.paddingRight);
+ for(let k=0;k<3;k++){const extraH=fr.offsetHeight-im.offsetHeight,extraW=fr.offsetWidth-im.offsetWidth;const w=Math.max(220,Math.min(avW,(avH-extraH)*1.6+extraW));fr.style.width=w.toFixed(1)+'px'}}
+new ResizeObserver(()=>requestAnimationFrame(fitStage)).observe(D.querySelector('.stage'));
+new MutationObserver(()=>requestAnimationFrame(fitStage)).observe(D.querySelector('.badge'),{subtree:true,childList:true,characterData:true});
 }

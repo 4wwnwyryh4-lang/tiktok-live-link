@@ -6,7 +6,7 @@
 <title>خمّن الصورة</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=5">
+<link rel="stylesheet" href="style.css?v=11">
 </head>
 <body>
 <section class="home" id="home">
@@ -65,7 +65,7 @@
     <button class="btn" id="galb">🖼 كل الصور</button>
     <button class="btn live" id="liveb">🔴 بث تيك توك <small>بيتا</small></button>
     <button class="btn" id="setb">الإعدادات</button>
-    <button class="btn" id="full">⛶ ملء الشاشة</button>
+    <button class="btn fsb" id="full">⛶ ملء الشاشة</button>
     <button class="btn red" id="end">↺ من جديد</button>
   </div>
 </header>
@@ -79,7 +79,7 @@
       <div class="foot" id="foot">جاهز للعب؟ <i>اضغط ابدأ الجولة</i></div>
     </div>
     <button class="nav l" id="next" aria-label="التالي">««</button>
-    <button class="fs" id="fs2" aria-label="ملء الشاشة">⛶</button>
+    <button class="fs fsb" id="fs2" aria-label="ملء الشاشة">⛶</button>
   </section>
   <aside id="side">
     <div class="row"><span class="tag" id="tagn">مهن</span><span class="cnt" id="cnt"></span></div>
@@ -124,11 +124,13 @@
 </dialog>
 <dialog id="gal" class="gal"><div class="row gh"><h2>كل الصور <span class="cnt" id="gcount"></span></h2><div class="tb"><button class="btn" id="gnames" aria-pressed="true">إخفاء الأسماء</button><button class="btn" id="gcls">إغلاق ✕</button></div></div><div class="ggrid" id="ggrid"></div></dialog>
 <div class="win" id="win"><div><div class="crown" id="wcrown">انتهت المراجعة</div><div class="who" id="wn"></div><div class="cnt" id="wp"></div><ol class="wlist" id="wlist" hidden></ol><br><button class="go" id="again">ابدأ من جديد</button> <button class="btn" id="again2">راجع الأخطاء</button></div></div>
+<button class="fsg fsb" id="fsg" aria-label="ملء الشاشة" title="ملء الشاشة">⛶</button>
+<div class="lbx" id="lbx" hidden role="dialog" aria-label="الصورة مكبّرة"><div class="lbxc" id="lbxc"></div><button class="lbxx" id="lbxx" aria-label="إغلاق">✕</button><small>اضغط في أي مكان للإغلاق</small></div>
 <canvas class="conf" id="conf"></canvas>
 <div class="ldov" id="ldov" hidden><div><span class="spin"></span><b class="lt">جاري تحميل الصور…</b><b class="le">تعذّر التحميل، تأكد من الإنترنت ثم <button class="btn" onclick="location.reload()">أعد المحاولة</button></b></div></div>
 <!-- أعلام الدول وفهرس الصور فقط؛ صور كل لعبة (data/*.js) تُحمَّل عند اختيارها -->
 <script src="data/flags.js"></script>
 <script src="data/index.js?v=5"></script>
-<script src="script.js?v=9"></script>
+<script src="script.js?v=11"></script>
 </body>
 </html>
