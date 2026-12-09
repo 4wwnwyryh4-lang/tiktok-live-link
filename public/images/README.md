@@ -9,13 +9,13 @@
 
 ## الصور الموجودة
 
-16 شخصية و2 بوستر من ويكيميديا كومنز (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
+23 شخصية و2 بوستر من ويكيميديا كومنز وUnsplash (مصادرها وتراخيصها في `CREDITS-cartoons-posters.md`).
 
-## الصور الناقصة (82)
+## الصور الناقصة (75)
 
-لا توجد لها صور حرة الاستخدام (بحثتُ في ويكيميديا كومنز)، فتحتاج أن تضيفها بنفسك.
+لا توجد لها صور حرة الاستخدام (بحثتُ في ويكيميديا كومنز وUnsplash)، فتحتاج أن تضيفها بنفسك.
 
-## خمّن الشخصية الكرتونية — `images/cartoons/` (34)
+## خمّن الشخصية الكرتونية — `images/cartoons/` (27)
 
 ### كرتون عربي قديم (14)
 
@@ -34,32 +34,25 @@
 - [ ] `images/cartoons/بوجي.jpg`
 - [ ] `images/cartoons/أم سعيد.jpg`
 
-### أنمي (7)
+### أنمي (3)
 
-- [ ] `images/cartoons/ناروتو.jpg`
-- [ ] `images/cartoons/غوكو.jpg`
-- [ ] `images/cartoons/المحقق كونان.jpg`
-- [ ] `images/cartoons/بيكاتشو.jpg`
 - [ ] `images/cartoons/سيلور مون.jpg`
 - [ ] `images/cartoons/تانجيرو.jpg`
 - [ ] `images/cartoons/إيرين.jpg`
 
-### ديزني وبيكسار (9)
+### ديزني وبيكسار (7)
 
 - [ ] `images/cartoons/سيمبا.jpg`
 - [ ] `images/cartoons/علاء الدين.jpg`
 - [ ] `images/cartoons/الجني.jpg`
-- [ ] `images/cartoons/إلسا.jpg`
 - [ ] `images/cartoons/موانا.jpg`
-- [ ] `images/cartoons/ستيتش.jpg`
 - [ ] `images/cartoons/نيمو.jpg`
 - [ ] `images/cartoons/والي.jpg`
 - [ ] `images/cartoons/سولي.jpg`
 
-### كرتون عالمي (4)
+### كرتون عالمي (3)
 
 - [ ] `images/cartoons/سكوبي دو.jpg`
-- [ ] `images/cartoons/هومر سمبسون.jpg`
 - [ ] `images/cartoons/بابا سنفور.jpg`
 - [ ] `images/cartoons/بو.jpg`
 
