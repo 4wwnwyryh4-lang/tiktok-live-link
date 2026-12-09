@@ -579,7 +579,16 @@ const QC=[
 ['بير إثيوبي','بير',"f",'إثيوبيا','et','#2a6a4a','#e2f0e8','200']
 ].map(([a,alt,c,cty,f,c1,c2,v])=>({a,alt,c,cty,h:'',f,col:[c1,c2],v}));
 att('cur',()=>{const CIMG=KHAMMIN_DATA.CIMG;QC.forEach((q,i)=>{if(CIMG[i])q.img=CIMG[i]})});
-function photo(q){const [src,w,h]=q.img;const sc=Math.min(340/w,200/h),W=w*sc,H=h*sc,x=200-W/2,y=125-H/2;const u=++uid;
+/* تحديد الشخصية المطلوبة في الصور التي فيها أكثر من شخصية: [x,y,عرض,ارتفاع] كنسبة من الصورة، ثم أبعاد الصورة */
+const FOCUS={cartoons:{'توم':[.42,.02,.58,.96,615,464],'جيري':[0,.46,.32,.54,615,464],'توم سوير':[.42,.24,.17,.52,800,566],'الأميرة ياقوت':[.02,.30,.70,.68,243,340],'تان تان':[.30,.10,.60,.80,630,630],'توتورو':[.28,.20,.45,.70,699,800],'جريندايزر':[.40,.06,.25,.62,800,533],'جودي':[.30,.04,.44,.96,280,190],'دورايمون':[.08,.40,.32,.58,800,533],'زورو':[.20,.28,.70,.72,345,400],'ساندي بل':[.08,0,.62,.72,533,800],'شرشبيل':[.36,.06,.40,.94,336,297],'طمطم':[.42,0,.50,1,250,167],'بوجي':[.08,.20,.78,.80,115,166],'مازنجر':[0,.28,.80,.62,230,321],'ماشا':[.58,.38,.32,.30,350,350],'نيلز':[.55,.38,.42,.40,270,369]}};
+function photoFocus(q,whole){const [src]=q.img,[fx,fy,fw,fh,IW,IH]=q.fc;
+ let inner;
+ if(whole){const sc=Math.min(340/IW,200/IH),W=IW*sc,H=IH*sc,x=200-W/2,y=125-H/2;
+  inner=`<image href="${src}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" filter="url(#FCF)"/><rect x="${(x+fx*W).toFixed(1)}" y="${(y+fy*H).toFixed(1)}" width="${(fw*W).toFixed(1)}" height="${(fh*H).toFixed(1)}" rx="6" fill="none" stroke="#f6c84a" stroke-width="3" class="fcbox"/>`}
+ else{const rw=fw*IW,rh=fh*IH,sc=Math.min(340/rw,200/rh),W=rw*sc,H=rh*sc,x=200-W/2,y=125-H/2;
+  inner=`<g filter="url(#FCF)"><svg x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" viewBox="${(fx*IW).toFixed(1)} ${(fy*IH).toFixed(1)} ${rw.toFixed(1)} ${rh.toFixed(1)}" class="fczoom"><image href="${src}" width="${IW}" height="${IH}"/></svg></g>`}
+ const base=photo(Object.assign({},q,{fcAll:1})),fid=(base.match(/id="(s\d+)"/)||[])[1];return base.replace(/<image [^>]*\/>/,()=>inner.split('#FCF').join('#'+fid))}
+function photo(q){if(q.fc&&!q.fcAll)return photoFocus(q,false);const [src,w,h]=q.img;const sc=Math.min(340/w,200/h),W=w*sc,H=h*sc,x=200-W/2,y=125-H/2;const u=++uid;
  return `<svg direction="ltr" viewBox="0 0 400 250" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="t${u}" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5a3a24"/><stop offset="1" stop-color="#22150c"/></linearGradient><radialGradient id="v${u}" cx=".5" cy=".5" r=".75"><stop offset=".6" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".5"/></radialGradient><filter id="s${u}" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="5" stdDeviation="5" flood-opacity=".55"/></filter></defs><rect width="400" height="250" fill="url(#t${u})"/>${[...Array(9)].map((_,k)=>`<line x1="0" y1="${k*30+8}" x2="400" y2="${k*30+2}" stroke="#000" stroke-opacity=".12"/>`).join('')}<ellipse cx="200" cy="110" rx="220" ry="120" fill="#ffe6b0" opacity=".12"/><image href="${src}" x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${W.toFixed(1)}" height="${H.toFixed(1)}" filter="url(#s${u})"/><rect width="400" height="250" fill="url(#v${u})"/></svg>`}
 const CC=[['all','الكل'],['noimg','بانتظار صورة'],['g','الخليج'],['a','الدول العربية'],['s','آسيا'],['e','أوروبا'],['m','الأمريكتان'],['f','أفريقيا وأوقيانوسيا'],['sep','حسب الاسم:'],['n:ريال','ريال'],['n:دينار','دينار'],['n:درهم','درهم'],['n:دولار','دولار'],['n:جنيه','جنيه'],['n:ليرة','ليرة'],['n:روبية','روبية'],['n:بيزو','بيزو'],['n:كرونة','كرونة'],['n:other','أسماء أخرى']];
 QC.forEach(q=>q.h='المنطقة: '+CC.find(c=>c[0]==q.c)[1]);
@@ -2068,7 +2077,7 @@ const CP=[['all','الكل'],['noimg','بانتظار صورة'],['ac','عربي
 // يقرأ أسماء الصور الموجودة في مجلد اللعبة (السيرفر يرجعها قائمة)، ويربط كل صورة بسؤالها حسب الاسم
 const nfc=t=>String(t).normalize('NFC').trim();
 function loadDir(m){const g=GM[m],base='images/'+g.dir+'/';
- const put=files=>{const by={};files.forEach(f=>{const n=nfc(f.replace(/\.[a-z0-9]+$/i,''));if(!by[n])by[n]=f});g.Q.forEach(q=>{const f=by[nfc(q.a)];q.img=f?[base+encodeURIComponent(f),340,200]:null})};
+ const put=files=>{const by={};files.forEach(f=>{const n=nfc(f.replace(/\.[a-z0-9]+$/i,''));if(!by[n])by[n]=f});const FC=FOCUS[g.dir]||{};g.Q.forEach(q=>{const f=by[nfc(q.a)];q.img=f?[base+encodeURIComponent(f),340,200]:null;q.fc=f&&FC[nfc(q.a)]||null})};
  return fetch(base,{cache:'no-cache'}).then(r=>{if(!r.ok)throw 0;return r.json()}).then(put,()=>put(g.Q.map(q=>q.a+'.jpg')))}
 const SECS=[[1,'القسم الأول'],[2,'القسم الثاني'],[3,'القسم الثالث']];
 const GM={jobs:{n:'خمّن المهنة',tag:'مهن',logo:'تحدّي المِهَن',Q:QJ,C:CJ,u:'صورة',th:5,d:q=>q.img?photo(q):svg(SC[q.d]())},
@@ -2136,7 +2145,7 @@ function hint(){const q=Q[order[i]];if(!q)return;hintLvl=Math.min(hintLvl+1,3);
 function showClues(n){const q=Q[order[i]],k=(q&&q.kw)||[];$('clues').innerHTML=k.slice(0,Math.min(n,k.length)).map(t=>'<li>'+esc(t)+'</li>').join('')}
 function start(){started=true;phase='run';$('img').classList.remove('wait');$('go').textContent='التالي ⟵';$('ctrl').hidden=false;$('who').disabled=false;$('foot').innerHTML='اكتب إجابتك <i>واضغط تحقق</i>';setTimeout(()=>$('who').focus({preventScroll:true}),30);beep(740,.1)}
 function stopTimer(){clearInterval(tick);tick=null}
-function showFull(q,box){const sv=box&&box.querySelector('svg');if(q&&q.full&&sv&&!box.dataset.full){box.dataset.full=1;sv.outerHTML=photo(Object.assign({},q,{img:q.full}))}}
+function showFull(q,box){const sv=box&&box.querySelector('svg');if(q&&q.fc&&q.img&&sv&&!box.dataset.full){box.dataset.full=1;sv.outerHTML=photoFocus(q,true);return}if(q&&q.full&&sv&&!box.dataset.full){box.dataset.full=1;sv.outerHTML=photo(Object.assign({},q,{img:q.full}))}}
 function reveal(){stopTimer();phase='shown';showFull(Q[order[i]],$('img'));showClues(99);$('img').classList.add('shown');$('side').classList.add('shown');$('foot').innerHTML='الإجابة: <i>'+ansH(Q[order[i]])+'</i>';if(!answered)mark(false,true)}
 function step(d){if(!order.length)return;if(d>0&&i==order.length-1&&ok+bad>=order.length){done();return}i=(i+d+order.length)%order.length;show()}
 function main(){if(!order.length)return;if(!started)start();else step(1)}
@@ -2359,7 +2368,7 @@ applyMode('jobs');home();
 // صور القسم الثالث: قائمة صغيرة تُجلب مبكرًا حتى تظهر صورة بطاقة اللعبة
 for(const m in GM)if(GM[m].dir)loadData(m).then(()=>{if(!$('home').hidden)home()});
 /* ============ تكبير الصورة بالضغط عليها ============ */
-function zoomFrom(box){if(!box||box.classList.contains('wait'))return;const im=box.querySelector('svg image'),c=$('lbxc');c.innerHTML='';
+function zoomFrom(box){if(!box||box.classList.contains('wait'))return;const im=box.querySelector('svg .fczoom')?null:box.querySelector('svg image'),c=$('lbxc');c.innerHTML='';
  if(im){const i=new Image();i.alt='';i.src=im.getAttribute('href');c.append(i)}else{const sv=box.querySelector('svg');if(!sv)return;c.append(sv.cloneNode(true))}
  $('lbx').hidden=false;$('lbxx').focus()}
 const lbxClose=()=>{$('lbx').hidden=true;$('lbxc').innerHTML=''};

@@ -300,3 +300,5 @@ body:has(#home:not([hidden])) .fsg,body:has(#rv:not([hidden])) .fsg{display:grid
 }
 
 #redo[hidden]{display:none}
+.fcbox{animation:fcpulse 1.2s ease-in-out 3}
+@keyframes fcpulse{50%{stroke-width:6;stroke:#fff}}
