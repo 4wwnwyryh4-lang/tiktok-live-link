@@ -108,7 +108,7 @@ function gameFile(urlPath) {
   return f.startsWith(GAME_DIR + nodePath.sep) && fs.existsSync(f) ? f : null;
 }
 // صور القسم الثالث: public/images/cartoons و public/images/posters، كل صورة باسم إجابتها
-const IMG_DIRS = ['cartoons', 'posters'];
+const IMG_DIRS = ['cartoons', 'posters', 'kids', 'devices', 'nature'];
 const IMG_TYPES = { '.jpg': 'image/jpeg', '.jpeg': 'image/jpeg', '.png': 'image/png', '.webp': 'image/webp', '.gif': 'image/gif' };
 function imageRoute(urlPath) {
   let p; try { p = decodeURIComponent(urlPath) } catch (_) { return null }
