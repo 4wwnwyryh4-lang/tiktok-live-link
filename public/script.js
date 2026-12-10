@@ -1077,7 +1077,7 @@ const QJ=[
 ];
 const CJ=[['all','الكل'],['site','من الموقع'],['craft','حِرف ومحلات'],['care','صحة وعلوم'],['out','بحر وبرّ وجو'],['work','مكاتب وخدمات'],['art','فن وإعلام ورياضة']];
 const NM=['ريال','دينار','درهم','دولار','جنيه','ليرة','روبية','بيزو','كرونة'];
-let SAVED=new Set();const inCat=(q,c)=>c=='all'||(c=='saved'?SAVED.has(q.a):false)||c!='saved'&&(c=='noimg'?noImg(q):false)||c!='noimg'&&((c=='site'?q.s:c.startsWith('n:')?(c=='n:other'?!NM.includes(q.a.split(' ')[0]):q.a.split(' ')[0]==c.slice(2)):q.c==c));
+let SAVED=new Set(),FAV=new Set();const inCat=(q,c)=>c=='fav'?FAV.has(q.a):c=='all'||(c=='saved'?SAVED.has(q.a):false)||c!='saved'&&(c=='noimg'?noImg(q):false)||c!='noimg'&&((c=='site'?q.s:c.startsWith('n:')?(c=='n:other'?!NM.includes(q.a.split(' ')[0]):q.a.split(' ')[0]==c.slice(2)):q.c==c));
 att('bread',()=>{const IMG_b=KHAMMIN_DATA.IMG_b;QB.forEach((q,i)=>{if(IMG_b[i])q.img=IMG_b[i]})});
 att('myth',()=>{const IMG_m=KHAMMIN_DATA.IMG_m;QM.forEach((q,i)=>{if(IMG_m[i])q.img=IMG_m[i]})});
 
@@ -1975,7 +1975,9 @@ const QK=[
 ['ماشا','ماشا والدب','gl','طفلة روسية مشاغبة|صديقها دب كبير|منديل على رأسها'],
 ['غارفيلد','جارفيلد،قارفيلد،القط غارفيلد','gl','قط برتقالي كسول|يحب اللازانيا|يكره أيام الاثنين'],
 ['سنوبي','الكلب سنوبي','gl','كلب أبيض يحلم بالطيران|ينام على سطح بيته|صاحبه تشارلي براون'],
-['تان تان','تن تن،تنتن','gl','صحفي شاب بخصلة شعر مرفوعة|كلبه ميلو|قصص مصورة بلجيكية']
+['تان تان','تن تن،تنتن','gl','صحفي شاب بخصلة شعر مرفوعة|كلبه ميلو|قصص مصورة بلجيكية'],
+['كاليميرو','كالميرو،كاليمرو','gl','كتكوت أسود صغير|يلبس نصف قشرة بيضته على رأسه|«هذا ظلم!»'],
+['كارميلا','بريسيلا،كرميلا','gl','كتكوتة بفستان وردي وشريطة|صديقة كاليميرو المقرّبة|تدافع عنه دائمًا']
 ].map(([a,alt,c,k])=>({a,alt,c,kw:k.split('|'),qt:'من هذه الشخصية الكرتونية؟',ph:1}));
 const CK=[['all','الكل'],['noimg','بانتظار صورة'],['ar','كرتون عربي قديم'],['an','أنمي'],['dp','ديزني وبيكسار'],['gl','كرتون عالمي']];
 const QP=[
@@ -2483,7 +2485,7 @@ function show(){const q=Q[order[i]];stopTimer();phase=started?'run':'idle';hintL
  $('go').textContent=started?'التالي ⟵':'▶ ابدأ';$('go').classList.remove('rev');$('ctrl').hidden=!started;$('who').disabled=!started;paintSave();
  $('foot').innerHTML=started?'اكتب إجابتك <i>واضغط تحقق</i>':'جاهز؟ <i>اضغط ابدأ</i>';
  const rs=RES[order[i]];if(rs){answered=true;$('who').disabled=true;$('res').textContent=rs=='ok'?'✔ صح!':rs=='rev'?'👁 تم عرض الإجابة':'✘ خطأ';$('res').className='res '+(rs=='ok'?'y':'n');phase='shown';showFull(q,box);box.classList.add('shown');$('side').classList.add('shown');$('foot').innerHTML='الإجابة: <i>'+ansH(q)+'</i>'}}
-function paintSave(){const q=Q[order[i]];if(!q)return;const s=SAVED.has(q.a);$('saveb').textContent=s?'★ محفوظ':'☆ حفظ السؤال';$('saveb').classList.toggle('saved',s)}
+function paintSave(){const q=Q[order[i]];if(!q)return;const s=SAVED.has(q.a);$('saveb').textContent=s?'★ في المحفوظات':'☆ حفظ';$('saveb').classList.toggle('saved',s);const f=FAV.has(q.a);$('favb').textContent=f?'❤ في المفضلة':'♡ مفضلة';$('favb').classList.toggle('fav',f)}
 function letters(q,reveal){const plain=q.a.replace(/[ً-ْ]/g,'');$('slots').innerHTML=[...plain].map((ch,k)=>ch==' '?'<span class="gap"></span>':`<span>${reveal&&k==0?esc(ch):''}</span>`).join('')}
 function hint(){const q=Q[order[i]];if(!q)return;hintLvl=Math.min(hintLvl+1,3);
  if(hintLvl>=1)letters(q,hintLvl>=2);
@@ -2519,11 +2521,11 @@ D.body.classList.toggle('nofs',!fsOK);D.addEventListener('fullscreenchange',fsPa
 /* ============ الأحداث ============ */
 $('chips').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;cat=b.dataset.c;store.set('cat_'+mode,cat);renderChips();build()});
 $('go').onclick=main;$('img').addEventListener('click',e=>{if(e.target.closest('.bigstart')&&!started)start()});$('prevb').onclick=()=>step(-1);$('revb').onclick=()=>{if(!started)start();if(!answered)mark(false,true);else reveal()};
-$('saveb').onclick=()=>{const q=Q[order[i]];if(!q)return;SAVED.has(q.a)?SAVED.delete(q.a):SAVED.add(q.a);store.set('saved_'+mode,[...SAVED]);paintSave();renderChips()};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('hintb').onclick=hint;
+$('saveb').onclick=()=>{const q=Q[order[i]];if(!q)return;SAVED.has(q.a)?SAVED.delete(q.a):SAVED.add(q.a);store.set('saved_'+mode,[...SAVED]);paintSave();renderChips()};$('favb').onclick=()=>{const q=Q[order[i]];if(!q)return;FAV.has(q.a)?FAV.delete(q.a):FAV.add(q.a);store.set('fav_'+mode,[...FAV]);paintSave();renderChips()};$('next').onclick=()=>step(1);$('prev').onclick=()=>step(-1);$('hintb').onclick=hint;
 $('full').onclick=fsToggle;$('fs2').onclick=fsToggle;$('fsg').onclick=fsToggle;
 $('ff').addEventListener('submit',e=>{e.preventDefault();check()});
 let MREQ=0;function setMode(m){const id=++MREQ;withData([m],()=>{if(id==MREQ)applyMode(m)})}
-function applyMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
+function applyMode(m){mode=m;document.body.classList.toggle('cur',m=='cur');const g=GM[m];Q=g.Q;CATS=[...g.C.slice(0,1),['saved','⭐ المحفوظات'],['fav','❤️ المفضلة'],...g.C.slice(1)];SAVED=new Set(store.get('saved_'+m,[]));FAV=new Set(store.get('fav_'+m,[]));cat=store.get('cat_'+m,'all');if(!CATS.some(c=>c[0]==cat))cat='all';
  $('gname').textContent=g.n;$('tagn').textContent=g.tag;$('ltxt').textContent=g.logo;document.title=g.n;
  $('home').hidden=true;renderChips();build()}
 function home(){stopTimer();$('home').hidden=false;const m0=mode;
@@ -2677,7 +2679,7 @@ document.querySelectorAll('.mc[data-p]').forEach(b=>b.onclick=()=>{PLAY=b.datase
 $('mback').onclick=()=>{PLAYSET=false;$('msel').hidden=false;$('gsel').hidden=true};
 {const _h=home;home=function(){clearTimeout(LQT);_h();$('msel').hidden=PLAYSET;$('gsel').hidden=!PLAYSET;applyPlay()}}
 $('homeb').onclick=$('backb').onclick=()=>home();
-{const _sm=setMode;setMode=function(m){_sm(m);if(LIVEM&&cat=='saved'){cat='all';renderChips();build()}if(LIVEM&&!(LV.ws&&LV.ws.readyState==1)){lvPaint();$('lvdlg').showModal()}}}
+{const _sm=setMode;setMode=function(m){_sm(m);if(LIVEM&&(cat=='saved'||cat=='fav')){cat='all';renderChips();build()}if(LIVEM&&!(LV.ws&&LV.ws.readyState==1)){lvPaint();$('lvdlg').showModal()}}}
 const rowHTML=(s,k,u)=>`<li>${k<3?MED[k]:'<i>'+(k+1)+'</i>'}${lvAv(s.m)}<b>${esc(s.m.name)}</b><em>${s.p}${u||''}</em></li>`;
 function lvBoard(){const a=[...SC.values()].sort((x,y)=>y.p-x.p||x.t-y.t);$('lvboard').hidden=!LIVEM;$('lvbl').innerHTML=a.length?a.slice(0,10).map((s,k)=>rowHTML(s,k)).join(''):'<li class="empty">لسّه ما أحد جاوب — اكتبوا الإجابة في التعليقات!</li>';return a}
 function lvTop(){const box=$('img');box.querySelector('.lvtop')?.remove();const W=LQ[order[i]];if(!LIVEM||!W||!W.length)return;const d=document.createElement('div');d.className='lvtop';d.innerHTML=W.map((w,k)=>`<div class="lvp r${k}"><span class="md">${MED[k]}</span>${lvAv(w.m)}<b>${esc(w.m.name)}</b><em>+${PTS[k]}</em></div>`).join('');box.appendChild(d)}

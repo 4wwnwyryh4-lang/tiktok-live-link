@@ -84,7 +84,7 @@ aside{border:1px solid #16337a;border-radius:18px;background:linear-gradient(#0a
 .pill{align-self:center;background:var(--gold);color:#3a2700;font-weight:900;font-size:14px;padding:3px 16px;border-radius:8px;box-shadow:0 0 12px #f6c84a66}
 .hint{font-size:14px;color:var(--mut);text-align:center;min-height:24px}
 .slots{display:flex;gap:5px;justify-content:center;flex-wrap:wrap;direction:rtl}
-.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ctrl[hidden]{display:none}.btn.saved{background:#3a2a00;border-color:var(--gold);color:var(--gold)}
+.ctrl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}.ctrl[hidden]{display:none}.btn.saved{background:#3a2a00;border-color:var(--gold);color:var(--gold)}.btn.fav{background:#3a0f1c;border-color:#e0486f;color:#ff7a9a}
 .slots span{width:28px;height:34px;border-radius:6px;border:1px solid #2a56b8;background:#06123a;display:grid;place-items:center;font-weight:900;font-size:18px}
 .slots .gap{border:0;background:none;width:10px}
 .reveal{border:1px solid #6a5a20;border-radius:12px;background:linear-gradient(#2b2408,#171303);padding:8px 14px;display:none}
@@ -164,7 +164,7 @@ dialog h2{margin:0 0 10px;font-size:22px}
 .mc .mi{font-size:54px;line-height:1}.mc b{font-size:28px;font-weight:900;color:var(--cy)}.mc>span:not(.mi){color:var(--mut);font-size:15px}
 .mc.live{border-color:#ff4d6d;box-shadow:0 0 22px #ff4d6d55}.mc.live b{color:#ff8fa3}
 @media(max-width:600px){.mcards{grid-template-columns:1fr}}
-.lvm #hintb,.lvm #saveb,.lvm #prevb,.lvm #ff,.lvm .tally,.lvm #redo,.lvm #rvopen2,.lvm #galb,.lvm #again2,.lvm .chip[data-c=saved],.lvm #hint,.lvm #slots{display:none!important}
+.lvm #hintb,.lvm #saveb,.lvm #favb,.lvm .chip[data-c=fav],.lvm #prevb,.lvm #ff,.lvm .tally,.lvm #redo,.lvm #rvopen2,.lvm #galb,.lvm #again2,.lvm .chip[data-c=saved],.lvm #hint,.lvm #slots{display:none!important}
 .lvboard{border-top:1px solid var(--ln);padding-top:8px}.lvboard h3{margin:0 0 6px;font-size:15px;color:var(--gold)}
 .lvboard ol,.wlist{list-style:none;margin:0;padding:0;display:grid;gap:5px}
 .lvboard li,.wlist li{display:flex;align-items:center;gap:8px;background:#0b1d4f;border-radius:10px;padding:5px 9px;font-size:14px}
